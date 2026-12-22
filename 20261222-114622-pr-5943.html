@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deep Review: 20261222-114622-pr-5943</title>
+  <style>
+code[class*=language-],pre[class*=language-]{color:#ccc;background:0 0;font-family:Consolas,Monaco,'Andale Mono','Ubuntu Mono',monospace;font-size:1em;text-align:left;white-space:pre;word-spacing:normal;word-break:normal;word-wrap:normal;line-height:1.5;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-hyphens:none;-moz-hyphens:none;-ms-hyphens:none;hyphens:none}pre[class*=language-]{padding:1em;margin:.5em 0;overflow:auto}:not(pre)>code[class*=language-],pre[class*=language-]{background:#2d2d2d}:not(pre)>code[class*=language-]{padding:.1em;border-radius:.3em;white-space:normal}.token.block-comment,.token.cdata,.token.comment,.token.doctype,.token.prolog{color:#999}.token.punctuation{color:#ccc}.token.attr-name,.token.deleted,.token.namespace,.token.tag{color:#e2777a}.token.function-name{color:#6196cc}.token.boolean,.token.function,.token.number{color:#f08d49}.token.class-name,.token.constant,.token.property,.token.symbol{color:#f8c555}.token.atrule,.token.builtin,.token.important,.token.keyword,.token.selector{color:#cc99cd}.token.attr-value,.token.char,.token.regex,.token.string,.token.variable{color:#7ec699}.token.entity,.token.operator,.token.url{color:#67cdcc}.token.bold,.token.important{font-weight:700}.token.italic{font-style:italic}.token.entity{cursor:help}.token.inserted{color:green}
+  </style>
+  <style>
+/* Deep Review — canonical stylesheet
+ * Inlined into each generated HTML file by the beautify-review skill.
+ * Edit this file to change the look of all future reviews.
+ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  color: #1f2937;
+  background: #f8f9fb;
+  margin: 0;
+  padding: 2rem 1rem;
+}
+main { max-width: 900px; margin: 0 auto; }
+h1 { font-size: 1.6rem; margin-bottom: 0.5rem; color: #111827; }
+h2 { font-size: 1.35rem; margin-top: 2.5rem; margin-bottom: 1rem; color: #111827; border-bottom: 2px solid #e5e7eb; padding-bottom: 0.4rem; }
+h3 { font-size: 1.1rem; margin-top: 1.5rem; margin-bottom: 0.8rem; }
+hr { border: none; border-top: 2px solid #e5e7eb; margin: 2rem 0; }
+a { color: #2563eb; text-decoration: none; }
+a:hover { text-decoration: underline; }
+code { font-family: "SF Mono", "Fira Code", "Fira Mono", Menlo, Consolas, monospace; font-size: 0.85em; background: #f3f4f6; padding: 0.15em 0.35em; border-radius: 4px; }
+
+/* Code blocks — override Prism defaults */
+pre { margin: 0 !important; border-radius: 0 0 8px 8px !important; }
+pre[class*="language-"] { font-size: 0.78rem; line-height: 1.3; }
+pre code { background: none; padding: 0; }
+
+/* Report metadata table */
+.meta-table { width: 100%; border-collapse: collapse; margin-bottom: 1.5rem; }
+.meta-table td { padding: 0.35rem 0.6rem; border: 1px solid #e5e7eb; vertical-align: top; }
+.meta-table td:first-child { font-weight: 600; width: 140px; background: #f9fafb; white-space: nowrap; }
+
+/* Cards — every section and finding lives in a card */
+.card { border-radius: 10px; padding: 1.2rem 1.4rem; margin-bottom: 1.2rem; }
+.card-neutral { background: #f1f3f5; border: 1px solid #d5d9e0; }
+.card-critical { background: #ffeef0; border: 1px solid #f5c6cb; }
+.card-important { background: #fff0e0; border: 1px solid #f5d9a8; }
+.card-suggestion { background: #f0f6ff; border: 1px solid #c7d9f5; }
+.card-design { background: #f0faf4; border: 1px solid #b7e4c7; }
+
+/* Severity section headings — colored to match their cards */
+.section-critical { color: #9b1c1c; }
+.section-important { color: #92400e; }
+.section-suggestion { color: #1e40af; }
+.section-design { color: #065f46; }
+
+/* Agent attribution pills */
+.pill { display: inline-block; font-size: 0.72rem; font-weight: 600; padding: 0.15em 0.55em; border-radius: 999px; margin-right: 0.3em; vertical-align: middle; letter-spacing: 0.01em; }
+.pill-claude { background: #e9d5ff; color: #6b21a8; }
+.pill-codex { background: #d1fae5; color: #065f46; }
+.pill-gemini { background: #ffe4e6; color: #9f1239; }
+.pill-qwen { background: #fed7aa; color: #9a3412; }
+.pill-gemma { background: #fef9c3; color: #854d0e; }
+.pill-glm { background: #cffafe; color: #155e75; }
+
+/* Finding titles */
+.finding-title { font-weight: 700; font-size: 1rem; margin-bottom: 0.6rem; line-height: 1.4; }
+.finding-num { font-weight: 800; }
+.pass-tag, .title-note { font-weight: 400; color: #6b7280; }
+
+/* Code file header — dark bar above each source code block.
+ * The filename is a GitHub permalink to the displayed line range.
+ * Text color is light gray (#adbac7) for the bar, green (#7ee787)
+ * for the hyperlink — matching GitHub's dark-mode file header. */
+.code-file-header { background: #2d333b; color: #adbac7; font-family: "SF Mono", "Fira Code", Menlo, Consolas, monospace; font-size: 0.75rem; padding: 0.4rem 0.9rem; border-radius: 8px 8px 0 0; margin-top: 0.8rem; }
+.code-file-header a { color: #7ee787; }
+.code-file-header a:hover { text-decoration: underline; }
+
+/* Line numbers (CSS counters) and line highlighting */
+.code-line { display: block; }
+.code-line::before {
+  content: counter(line);
+  counter-increment: line;
+  display: inline-block;
+  width: 3em;
+  margin-right: 0.8em;
+  padding-right: 0.5em;
+  text-align: right;
+  color: #636e7b;
+  border-right: 1px solid #3d4556;
+  user-select: none;
+}
+.line-hl { background: rgba(255, 199, 0, 0.18); }
+
+/* Pilcrow anchor links — hidden until parent is hovered */
+.pilcrow { color: #d1d5db; text-decoration: none; font-weight: 400; margin-left: 0.4em; opacity: 0; transition: opacity 0.15s; }
+h2:hover .pilcrow, h3:hover .pilcrow, .finding-title:hover .pilcrow { opacity: 1; }
+.pilcrow:hover { color: #6b7280; text-decoration: none; }
+
+/* Tables written directly in a section body. parseTable classes only the
+ * Retro and Summary tables, so every other one arrives unclassed. */
+table:not([class]) { width: 100%; border-collapse: collapse; margin: 0.8rem 0; font-size: 0.9rem; }
+table:not([class]) th, table:not([class]) td { padding: 0.45rem 0.7rem; border: 1px solid #e5e7eb; text-align: left; vertical-align: top; }
+table:not([class]) th { background: #f3f4f6; font-weight: 600; }
+table:not([class]) tr:nth-child(even) { background: #f9fafb; }
+/* A long path or job name offers no break of its own, so one cell can push
+ * the whole page into a horizontal scroll. Let those tokens wrap. */
+table:not([class]) code { overflow-wrap: anywhere; }
+
+/* Collapsible folds, for the bulk detail a report keeps out of the way */
+details { margin: 0.8rem 0; }
+summary { cursor: pointer; font-weight: 600; }
+
+/* Agent retro summary table */
+.retro-table { width: 100%; border-collapse: collapse; margin-top: 0.8rem; font-size: 0.9rem; table-layout: fixed; }
+.retro-table th, .retro-table td { padding: 0.45rem 0.7rem; border: 1px solid #e5e7eb; text-align: left; }
+.retro-table th { background: #f3f4f6; font-weight: 600; }
+.retro-table tr:nth-child(even) { background: #f9fafb; }
+
+/* Supply-chain Summary table — first column gets breathing room,
+ * numeric middle columns center, header keeps its label on one line. */
+.summary-table { width: 100%; border-collapse: collapse; margin: 0.4rem 0 0.8rem; font-size: 0.92rem; }
+.summary-table th, .summary-table td {
+  padding: 0.4rem 0.7rem;
+  border: 1px solid #d5d9e0;
+  vertical-align: top;
+  text-align: left;
+}
+.summary-table th { background: rgba(255, 255, 255, 0.65); font-weight: 600; white-space: nowrap; }
+.summary-table td:first-child { min-width: 11rem; white-space: nowrap; }
+.summary-table th:not(:first-child):not(:last-child),
+.summary-table td:not(:first-child):not(:last-child) { text-align: center; }
+
+/* Lists and paragraphs inside cards */
+.card ul, .card ol { margin: 0.4rem 0; padding-left: 1.5rem; }
+.card li { margin-bottom: 0.3rem; }
+.card p { margin: 0.5rem 0; }
+.card p:first-child { margin-top: 0; }
+
+/* Supply-chain issue rows — used by issueList for bullets that
+ * uniformly start with a `file:line` reference. The location renders
+ * in a dark bar above the description so the eye picks up the path
+ * separately from the prose. */
+.issue-list { margin: 0.6rem 0; }
+.issue-row {
+  margin-bottom: 0.7rem;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 6px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.55);
+}
+.issue-loc {
+  background: #2d333b;
+  color: #adbac7;
+  padding: 0.3rem 0.7rem;
+  font-family: "SF Mono", "Fira Code", Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+}
+.issue-loc a { color: #7ee787; text-decoration: none; }
+.issue-loc a:hover { text-decoration: underline; }
+.issue-loc code { background: none; padding: 0; color: inherit; font-size: 1em; }
+.issue-desc { padding: 0.55rem 0.8rem; }
+.issue-desc code { font-size: 0.85em; }
+
+/* Verdict highlight in metadata table */
+.verdict { font-weight: 700; }
+
+/* GitHub reference tooltips — shown on hover for #N links */
+.gh-tooltip {
+  position: absolute;
+  background: #1f2328;
+  color: #e6edf3;
+  padding: 0.55em 0.75em;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  max-width: 380px;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.28);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+.gh-tooltip-state {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.15em 0.5em;
+  border-radius: 999px;
+  margin-right: 0.4em;
+  vertical-align: baseline;
+  white-space: nowrap;
+}
+.gh-state-open { background: #238636; color: #fff; }
+.gh-state-closed { background: #848d97; color: #fff; }
+.gh-state-merged { background: #8957e5; color: #fff; }
+.gh-tooltip-title { vertical-align: baseline; }
+
+/* Mobile */
+@media (max-width: 640px) {
+  body { padding: 1rem 0.5rem; }
+  .card { padding: 0.9rem 1rem; }
+  pre code { font-size: 0.72rem; }
+}
+
+/* Reproducers and patches, collapsed so a long block keeps the next finding on screen */
+details.fold { margin: 0.8rem 0; border: 1px solid #d0d7de; border-radius: 8px; overflow: hidden; }
+details.fold > summary { cursor: pointer; padding: 0.45rem 0.9rem; font-size: 0.8rem; font-weight: 600; color: #57606a; background: #f6f8fa; user-select: none; }
+details.fold > summary:hover { background: #eef1f4; }
+details.fold[open] > summary { border-bottom: 1px solid #d0d7de; }
+details.fold pre { border-radius: 0 !important; }
+details.fold .code-file-header { margin-top: 0; border-radius: 0; }
+
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Deep Review: 20261222-114622-pr-5943</h1>
+
+    <table class="meta-table">
+      <tr><td>Date</td><td>2026-12-22 11:46</td></tr>
+      <tr><td>Repo</td><td><a href="https://github.com/lima-vm/lima">lima-vm/lima</a></td></tr>
+      <tr><td>Round</td><td>2 (of target)</td></tr>
+      <tr><td>Author</td><td><a href="https://github.com/princecherry9905">@princecherry9905</a></td></tr>
+      <tr><td>PR</td><td><a href="https://github.com/lima-vm/lima/pull/5943" class="gh-ref" data-title="portfwd: preserve static guestSocket rules and avoid blocking dynamic ports" data-state="open" data-type="pr">#5943</a> — portfwd: preserve static guestSocket rules and avoid blocking dynamic ports</td></tr>
+      <tr><td>Branch</td><td><code>fix/static-guestsocket-portforward</code></td></tr>
+      <tr><td>Commits</td><td><a href="https://github.com/lima-vm/lima/commit/1d994fcd"><code>1d994fcd</code></a> portfwd: preserve static guestSocket rules and avoid blocking dynamic ports<br><a href="https://github.com/lima-vm/lima/commit/4e993f5b"><code>4e993f5b</code></a> limayaml: still validate explicit guestPortRange when guestSocket is set<br><a href="https://github.com/lima-vm/lima/commit/edf7f1f3"><code>edf7f1f3</code></a> limayaml: use OS-appropriate absolute hostSocket path in validate_test<br><a href="https://github.com/lima-vm/lima/commit/77dbec40"><code>77dbec40</code></a> portfwd: convert guest.Protocol to limatype.Proto after rebase</td></tr>
+      <tr><td>Review SHA</td><td><a href="https://github.com/lima-vm/lima/commit/77dbec406568cca74710f9728d65cbcba87978f8"><code>77dbec406568cca74710f9728d65cbcba87978f8</code></a></td></tr>
+      <tr><td>Reviewers</td><td><span class="pill pill-claude">Claude Opus 5.6</span> (effort: high), <span class="pill pill-codex">Codex GPT 6.3 Astra</span> (effort: high), <span class="pill pill-gemini">Gemini 3.1 Pro</span> (effort: default, no review: quota exhausted), <span class="pill pill-gemini">Gemini 3.5 Flash</span> (effort: default)</td></tr>
+      <tr><td>Verdict</td><td><span class="verdict">Merge with fixes</span> &mdash; the build is fixed, but both Important findings from round 1 are still open</td></tr>
+      <tr><td>Wall-clock time</td><td><code>12 min 24 s</code></td></tr>
+    </table>
+
+    <hr>
+
+    <hr>
+    <h2 id="executive-summary">Executive Summary <a href="#executive-summary" class="pilcrow">&#182;</a></h2>
+
+    <div class="card card-neutral">
+    <p>The rebase fixes the build failure from round 1, and nothing else in the PR has changed. Static <code>guestSocket</code> rules now work on Linux guests that run the guest agent, and they no longer block dynamic ports. But plain mode still drops them without a warning, and a <code>guestSocket</code> rule with a one-port <code>hostPortRange</code> still gets host port 0. Round 1&#39;s patches for both still apply.</p>
+    </div>
+    <hr>
+    <h2 id="critical-issues" class="section-critical">Critical Issues <a href="#critical-issues" class="pilcrow">&#182;</a></h2>
+
+    <div class="card card-critical">
+    <p>None. Round 1&#39;s C1 is fixed. <a href="https://github.com/lima-vm/lima/commit/77dbec40"><code>77dbec40</code></a> converts the types as <code>forwardingAddresses</code> does, and the three packages build and pass their tests on the branch and on its merge with master (<a href="https://github.com/lima-vm/lima/commit/42be58e6"><code>42be58e6</code></a>).</p>
+    </div>
+    <hr>
+    <h2 id="important-issues" class="section-important">Important Issues <a href="#important-issues" class="pilcrow">&#182;</a></h2>
+
+    <div class="card card-important" data-file="pkg/hostagent/hostagent.go">
+      <div class="finding-title" id="I1">
+        <span class="finding-num">I1.</span> Plain mode still drops static <code>guestSocket</code> rules without a message <span class="pill pill-claude">Claude Opus 5.6</span> <span class="pill pill-codex">Codex GPT 6.3 Astra</span> <span class="pill pill-gemini">Gemini 3.1 Pro</span> <span class="pill pill-gemini">Gemini 3.5 Flash</span><a href="#I1" class="pilcrow">&#182;</a>
+      </div>
+      <div class="code-file-header"><a href="https://github.com/lima-vm/lima/blob/77dbec406568cca74710f9728d65cbcba87978f8/pkg/hostagent/hostagent.go#L743-L757">pkg/hostagent/hostagent.go</a></div>
+      <pre data-start="743" data-line="748-752"><code class="language-go">			}
+			return errors.Join(unlockErrs...)
+		})
+	}
+
+	staticPortForwards := a.separateStaticPortForwards()
+	a.addStaticPortForwardsFromList(ctx, staticPortForwards)
+
+	if hasGuestAgentDaemon {
+		go a.watchGuestAgentEvents(ctx)
+		go a.startTimeSync(ctx)
+		if a.showProgress {
+			cloudInitDone := make(chan struct{})
+			go func() {
+				timeoutCtx, cancel := context.WithTimeout(ctx, 10*time.Minute)</code></pre>
+    <p>Raised in round 1 as I1. Only <code>watchGuestAgentEvents</code> calls <code>forwardGuestSockets</code>, and it starts only on Linux guests outside plain mode. Elsewhere a static socket rule passes validation and is never forwarded. In plain mode the log even says &quot;Static port forwarding is allowed.&quot;</p>
+    <p><a href="https://github.com/lima-vm/lima/blob/77dbec406568cca74710f9728d65cbcba87978f8/website/content/en/docs/config/plain.md#L53"><code>website/content/en/docs/config/plain.md:53</code></a> promises that <code>static: true</code> rules &quot;are still established&quot;. The merge-base drops static sockets there too, so this is a gap, not a regression. But <code>Fixes <a href="https://github.com/lima-vm/lima/issues/5898" class="gh-ref" data-title="portForwards: static guestSocket rule is dropped and disables all dynamic port forwarding" data-state="open" data-type="issue">#5898</a></code> would close the issue while static sockets still fail in plain mode.</p>
+      <div class="code-file-header"><a href="https://github.com/lima-vm/lima/blob/77dbec406568cca74710f9728d65cbcba87978f8/website/content/en/docs/config/plain.md#L48-L58">website/content/en/docs/config/plain.md</a></div>
+      <pre data-start="48" data-line="53"><code class="language-markdown">
+Dependency packages such as `sshfs` are not installed into the VM either.
+
+## What still works
+
+- **Static port forwarding**: `portForwards` rules with `static: true` are still
+  established.
+- **Provisioning scripts**: user, system, and data provisioning scripts are still
+  executed.
+- **Base guest setup**: the base user and SSH keys are still configured.
+</code></pre>
+      <details class="fold">
+        <summary>Reproducer</summary>
+      <pre><code class="language-go">// Save as pkg/hostagent/plain_socket_probe_test.go; run:
+// go test -count=1 -run TestPlainModeStaticSocket ./pkg/hostagent
+package hostagent
+
+import (
+	&quot;context&quot;
+	&quot;encoding/json&quot;
+	&quot;io&quot;
+	&quot;os&quot;
+	&quot;path/filepath&quot;
+	&quot;testing&quot;
+
+	&quot;github.com/lima-vm/sshocker/pkg/ssh&quot;
+	&quot;gotest.tools/v3/assert&quot;
+
+	&quot;github.com/lima-vm/lima/v2/pkg/driver&quot;
+	&quot;github.com/lima-vm/lima/v2/pkg/limayaml&quot;
+)
+
+type stubDriver struct{ driver.Driver }
+
+func (stubDriver) Info(context.Context) driver.Info { return driver.Info{} }
+
+func TestPlainModeStaticSocket(t *testing.T) {
+	// The startup requirements run ssh; a stub on PATH satisfies them.
+	bin := t.TempDir()
+	assert.NilError(t, os.WriteFile(filepath.Join(bin, &quot;ssh&quot;), []byte(&quot;#!/bin/sh\nexit 0\n&quot;), 0o755))
+	t.Setenv(&quot;PATH&quot;, bin+&quot;:&quot;+os.Getenv(&quot;PATH&quot;))
+	calls, restore := stubForwardSSH(t, nil)
+	defer restore()
+
+	y, err := limayaml.Load(t.Context(), []byte(`
+images: [{location: /}]
+plain: true
+mountType: reverse-sshfs # normally filled in by the driver
+portForwards:
+- {guestPort: 9090, static: true}
+- {guestSocket: /run/guest.sock, hostSocket: /tmp/host.sock, static: true}
+`), &quot;lima.yaml&quot;)
+	assert.NilError(t, err)
+	assert.NilError(t, limayaml.Validate(y, false))
+
+	sshConfig := &amp;ssh.SSHConfig{}
+	a := &amp;HostAgent{
+		instConfig: y, instDir: t.TempDir(), sshConfig: sshConfig,
+		eventEnc: json.NewEncoder(io.Discard), sshHostKeyPinned: true, driver: stubDriver{},
+	}
+	a.portForwarder = &amp;portForwarder{sshConfig: sshConfig, sshAddressPort: a.sshAddressPort, rules: y.PortForwards}
+	assert.NilError(t, a.startHostAgentRoutines(t.Context()))
+
+	forwarded := map[string]bool{}
+	for _, c := range calls() {
+		forwarded[c.local] = c.verb == verbForward
+	}
+	t.Logf(&quot;forwarded: %v&quot;, forwarded)
+	assert.Check(t, forwarded[&quot;127.0.0.1:9090&quot;], &quot;static guestPort rule is not forwarded&quot;)
+	assert.Check(t, forwarded[&quot;/tmp/host.sock&quot;], &quot;static guestSocket rule is not forwarded&quot;)
+}</code></pre>
+      <pre><code class="language-text">$ go test -count=1 -run TestPlainModeStaticSocket ./pkg/hostagent
+time=&quot;2026-12-22T11:47:09-07:00&quot; level=info msg=&quot;Running in plain mode. Mounts, dynamic port forwarding, containerd, etc. will be ignored. Guest agent will not be running. Static port forwarding is allowed.&quot;
+time=&quot;2026-12-22T11:47:09-07:00&quot; level=info msg=&quot;Setting up static TCP forwarding from 127.0.0.1:9090 to 127.0.0.1:9090&quot;
+--- FAIL: TestPlainModeStaticSocket (0.06s)
+    plain_socket_probe_test.go:55: forwarded: map[127.0.0.1:9090:true]
+    plain_socket_probe_test.go:57: assertion failed: expression is false: forwarded[&quot;/tmp/host.sock&quot;]: static guestSocket rule is not forwarded
+FAIL
+FAIL	github.com/lima-vm/lima/v2/pkg/hostagent	0.427s
+FAIL</code></pre>
+      </details>
+    <p>Fix: forward the sockets over SSH when there is no guest agent, as the patch does. On macOS and FreeBSD guests, and on Windows guests under QEMU, it also starts forwarding non-static socket rules, which are dropped today. Take S3 with it, so that failures are logged. If maintainers prefer to leave plain mode out, log a warning, correct <code>plain.md</code> and <code>port.md</code>, and keep <a href="https://github.com/lima-vm/lima/issues/5898" class="gh-ref" data-title="portForwards: static guestSocket rule is dropped and disables all dynamic port forwarding" data-state="open" data-type="issue">#5898</a> open.</p>
+      <details class="fold">
+        <summary>Patch</summary>
+      <pre><code class="language-diff">diff --git a/pkg/hostagent/hostagent.go b/pkg/hostagent/hostagent.go
+index 8ed9664a..c86a7756 100644
+--- a/pkg/hostagent/hostagent.go
++++ b/pkg/hostagent/hostagent.go
+@@ -747,6 +747,13 @@ ln -sf &quot;${SSH_AUTH_SOCK}&quot; /run/host-services/ssh-auth.sock`
+ 
+ 	staticPortForwards := a.separateStaticPortForwards()
+ 	a.addStaticPortForwardsFromList(ctx, staticPortForwards)
++	if !hasGuestAgentDaemon &amp;&amp; !a.driver.Info(ctx).Features.SkipSocketForwarding {
++		// Without a guest agent there is no gRPC tunnel, so all guestSocket rules go over SSH.
++		a.forwardGuestSockets(ctx, true)
++		a.cleanUp(func() error {
++			return a.cancelGuestSocketForwards(ctx, true)
++		})
++	}
+ 
+ 	if hasGuestAgentDaemon {
+ 		go a.watchGuestAgentEvents(ctx)
+diff --git a/pkg/hostagent/portforward_test.go b/pkg/hostagent/portforward_test.go
+index bb21b672..e57003fe 100644
+--- a/pkg/hostagent/portforward_test.go
++++ b/pkg/hostagent/portforward_test.go
+@@ -5,16 +5,25 @@ package hostagent
+ 
+ import (
+ 	&quot;context&quot;
++	&quot;encoding/json&quot;
++	&quot;io&quot;
++	&quot;os&quot;
++	&quot;path/filepath&quot;
++	&quot;runtime&quot;
++	&quot;slices&quot;
+ 	&quot;testing&quot;
+ 
++	&quot;github.com/lima-vm/sshocker/pkg/ssh&quot;
+ 	&quot;google.golang.org/grpc&quot;
+ 	&quot;google.golang.org/grpc/test/bufconn&quot;
+ 	&quot;google.golang.org/protobuf/types/known/emptypb&quot;
+ 	&quot;gotest.tools/v3/assert&quot;
+ 
++	&quot;github.com/lima-vm/lima/v2/pkg/driver&quot;
+ 	&quot;github.com/lima-vm/lima/v2/pkg/guestagent/api&quot;
+ 	guestagentclient &quot;github.com/lima-vm/lima/v2/pkg/guestagent/api/client&quot;
+ 	&quot;github.com/lima-vm/lima/v2/pkg/limatype&quot;
++	&quot;github.com/lima-vm/lima/v2/pkg/limayaml&quot;
+ )
+ 
+ // invalidIPGuestService streams one port event whose IP is not an IP address.
+@@ -75,3 +84,40 @@ func TestSeparateStaticPortForwardsKeepsGuestSocket(t *testing.T) {
+ 	assert.Equal(t, a.instConfig.PortForwards[0].GuestSocket, &quot;/tmp/guest.sock&quot;)
+ 	assert.Equal(t, a.instConfig.PortForwards[1].GuestPort, 9090)
+ }
++
++type socketForwardingDriver struct{ driver.Driver }
++
++func (socketForwardingDriver) Info(context.Context) driver.Info { return driver.Info{} }
++
++func TestPlainModeForwardsStaticGuestSocket(t *testing.T) {
++	if runtime.GOOS == &quot;windows&quot; {
++		t.Skip(&quot;the ssh stub is a shell script&quot;)
++	}
++	// The startup requirements run ssh; a stub on PATH satisfies them.
++	bin := t.TempDir()
++	assert.NilError(t, os.WriteFile(filepath.Join(bin, &quot;ssh&quot;), []byte(&quot;#!/bin/sh\nexit 0\n&quot;), 0o755))
++	t.Setenv(&quot;PATH&quot;, bin+&quot;:&quot;+os.Getenv(&quot;PATH&quot;))
++	calls, restore := stubForwardSSH(t, nil)
++	defer restore()
++
++	y, err := limayaml.Load(t.Context(), []byte(`
++plain: true
++mountType: reverse-sshfs # normally filled in by the driver
++portForwards:
++- {guestSocket: /run/guest.sock, hostSocket: /tmp/host.sock, static: true}
++- {guestSocket: /run/dynamic.sock, hostSocket: /tmp/dynamic.sock}
++`), &quot;lima.yaml&quot;)
++	assert.NilError(t, err)
++	a := &amp;HostAgent{
++		instConfig:       y,
++		instDir:          t.TempDir(),
++		sshConfig:        &amp;ssh.SSHConfig{},
++		driver:           socketForwardingDriver{},
++		eventEnc:         json.NewEncoder(io.Discard),
++		sshHostKeyPinned: true,
++	}
++	assert.NilError(t, a.startHostAgentRoutines(t.Context()))
++	assert.NilError(t, a.close())
++	got, want := calls(), []forwardCall{{verb: verbForward, local: &quot;/tmp/host.sock&quot;}, {verb: verbCancel, local: &quot;/tmp/host.sock&quot;}}
++	assert.Assert(t, slices.Equal(got, want), &quot;forwardSSH calls: got %v, want %v&quot;, got, want)
++}</code></pre>
+      </details>
+    </div>
+    <div class="card card-important" data-file="pkg/hostagent/port.go">
+      <div class="finding-title" id="I2">
+        <span class="finding-num">I2.</span> <code>guestSocket</code> with a one-port <code>hostPortRange</code> forwards to port 0 <span class="pill pill-claude">Claude Opus 5.6</span> <span class="pill pill-codex">Codex GPT 6.3 Astra</span> <span class="pill pill-gemini">Gemini 3.1 Pro</span> <span class="pill pill-gemini">Gemini 3.5 Flash</span><a href="#I2" class="pilcrow">&#182;</a>
+      </div>
+      <div class="code-file-header"><a href="https://github.com/lima-vm/lima/blob/77dbec406568cca74710f9728d65cbcba87978f8/pkg/hostagent/port.go#L67-L80">pkg/hostagent/port.go</a></div>
+      <pre data-start="67" data-line="72-75"><code class="language-go">func hostAddress(rule limatype.PortForward, guest *api.IPPort) string {
+	if rule.HostSocket != &quot;&quot; {
+		return rule.HostSocket
+	}
+	host := &amp;api.IPPort{Ip: rule.HostIP.String()}
+	if guest.Port == 0 {
+		// guest is a socket
+		host.Port = int32(rule.HostPort)
+	} else {
+		host.Port = guest.Port + int32(rule.HostPortRange[0]-rule.GuestPortRange[0])
+	}
+	return host.HostString()
+}
+</code></pre>
+    <p>Raised in round 1 as I2. The PR makes socket-to-port rules valid. <code>hostPort: 8888</code> works, but <code>hostPortRange: [8888, 8888]</code> does not, because <code>hostAddress</code> reads only <code>HostPort</code> for a socket, and defaulting never fills that from the range. The merge-base rejects both forms, unless the rule also sets a one-port <code>guestPortRange</code>.</p>
+    <p>So the user used to get a validation error, and now the rule passes but the requested port never opens. The default gRPC forwarder listens on a random port instead. Two such rules both resolve to <code>127.0.0.1:0</code>, and because the gRPC forwarder identifies socket forwards by host address alone, it ignores the second one.</p>
+      <details class="fold">
+        <summary>Reproducer</summary>
+      <pre><code class="language-go">// Save as pkg/hostagent/socket_port_range_probe_test.go; run:
+// go test -count=1 -v -run TestGuestSocketToHostPort ./pkg/hostagent
+package hostagent
+
+import (
+	&quot;testing&quot;
+
+	&quot;gotest.tools/v3/assert&quot;
+
+	&quot;github.com/lima-vm/lima/v2/pkg/guestagent/api&quot;
+	&quot;github.com/lima-vm/lima/v2/pkg/limayaml&quot;
+)
+
+func TestGuestSocketToHostPort(t *testing.T) {
+	for _, host := range []string{&quot;hostPort: 8888&quot;, &quot;hostPortRange: [8888, 8888]&quot;} {
+		t.Run(host, func(t *testing.T) {
+			y, err := limayaml.Load(t.Context(), []byte(
+				&quot;images: [{location: /}]\nportForwards: [{guestSocket: /run/guest.sock, &quot;+host+&quot;}]\n&quot;), &quot;lima.yaml&quot;)
+			assert.NilError(t, err)
+			if err := limayaml.Validate(y, false); err != nil {
+				t.Skipf(&quot;rejected: %v&quot;, err)
+			}
+			assert.Equal(t, hostAddress(y.PortForwards[0], &amp;api.IPPort{}), &quot;127.0.0.1:8888&quot;)
+		})
+	}
+}</code></pre>
+      <pre><code class="language-text">$ go test -count=1 -v -run TestGuestSocketToHostPort ./pkg/hostagent
+=== RUN   TestGuestSocketToHostPort
+=== RUN   TestGuestSocketToHostPort/hostPort:_8888
+=== RUN   TestGuestSocketToHostPort/hostPortRange:_[8888,_8888]
+    socket_port_range_probe_test.go:23: assertion failed: 127.0.0.1:0 (string) != 127.0.0.1:8888 (string)
+--- FAIL: TestGuestSocketToHostPort (0.00s)
+    --- PASS: TestGuestSocketToHostPort/hostPort:_8888 (0.00s)
+    --- FAIL: TestGuestSocketToHostPort/hostPortRange:_[8888,_8888] (0.00s)
+FAIL
+FAIL	github.com/lima-vm/lima/v2/pkg/hostagent	0.261s
+FAIL</code></pre>
+      </details>
+    <p>Fix: read the port from <code>HostPortRange</code>. That is safe, because validation rejects a socket rule that has neither a <code>hostSocket</code> nor a valid host port range. The patch also changes the copy in <code>pkg/portfwd/forward.go</code>, which sockets never reach, to keep the two alike.</p>
+      <details class="fold">
+        <summary>Patch</summary>
+      <pre><code class="language-diff">diff --git a/pkg/hostagent/port.go b/pkg/hostagent/port.go
+index bfe99088..dcbca280 100644
+--- a/pkg/hostagent/port.go
++++ b/pkg/hostagent/port.go
+@@ -71,7 +71,7 @@ func hostAddress(rule limatype.PortForward, guest *api.IPPort) string {
+ 	host := &amp;api.IPPort{Ip: rule.HostIP.String()}
+ 	if guest.Port == 0 {
+ 		// guest is a socket
+-		host.Port = int32(rule.HostPort)
++		host.Port = int32(rule.HostPortRange[0])
+ 	} else {
+ 		host.Port = guest.Port + int32(rule.HostPortRange[0]-rule.GuestPortRange[0])
+ 	}
+diff --git a/pkg/hostagent/port_test.go b/pkg/hostagent/port_test.go
+index a09a4db8..9711d98b 100644
+--- a/pkg/hostagent/port_test.go
++++ b/pkg/hostagent/port_test.go
+@@ -10,6 +10,7 @@ import (
+ 
+ 	&quot;github.com/lima-vm/lima/v2/pkg/guestagent/api&quot;
+ 	&quot;github.com/lima-vm/lima/v2/pkg/limatype&quot;
++	&quot;github.com/lima-vm/lima/v2/pkg/limayaml&quot;
+ )
+ 
+ func testPortForwarder(sshLocalPort int) *portForwarder {
+@@ -36,3 +37,13 @@ func TestPortForwardRulesStillForwardOtherPorts(t *testing.T) {
+ 		assert.Equal(t, hostAddr, &quot;127.0.0.1:8080&quot;, &quot;guest %s:8080&quot;, guestIP)
+ 	}
+ }
++
++func TestHostAddressForGuestSocket(t *testing.T) {
++	for _, rule := range []limatype.PortForward{
++		{GuestSocket: &quot;/run/guest.sock&quot;, HostPort: 8888},
++		{GuestSocket: &quot;/run/guest.sock&quot;, HostPortRange: [2]int{8888, 8888}},
++	} {
++		limayaml.FillPortForwardDefaults(&amp;rule, &quot;&quot;, limatype.User{Name: new(&quot;user&quot;), UID: new(uint32(1000)), Home: new(&quot;/home/user&quot;)}, nil)
++		assert.Equal(t, hostAddress(rule, &amp;api.IPPort{}), &quot;127.0.0.1:8888&quot;)
++	}
++}
+diff --git a/pkg/portfwd/forward.go b/pkg/portfwd/forward.go
+index 93c8ba11..eae779d3 100644
+--- a/pkg/portfwd/forward.go
++++ b/pkg/portfwd/forward.go
+@@ -165,7 +165,7 @@ func hostAddress(rule limatype.PortForward, guest *api.IPPort) string {
+ 	host := &amp;api.IPPort{Ip: rule.HostIP.String()}
+ 	if guest.Port == 0 {
+ 		// guest is a socket
+-		host.Port = int32(rule.HostPort)
++		host.Port = int32(rule.HostPortRange[0])
+ 	} else {
+ 		host.Port = guest.Port + int32(rule.HostPortRange[0]-rule.GuestPortRange[0])
+ 	}</code></pre>
+      </details>
+    </div>
+    <hr>
+    <h2 id="suggestions" class="section-suggestion">Suggestions <a href="#suggestions" class="pilcrow">&#182;</a></h2>
+
+    <div class="card card-suggestion" data-file="pkg/portfwd/forward.go">
+      <div class="finding-title" id="S1">
+        <span class="finding-num">S1.</span> A static UDP rule blocks its UDP port and tries to forward its TCP port twice <span class="pill pill-claude">Claude Opus 5.6</span> <span class="pill pill-codex">Codex GPT 6.3 Astra</span> <span class="pill pill-gemini">Gemini 3.1 Pro</span> <span class="pill pill-gemini">Gemini 3.5 Flash</span><a href="#S1" class="pilcrow">&#182;</a>
+      </div>
+      <div class="code-file-header"><a href="https://github.com/lima-vm/lima/blob/77dbec406568cca74710f9728d65cbcba87978f8/pkg/portfwd/forward.go#L146-L161">pkg/portfwd/forward.go</a></div>
+      <pre data-start="146" data-line="151-156"><code class="language-go">func (fw *Forwarder) isPortStaticallyForwarded(guest *api.IPPort) bool {
+	for _, rule := range fw.rules {
+		if !rule.Static || rule.GuestSocket != &quot;&quot; || rule.Ignore {
+			continue
+		}
+		if rule.Proto != limatype.ProtoAny &amp;&amp; rule.Proto != limatype.Proto(guest.Protocol) {
+			continue
+		}
+		if guest.Port &gt;= int32(rule.GuestPortRange[0]) &amp;&amp; guest.Port &lt;= int32(rule.GuestPortRange[1]) {
+			return true
+		}
+	}
+	return false
+}
+
+func hostAddress(rule limatype.PortForward, guest *api.IPPort) string {</code></pre>
+    <p>Round 1 S1, unaddressed. <code>addStaticPortForwardsFromList</code> sets up TCP forwards only, so a static UDP port is never forwarded, but this check skips it as if it were. A static rule that omits <code>proto</code> blocks UDP in the same way. The merge-base does this too, but the new assertion at <a href="https://github.com/lima-vm/lima/blob/77dbec406568cca74710f9728d65cbcba87978f8/pkg/portfwd/forward_test.go#L94"><code>pkg/portfwd/forward_test.go:94</code></a> now requires it.</p>
+      <div class="code-file-header"><a href="https://github.com/lima-vm/lima/blob/77dbec406568cca74710f9728d65cbcba87978f8/pkg/portfwd/forward_test.go#L89-L99">pkg/portfwd/forward_test.go</a></div>
+      <pre data-start="89" data-line="94"><code class="language-go">	assert.Equal(t, rules[0].GuestPortRange, [2]int{0, 0})
+
+	fw := &amp;Forwarder{rules: rules}
+	assert.Equal(t, fw.isPortStaticallyForwarded(&amp;api.IPPort{Ip: &quot;127.0.0.1&quot;, Port: 18080, Protocol: string(limatype.ProtoTCP)}), false)
+	assert.Equal(t, fw.isPortStaticallyForwarded(&amp;api.IPPort{Ip: &quot;127.0.0.1&quot;, Port: 5353, Protocol: string(limatype.ProtoTCP)}), false)
+	assert.Equal(t, fw.isPortStaticallyForwarded(&amp;api.IPPort{Ip: &quot;127.0.0.1&quot;, Port: 5353, Protocol: string(limatype.ProtoUDP)}), true)
+	assert.Equal(t, fw.isPortStaticallyForwarded(&amp;api.IPPort{Ip: &quot;127.0.0.1&quot;, Port: 8080, Protocol: string(limatype.ProtoTCP)}), false)
+	assert.Equal(t, fw.isPortStaticallyForwarded(&amp;api.IPPort{Ip: &quot;127.0.0.1&quot;, Port: 9090, Protocol: string(limatype.ProtoTCP)}), true)
+
+	// Even if a static guestSocket rule carries a populated GuestPortRange, it must not block dynamic ports.
+	fwWithRange := &amp;Forwarder{rules: []limatype.PortForward{</code></pre>
+    <p>For <code>{guestPort: 5353, proto: udp, static: true}</code>, the setup code falls through to the catch-all rule and forwards TCP 5353. With the new protocol check, the gRPC forwarder then tries to forward TCP 5353 as well.</p>
+    <p>Fix: return false from <code>isPortStaticallyForwarded</code> for any guest protocol but TCP, skip UDP rules in <code>addStaticPortForwardsFromList</code>, and change that assertion to <code>false</code>. The UDP port is then forwarded dynamically, to the configured host port.</p>
+    </div>
+    <div class="card card-suggestion" data-file="pkg/hostagent/hostagent.go">
+      <div class="finding-title" id="S2">
+        <span class="finding-num">S2.</span> <code>ignore: true</code> on a static socket rule no longer has any effect <span class="pill pill-codex">Codex GPT 6.3 Astra</span> <span class="pill pill-gemini">Gemini 3.5 Flash</span><a href="#S2" class="pilcrow">&#182;</a>
+      </div>
+      <div class="code-file-header"><a href="https://github.com/lima-vm/lima/blob/77dbec406568cca74710f9728d65cbcba87978f8/pkg/hostagent/hostagent.go#L614-L626">pkg/hostagent/hostagent.go</a></div>
+      <pre data-start="614" data-line="619-621"><code class="language-go">// forwardGuestSockets forwards reverse guestSocket rules, and all of them when useSSHFwd
+// is set, over SSH; the other rules go over the gRPC tunnel.
+func (a *HostAgent) forwardGuestSockets(ctx context.Context, useSSHFwd bool) {
+	sshAddress, sshPort := a.sshAddressPort()
+	dialContext := portfwd.DialContextToGRPCTunnel(a.getClient)
+	for _, rule := range a.instConfig.PortForwards {
+		if rule.GuestSocket != &quot;&quot; {
+			local := hostAddress(rule, &amp;guestagentapi.IPPort{})
+			if useSSHFwd || rule.Reverse {
+				_ = forwardSSH(ctx, a.sshConfig, sshAddress, sshPort, local, rule.GuestSocket, verbForward, rule.Reverse)
+			} else {
+				a.grpcPortForwarder.ForwardStatic(ctx, dialContext, &quot;unix&quot;, local, rule.GuestSocket)
+			}</code></pre>
+    <p>Round 1 S2, unaddressed. <code>forwardGuestSockets</code> never checks <code>Ignore</code>. The merge-base dropped static socket rules before this loop, so an ignored one was not forwarded, and now it is. For non-static socket rules, <code>ignore: true</code> has no effect at the merge-base either, and few templates are likely to combine <code>static</code> and <code>ignore</code>.</p>
+    <p>Fix: add <code>&amp;&amp; !rule.Ignore</code> here and in <code>cancelGuestSocketForwards</code> at line 636. This also makes <code>ignore: true</code> work for non-static socket rules.</p>
+    </div>
+    <div class="card card-suggestion" data-file="pkg/hostagent/hostagent.go">
+      <div class="finding-title" id="S3">
+        <span class="finding-num">S3.</span> A socket-to-port forward that fails over SSH leaves no message <span class="pill pill-claude">Claude Opus 5.6</span> <span class="pill pill-codex">Codex GPT 6.3 Astra</span><a href="#S3" class="pilcrow">&#182;</a>
+      </div>
+      <div class="code-file-header"><a href="https://github.com/lima-vm/lima/blob/77dbec406568cca74710f9728d65cbcba87978f8/pkg/hostagent/hostagent.go#L617-L629">pkg/hostagent/hostagent.go</a></div>
+      <pre data-start="617" data-line="622-624"><code class="language-go">	sshAddress, sshPort := a.sshAddressPort()
+	dialContext := portfwd.DialContextToGRPCTunnel(a.getClient)
+	for _, rule := range a.instConfig.PortForwards {
+		if rule.GuestSocket != &quot;&quot; {
+			local := hostAddress(rule, &amp;guestagentapi.IPPort{})
+			if useSSHFwd || rule.Reverse {
+				_ = forwardSSH(ctx, a.sshConfig, sshAddress, sshPort, local, rule.GuestSocket, verbForward, rule.Reverse)
+			} else {
+				a.grpcPortForwarder.ForwardStatic(ctx, dialContext, &quot;unix&quot;, local, rule.GuestSocket)
+			}
+		}
+	}
+}</code></pre>
+    <p><code>forwardSSH</code> logs a failure only when the host side is a socket path, and this caller discards the returned error. The PR makes <code>guestSocket</code> with a plain <code>hostPort</code> valid. With <code>LIMA_SSH_PORT_FORWARDER=true</code>, which Colima sets by default, a host port that is already in use then leaves the user without a forward and without a log line. With an <code>ssh</code> stub that exits 255, the <code>hostPort</code> rule did not log anything at info level or above, while a <code>hostSocket</code> rule logged a warning. I1&#39;s patch sends plain mode through this code too.</p>
+    <p>Fix: log the returned error when <code>rule.HostSocket</code> is empty. For a <code>hostSocket</code> rule, <code>forwardSSH</code> already logs a failed <code>ssh</code> command, though not a failure to create the socket&#39;s directory.</p>
+    </div>
+    <div class="card card-suggestion" data-file="pkg/portfwd/forward.go">
+      <div class="finding-title" id="S4">
+        <span class="finding-num">S4.</span> A port with <code>static</code> and <code>ignore</code> is now forwarded for wildcard listeners <span class="pill pill-claude">Claude Opus 5.6</span><a href="#S4" class="pilcrow">&#182;</a>
+      </div>
+      <div class="code-file-header"><a href="https://github.com/lima-vm/lima/blob/77dbec406568cca74710f9728d65cbcba87978f8/pkg/portfwd/forward.go#L143-L155">pkg/portfwd/forward.go</a></div>
+      <pre data-start="143" data-line="148-150"><code class="language-go">	return &quot;&quot;, guest.HostString()
+}
+
+func (fw *Forwarder) isPortStaticallyForwarded(guest *api.IPPort) bool {
+	for _, rule := range fw.rules {
+		if !rule.Static || rule.GuestSocket != &quot;&quot; || rule.Ignore {
+			continue
+		}
+		if rule.Proto != limatype.ProtoAny &amp;&amp; rule.Proto != limatype.Proto(guest.Protocol) {
+			continue
+		}
+		if guest.Port &gt;= int32(rule.GuestPortRange[0]) &amp;&amp; guest.Port &lt;= int32(rule.GuestPortRange[1]) {
+			return true</code></pre>
+    <p>Take <code>{guestPort: 8080, static: true, ignore: true}</code> and a guest that listens on <code>0.0.0.0:8080</code>. The merge-base skipped the port. Now <code>forwardingAddresses</code> passes over the ignore rule, whose <code>guestIP</code> defaults to <code>127.0.0.1</code>, and the catch-all rule forwards the port to <code>127.0.0.1:8080</code> on the host. The new test covers only a guest listener on <code>127.0.0.1</code>.</p>
+    <p>The same rule without <code>static</code> already behaves this way, and <a href="https://github.com/lima-vm/lima/issues/5898" class="gh-ref" data-title="portForwards: static guestSocket rule is dropped and disables all dynamic port forwarding" data-state="open" data-type="issue">#5898</a> asks for this check, so the new behavior is consistent.</p>
+    <p>Fix: keep the check, and mention the change in the commit message.</p>
+    </div>
+    <div class="card card-suggestion" data-file="pkg/limayaml/validate.go">
+      <div class="finding-title" id="S5">
+        <span class="finding-num">S5.</span> A UDP rule for a socket and a host port passes validation and gets a TCP listener <span class="pill pill-codex">Codex GPT 6.3 Astra</span><a href="#S5" class="pilcrow">&#182;</a>
+      </div>
+      <div class="code-file-header"><a href="https://github.com/lima-vm/lima/blob/77dbec406568cca74710f9728d65cbcba87978f8/pkg/limayaml/validate.go#L398-L410">pkg/limayaml/validate.go</a></div>
+      <pre data-start="398" data-line="403-405"><code class="language-go">		}
+		if rule.GuestSocket != &quot;&quot; {
+			if !path.IsAbs(rule.GuestSocket) {
+				errs = errors.Join(errs, fmt.Errorf(&quot;field `%s.guestSocket` must be an absolute path, but is %#q&quot;, field, rule.GuestSocket))
+			}
+			if rule.HostSocket == &quot;&quot; &amp;&amp; rule.HostPortRange[1]-rule.HostPortRange[0] &gt; 0 {
+				errs = errors.Join(errs, fmt.Errorf(&quot;field `%s.guestSocket` can only be mapped to a single port or socket. not a range&quot;, field))
+			}
+		}
+		if rule.HostSocket != &quot;&quot; {
+			if !filepath.IsAbs(rule.HostSocket) {
+				// should be unreachable because FillDefault() will prepend the instance directory to relative names
+				errs = errors.Join(errs, fmt.Errorf(&quot;field `%s.hostSocket` must be an absolute path, but is %#q&quot;, field, rule.HostSocket))</code></pre>
+    <p>The merge-base rejects <code>{guestSocket: /run/guest.sock, hostPort: 8888, proto: udp}</code>, because it gives the rule a default guest range of 1-65535, which does not match the single host port. Now the rule passes, and both forwarders open a TCP port. The combination has no useful meaning, so an error would help more than a TCP forward.</p>
+    <p>Fix: reject <code>proto: udp</code> when <code>guestSocket</code> is set and <code>hostSocket</code> is empty. Leave socket-to-socket rules alone, because <code>proto: udp</code> passes there today.</p>
+    </div>
+    <div class="card card-suggestion" data-file="pkg/limayaml/defaults.go">
+      <div class="finding-title" id="S6">
+        <span class="finding-num">S6.</span> The range default checks <code>guestSocket</code> before expanding its template <span class="pill pill-codex">Codex GPT 6.3 Astra</span> <span class="pill pill-gemini">Gemini 3.5 Flash</span><a href="#S6" class="pilcrow">&#182;</a>
+      </div>
+      <div class="code-file-header"><a href="https://github.com/lima-vm/lima/blob/77dbec406568cca74710f9728d65cbcba87978f8/pkg/limayaml/defaults.go#L772-L783">pkg/limayaml/defaults.go</a></div>
+      <pre data-start="772" data-line="777-778"><code class="language-go">		rule.GuestIPMustBeZero = new(rule.GuestIP.Equal(net.IPv4zero))
+	}
+	if rule.HostIP == nil {
+		rule.HostIP = IPv4loopback1
+	}
+	if rule.GuestSocket == &quot;&quot; &amp;&amp; rule.GuestPortRange[0] == 0 &amp;&amp; rule.GuestPortRange[1] == 0 {
+		if rule.GuestPort == 0 {
+			rule.GuestPortRange[0] = 1
+			rule.GuestPortRange[1] = 65535
+		} else {
+			rule.GuestPortRange[0] = rule.GuestPort
+			rule.GuestPortRange[1] = rule.GuestPort</code></pre>
+    <p>Round 1 S3, unaddressed. When a <code>guestSocket</code> template expands to an empty string, the rule becomes an ordinary port rule. But this check runs before the expansion, still sees a <code>guestSocket</code>, and leaves the range at <code>[0, 0]</code>. With <code>guestPort: 8080</code> and <code>hostPort: 18080</code>, validation passes at the merge-base and now reports three errors. Such a rule fails as soon as the template produces a path, because <code>guestPort</code> and <code>guestSocket</code> exclude each other, so probably few people depend on it.</p>
+    <p>Fix: move the <code>guestSocket</code> expansion at lines 786-792 above this block.</p>
+    </div>
+    <div class="card card-suggestion" data-file="pkg/limayaml/validate.go">
+      <div class="finding-title" id="S7">
+        <span class="finding-num">S7.</span> <code>guestPort</code> with <code>guestSocket</code> now reports a second, misleading error <span class="pill pill-codex">Codex GPT 6.3 Astra</span> <span class="pill pill-gemini">Gemini 3.5 Flash</span><a href="#S7" class="pilcrow">&#182;</a>
+      </div>
+      <div class="code-file-header"><a href="https://github.com/lima-vm/lima/blob/77dbec406568cca74710f9728d65cbcba87978f8/pkg/limayaml/validate.go#L353-L368">pkg/limayaml/validate.go</a></div>
+      <pre data-start="353" data-line="358-363"><code class="language-go">		field := fmt.Sprintf(&quot;portForwards[%d]&quot;, i)
+		if *rule.GuestIPMustBeZero &amp;&amp; !rule.GuestIP.Equal(net.IPv4zero) {
+			errs = errors.Join(errs, fmt.Errorf(&quot;field `%s.guestIPMustBeZero` can only be true when field `%s.guestIP` is 0.0.0.0&quot;, field, field))
+		}
+		if rule.GuestPort != 0 {
+			if rule.GuestSocket != &quot;&quot; {
+				errs = errors.Join(errs, fmt.Errorf(&quot;field `%s.guestPort` must be 0 when field `%s.guestSocket` is set&quot;, field, field))
+			}
+			if rule.GuestPort != rule.GuestPortRange[0] {
+				errs = errors.Join(errs, fmt.Errorf(&quot;field `%s.guestPort` must match field `%s.guestPortRange[0]`&quot;, field, field))
+			}
+			// redundant validation to make sure the error contains the correct field name
+			if err := validatePort(field+&quot;.guestPort&quot;, rule.GuestPort); err != nil {
+				errs = errors.Join(errs, err)
+			}
+		}</code></pre>
+    <p>Round 1 S4, unaddressed. The user gets the correct error, followed by a complaint that <code>guestPort</code> does not match a <code>guestPortRange</code> they never set.</p>
+    <p>Fix: make the second check an <code>else if</code> of the first.</p>
+    </div>
+    <div class="card card-suggestion" data-file="pkg/hostagent/hostagent.go">
+      <div class="finding-title" id="S8">
+        <span class="finding-num">S8.</span> Debug output calls static socket rules non-static <span class="pill pill-codex">Codex GPT 6.3 Astra</span> <span class="pill pill-gemini">Gemini 3.5 Flash</span><a href="#S8" class="pilcrow">&#182;</a>
+      </div>
+      <div class="code-file-header"><a href="https://github.com/lima-vm/lima/blob/77dbec406568cca74710f9728d65cbcba87978f8/pkg/hostagent/hostagent.go#L968-L981">pkg/hostagent/hostagent.go</a></div>
+      <pre data-start="968" data-line="973-976"><code class="language-go">	for i := range len(a.instConfig.PortForwards) {
+		rule := a.instConfig.PortForwards[i]
+		if rule.Static &amp;&amp; rule.GuestSocket == &quot;&quot; {
+			logrus.Debugf(&quot;Found static port forward: guest=%d host=%d&quot;, rule.GuestPort, rule.HostPort)
+			staticPortForwards = append(staticPortForwards, rule)
+		} else {
+			logrus.Debugf(&quot;Found non-static port forward: guest=%d host=%d&quot;, rule.GuestPort, rule.HostPort)
+			nonStaticPortForwards = append(nonStaticPortForwards, rule)
+		}
+	}
+
+	logrus.Debugf(&quot;Static port forwards: %d, Non-static port forwards: %d&quot;, len(staticPortForwards), len(nonStaticPortForwards))
+
+	a.instConfig.PortForwards = nonStaticPortForwards</code></pre>
+    <p>Round 1 S6, unaddressed. A static socket rule takes this branch and logs <code>Found non-static port forward: guest=0 host=0</code>. The summary at line 979 counts it as non-static too.</p>
+      <div class="code-file-header"><a href="https://github.com/lima-vm/lima/blob/77dbec406568cca74710f9728d65cbcba87978f8/pkg/hostagent/hostagent.go#L974-L984">pkg/hostagent/hostagent.go</a></div>
+      <pre data-start="974" data-line="979"><code class="language-go">			logrus.Debugf(&quot;Found non-static port forward: guest=%d host=%d&quot;, rule.GuestPort, rule.HostPort)
+			nonStaticPortForwards = append(nonStaticPortForwards, rule)
+		}
+	}
+
+	logrus.Debugf(&quot;Static port forwards: %d, Non-static port forwards: %d&quot;, len(staticPortForwards), len(nonStaticPortForwards))
+
+	a.instConfig.PortForwards = nonStaticPortForwards
+	return staticPortForwards
+}
+</code></pre>
+    <p>Fix: rename the slice to <code>remainingPortForwards</code>, reword both messages, and log the socket paths for socket rules.</p>
+    </div>
+    <div class="card card-suggestion" data-file="pkg/portfwd/forward_test.go">
+      <div class="finding-title" id="S9">
+        <span class="finding-num">S9.</span> Two behaviors of the PR have no test <span class="pill pill-claude">Claude Opus 5.6</span> <span class="pill pill-codex">Codex GPT 6.3 Astra</span> <span class="pill pill-gemini">Gemini 3.5 Flash</span><a href="#S9" class="pilcrow">&#182;</a>
+      </div>
+    <p>Round 1 S7 and S8, unaddressed. With <code>rule.Proto != limatype.ProtoAny &amp;&amp;</code> deleted from <a href="https://github.com/lima-vm/lima/blob/77dbec406568cca74710f9728d65cbcba87978f8/pkg/portfwd/forward.go#L151"><code>pkg/portfwd/forward.go:151</code></a>, all three packages still pass. Without that condition, Lima would try to forward the TCP port of every static rule that omits <code>proto</code> a second time.</p>
+      <div class="code-file-header"><a href="https://github.com/lima-vm/lima/blob/77dbec406568cca74710f9728d65cbcba87978f8/pkg/portfwd/forward.go#L146-L156">pkg/portfwd/forward.go</a></div>
+      <pre data-start="146" data-line="151"><code class="language-go">func (fw *Forwarder) isPortStaticallyForwarded(guest *api.IPPort) bool {
+	for _, rule := range fw.rules {
+		if !rule.Static || rule.GuestSocket != &quot;&quot; || rule.Ignore {
+			continue
+		}
+		if rule.Proto != limatype.ProtoAny &amp;&amp; rule.Proto != limatype.Proto(guest.Protocol) {
+			continue
+		}
+		if guest.Port &gt;= int32(rule.GuestPortRange[0]) &amp;&amp; guest.Port &lt;= int32(rule.GuestPortRange[1]) {
+			return true
+		}</code></pre>
+    <p><code>TestValidatePortForwardGuestSocket</code> does not cover <code>guestSocket</code> with <code>hostPort</code>. <code>templates/default.yaml</code> documents that combination, and the merge-base rejects it.</p>
+    <p>Deleting <code>rule.GuestSocket == &quot;&quot; ||</code> from <a href="https://github.com/lima-vm/lima/blob/77dbec406568cca74710f9728d65cbcba87978f8/pkg/limayaml/validate.go#L382"><code>pkg/limayaml/validate.go:382</code></a> also leaves all tests passing. That clause matters only for the empty template in S6, so it does not need its own test once S6 is fixed.</p>
+      <div class="code-file-header"><a href="https://github.com/lima-vm/lima/blob/77dbec406568cca74710f9728d65cbcba87978f8/pkg/limayaml/validate.go#L377-L387">pkg/limayaml/validate.go</a></div>
+      <pre data-start="377" data-line="382"><code class="language-go">			if err := validatePort(field+&quot;.hostPort&quot;, rule.HostPort); err != nil {
+				errs = errors.Join(errs, err)
+			}
+		}
+		for j := range 2 {
+			if rule.GuestSocket == &quot;&quot; || rule.GuestPortRange != [2]int{0, 0} {
+				if err := validatePort(fmt.Sprintf(&quot;%s.guestPortRange[%d]&quot;, field, j), rule.GuestPortRange[j]); err != nil {
+					errs = errors.Join(errs, err)
+				}
+			}
+			if rule.HostSocket == &quot;&quot; {</code></pre>
+    <p>Fix: add <code>{GuestPort: 10080, Static: true}</code> here and assert that TCP 10080 is statically forwarded. Add a <code>hostPort</code> row to <code>TestValidatePortForwardGuestSocket</code>. Both fail without the code they cover.</p>
+    </div>
+    <div class="card card-suggestion" data-file="pkg/portfwd/forward_test.go">
+      <div class="finding-title" id="S10">
+        <span class="finding-num">S10.</span> Two existing test helpers gained arguments they do not need <span class="pill pill-codex">Codex GPT 6.3 Astra</span> <span class="pill pill-gemini">Gemini 3.5 Flash</span><a href="#S10" class="pilcrow">&#182;</a>
+      </div>
+      <div class="code-file-header"><a href="https://github.com/lima-vm/lima/blob/77dbec406568cca74710f9728d65cbcba87978f8/pkg/portfwd/forward_test.go#L19-L32">pkg/portfwd/forward_test.go</a></div>
+      <pre data-start="19" data-line="24-27"><code class="language-go">func testForwarder() *Forwarder {
+	rules := []limatype.PortForward{
+		{GuestPortRange: [2]int{1, 65535}, Proto: limatype.ProtoTCP, Ignore: true},
+		{},
+	}
+	user := limatype.User{Name: new(&quot;user&quot;), UID: new(uint32(1000)), Home: new(&quot;/home/user.linux&quot;)}
+	for i := range rules {
+		limayaml.FillPortForwardDefaults(&amp;rules[i], &quot;/tmp/inst&quot;, user, nil)
+	}
+	return &amp;Forwarder{rules: rules}
+}
+
+func TestForwardingAddressesRejectsUnknownProto(t *testing.T) {
+	fw := testForwarder()</code></pre>
+    <p>Round 1 S9, unaddressed. <code>FillPortForwardDefaults</code> reads the user only to expand <code>guestSocket</code>, and the rules in <code>testForwarder</code> and <code>ignoreAllForwarder</code> (line 55) do not have one.</p>
+      <div class="code-file-header"><a href="https://github.com/lima-vm/lima/blob/77dbec406568cca74710f9728d65cbcba87978f8/pkg/portfwd/forward_test.go#L50-L60">pkg/portfwd/forward_test.go</a></div>
+      <pre data-start="50" data-line="55"><code class="language-go">func ignoreAllForwarder(guestIPMustBeZero *bool) *Forwarder {
+	rules := []limatype.PortForward{
+		{GuestIP: net.IPv4zero, GuestIPMustBeZero: guestIPMustBeZero, Proto: limatype.ProtoAny, Ignore: true},
+		{},
+	}
+	user := limatype.User{Name: new(&quot;user&quot;), UID: new(uint32(1000)), Home: new(&quot;/home/user.linux&quot;)}
+	for i := range rules {
+		limayaml.FillPortForwardDefaults(&amp;rules[i], &quot;/tmp/inst&quot;, user, nil)
+	}
+	return &amp;Forwarder{rules: rules}
+}</code></pre>
+    <p>Fix: restore both helpers. Only <code>TestIsPortStaticallyForwarded</code> needs the user.</p>
+    </div>
+    <hr>
+    <h2 id="design-observations" class="section-design">Design Observations <a href="#design-observations" class="pilcrow">&#182;</a></h2>
+
+    <div class="card card-design">
+    <h3 id="concerns">Concerns <a href="#concerns" class="pilcrow">&#182;</a></h3>
+    <ul>
+      <li><strong>Maintainers have not decided who forwards static sockets without a guest agent</strong> (in-scope) <span class="pill pill-claude">Claude Opus 5.6</span> <span class="pill pill-codex">Codex GPT 6.3 Astra</span> <span class="pill pill-gemini">Gemini 3.5 Flash</span>. <a href="https://github.com/lima-vm/lima/issues/5898" class="gh-ref" data-title="portForwards: static guestSocket rule is dropped and disables all dynamic port forwarding" data-state="open" data-type="issue">#5898</a> asks whether they should go through <code>forwardGuestSockets</code> or be set up separately. The PR&#39;s choice treats static and non-static sockets alike. By default the guest agent then connects to the guest socket as root, so the socket&#39;s permissions do not matter. But I1&#39;s patch forwards over SSH in plain mode, and that works only when the lima user can access the socket.</li>
+      <li><strong>The code that sets up static forwards and the code that skips them disagree</strong> (future) <span class="pill pill-claude">Claude Opus 5.6</span> <span class="pill pill-codex">Codex GPT 6.3 Astra</span> <span class="pill pill-gemini">Gemini 3.5 Flash</span>. A static <code>guestPortRange</code> rule does not set up a forward, but it still blocks its whole range, and the skip check does not compare <code>guestIP</code>. Both predate the PR. If the setup code recorded the forwards it created, the skip check could read that record, which would also fix S1.</li>
+      <li><em></em>The socket check in <code>addStaticPortForwardsFromList</code> is redundant<em></em> (in-scope) <span class="pill pill-claude">Claude Opus 5.6</span> <span class="pill pill-codex">Codex GPT 6.3 Astra</span> <span class="pill pill-gemini">Gemini 3.5 Flash</span>. Its only caller passes a list without socket rules, so the condition at <a href="https://github.com/lima-vm/lima/blob/77dbec406568cca74710f9728d65cbcba87978f8/pkg/hostagent/hostagent.go#L943"><code>pkg/hostagent/hostagent.go:943</code></a> is always true. S1&#39;s fix can replace it.</li>
+    </ul>
+    <h3 id="strengths">Strengths <a href="#strengths" class="pilcrow">&#182;</a></h3>
+    <ul>
+      <li>The PR stops defaulting a port range for socket rules, and <code>isPortStaticallyForwarded</code> also skips those rules, so a socket rule with an explicit range does not block ports either <span class="pill pill-claude">Claude Opus 5.6</span> <span class="pill pill-codex">Codex GPT 6.3 Astra</span>.</li>
+      <li>Leaving socket rules in <code>a.instConfig.PortForwards</code> reuses the existing setup and cancel code, so reverse rules and <code>LIMA_SSH_PORT_FORWARDER</code> keep working <span class="pill pill-codex">Codex GPT 6.3 Astra</span>.</li>
+    </ul>
+    </div>
+    <hr>
+    <h2 id="testing-assessment">Testing Assessment <a href="#testing-assessment" class="pilcrow">&#182;</a></h2>
+
+    <div class="card card-neutral">
+    <p>This review ran the <code>pkg/limayaml</code>, <code>pkg/portfwd</code> and <code>pkg/hostagent</code> tests on the reviewed commit and on its merge with master (<a href="https://github.com/lima-vm/lima/commit/42be58e6"><code>42be58e6</code></a>), and all pass. They also pass with both patches applied, and <code>golangci-lint</code> reports no issues. All CI jobs on <a href="https://github.com/lima-vm/lima/commit/77dbec40"><code>77dbec40</code></a> pass.</p>
+    <p>No CI job boots a VM with a static <code>guestSocket</code> rule. The author (vz) and a reviewer (QEMU) each tested one by hand outside plain mode, before the rebase. This review did not start a VM.</p>
+    <p>Missing tests, most important first:</p>
+    <ol>
+      <li>Static <code>guestSocket</code> in plain mode (required, in I1&#39;s patch).</li>
+      <li><code>guestSocket</code> with a one-port <code>hostPortRange</code> (required, in I2&#39;s patch).</li>
+      <li>A static rule that omits <code>proto</code>, and validation of <code>guestSocket</code> with <code>hostPort</code> (optional, S9).</li>
+    </ol>
+    </div>
+    <hr>
+    <h2 id="documentation-assessment">Documentation Assessment <a href="#documentation-assessment" class="pilcrow">&#182;</a></h2>
+
+    <div class="card card-neutral">
+    <p><a href="https://github.com/lima-vm/lima/blob/77dbec406568cca74710f9728d65cbcba87978f8/website/content/en/docs/config/plain.md#L53"><code>website/content/en/docs/config/plain.md:53</code></a> and <a href="https://github.com/lima-vm/lima/blob/77dbec406568cca74710f9728d65cbcba87978f8/website/content/en/docs/config/port.md#L8"><code>website/content/en/docs/config/port.md:8</code></a> are wrong for socket rules until I1 is fixed.</p>
+    <p>The PR description is out of date in one place and wrong in another. It says that <code>Validate</code> skips <code>guestPortRange</code> whenever <code>guestSocket</code> is set, but <a href="https://github.com/lima-vm/lima/commit/4e993f5b"><code>4e993f5b</code></a> made it skip only the unset range <code>[0, 0]</code>. It also says that static UDP rules do not block dynamic UDP forwarding, but they do (S1).</p>
+    </div>
+    <hr>
+    <h2 id="commit-structure">Commit Structure <a href="#commit-structure" class="pilcrow">&#182;</a></h2>
+
+    <div class="card card-neutral">
+    <p>Squash the four commits into one, as Lima asks. Since the rebase, the first three do not compile, because the type conversion comes only in the fourth.</p>
+    </div>
+    <hr>
+    <h2 id="acknowledged-limitations">Acknowledged Limitations <a href="#acknowledged-limitations" class="pilcrow">&#182;</a></h2>
+
+    <div class="card card-neutral">
+    <ul>
+      <li><em></em>An explicit <code>guestPortRange</code> on a socket rule is accepted and ignored<em></em> (round 1 S5). The merge-base does the same, and there a one-port range was the only way to forward a socket to a port. An error would break those templates, so do not suggest one again.</li>
+      <li><em></em><code>TestValidatePortForwardGuestSocket</code> fails when the developer&#39;s own <code>override.yaml</code> sets <code>plain: true</code>.<em></em> <code>Load</code> reads <code>$LIMA_HOME/_config</code>. Under the same override, <code>TestValidateMountRelativePathWithoutMountPoint</code> already panics at the merge-base, so tests in this file already depended on the developer&#39;s configuration before this PR.</li>
+    </ul>
+    </div>
+    <hr>
+    <h2 id="unresolved-feedback">Unresolved Feedback <a href="#unresolved-feedback" class="pilcrow">&#182;</a></h2>
+
+    <div class="card card-neutral">
+    <ul>
+      <li>The author&#39;s reply to round 1 covers only the rebase and the type conversion. I1, I2 and the suggestions have not been answered.</li>
+      <li>Maintainers have not answered the question in <a href="https://github.com/lima-vm/lima/issues/5898" class="gh-ref" data-title="portForwards: static guestSocket rule is dropped and disables all dynamic port forwarding" data-state="open" data-type="issue">#5898</a> about static sockets without a guest agent. See the first concern above.</li>
+    </ul>
+    </div>
+    <hr>
+    <h2 id="agent-performance-retro">Agent Performance Retro <a href="#agent-performance-retro" class="pilcrow">&#182;</a></h2>
+
+    <div class="card card-neutral">
+    <h3 id="claude-opus-5-6"><span class="pill pill-claude">Claude Opus 5.6</span> <a href="#claude-opus-5-6" class="pilcrow">&#182;</a></h3>
+    <p>Claude went beyond the round 1 findings that the prompt listed. It deleted each new condition in turn and named the test that fails, which showed that two of them are untested (S9). It was the only agent to find the wildcard change (S4), by comparing the merge-base with the head, and it rated that correctly because it checked how the rule behaves without <code>static</code>. It argued for dropping the empty-template finding (S6) because validation rejects such a rule, but it did not try the <code>guestPort</code> form, which works at the merge-base.</p>
+    <h3 id="codex-gpt-6-3-astra"><span class="pill pill-codex">Codex GPT 6.3 Astra</span> <a href="#codex-gpt-6-3-astra" class="pilcrow">&#182;</a></h3>
+    <p>Codex traced what the relaxed validation newly allows and found the UDP combination (S5) as well as the silent SSH failure (S3). It compared its reproducers with the merge-base, which kept its regression labels accurate. It rated five findings Important, and three of them concern rules that few people would write. It moved the plain-mode gap to Design Observations as an open product decision, which is defensible, although the documentation already promises the behavior. It listed its guard-by-guard results as reasoned, not run.</p>
+    <h3 id="gemini-3-1-pro"><span class="pill pill-gemini">Gemini 3.1 Pro</span> <a href="#gemini-3-1-pro" class="pilcrow">&#182;</a></h3>
+    <p>Gemini Pro did not deliver a review. Its quota ran out with a reset two hours away, long after the other agents would finish, so it was dropped without a retry. Its session log shows that it had reached I1, I2, S1 and the ignored <code>guestPortRange</code>, and those are credited to it here. All of them were in the prompt. It left a probe file in its own worktree&#39;s <code>pkg/hostagent</code>, outside <code>.scratch/</code>.</p>
+    <h3 id="gemini-3-5-flash"><span class="pill pill-gemini">Gemini 3.5 Flash</span> <a href="#gemini-3-5-flash" class="pilcrow">&#182;</a></h3>
+    <p>Flash confirmed the prompt&#39;s list of round 1 findings almost item for item and did not find anything new. It called I2 a gap because the merge-base &quot;already accepted&quot; the range, but it had run that check only on the head, and the merge-base rejects the rule. It again proposed an error for an explicit <code>guestPortRange</code>, which would break working templates. The review URL it cited does not match the real one.</p>
+    <h3 id="summary">Summary <a href="#summary" class="pilcrow">&#182;</a></h3>
+    <table class="retro-table">
+      <thead><tr><th></th><th><span class="pill pill-claude">Claude Opus 5.6</span></th><th><span class="pill pill-codex">Codex GPT 6.3 Astra</span></th><th><span class="pill pill-gemini">Gemini 3.1 Pro</span></th><th><span class="pill pill-gemini">Gemini 3.5 Flash</span></th></tr></thead>
+      <tbody>
+        <tr><td>Duration</td><td>5m 14s</td><td>7m 30s</td><td>10m 20s</td><td>6m 32s</td></tr>
+        <tr><td>Findings</td><td>2I 4S</td><td>2I 9S</td><td>2I 1S</td><td>2I 7S</td></tr>
+        <tr><td>Tool calls</td><td>20 (Bash 18, Read 2)</td><td>30 (shell 24, stdin 6)</td><td>76 (run<em>shell</em>command 62, write_file 14)</td><td>43 (read<em>file 18, run</em>shell<em>command 14, grep</em>search 5)</td></tr>
+        <tr><td>Design observations</td><td>4</td><td>5</td><td>0</td><td>3</td></tr>
+        <tr><td>False positives</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+        <tr><td>Unique insights</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+        <tr><td>Files reviewed</td><td>8</td><td>8</td><td>0</td><td>8</td></tr>
+        <tr><td>Coverage misses</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+        <tr><td><strong>Totals</strong></td><td><strong>2I 4S</strong></td><td><strong>2I 9S</strong></td><td><strong>2I 1S</strong></td><td><strong>2I 7S</strong></td></tr>
+        <tr><td>Downgraded</td><td>0</td><td>5</td><td>0</td><td>1</td></tr>
+        <tr><td>Dropped</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Reconciliation</strong>: Codex GPT 6.3 Astra empty socket template: important → suggestion S6. Codex GPT 6.3 Astra ignored static socket: important → suggestion S2. Codex GPT 6.3 Astra UDP socket-to-port rule: important → suggestion S5. Codex GPT 6.3 Astra silent SSH failure: important → suggestion S3. Gemini 3.5 Flash <code>hostPortRange</code>: suggestion → important I2. Codex GPT 6.3 Astra test that reads the developer&#39;s override: suggestion → Acknowledged Limitations. Gemini 3.5 Flash explicit <code>guestPortRange</code>: suggestion → Acknowledged Limitations.</p>
+    <p>Claude and Codex provided all the new findings. With one Gemini review missing and the other repeating the prompt, this round rests on two independent opinions.</p>
+    </div>
+    <hr>
+    <h2 id="review-process-notes">Review Process Notes <a href="#review-process-notes" class="pilcrow">&#182;</a></h2>
+
+    <div class="card card-neutral">
+    <h3 id="skill-improvements">Skill improvements <a href="#skill-improvements" class="pilcrow">&#182;</a></h3>
+    <ul>
+      <li>When a re-review changes little code, ask each agent to separate new findings from confirmations of the injected ones, and count only the new findings when judging what the agent added. An agent that restates every injected finding as its own looks productive without having checked anything the prompt did not already say.</li>
+      <li>When an agent says that the merge-base accepts, rejects or prints something, look in its command list for a run at the merge-base. A run at the head only, or a reading of <code>git blame</code>, does not support a claim about old behavior.</li>
+    </ul>
+    <h3 id="repo-context-updates">Repo context updates <a href="#repo-context-updates" class="pilcrow">&#182;</a></h3>
+    <ul>
+      <li><code>forwardSSH</code> in <code>pkg/hostagent</code> logs a failure only when the host side is a Unix socket path. A caller that forwards to a host port must log the returned error itself. When a change adds such a caller or lets a port reach an existing one, check that the error is not discarded.</li>
+    </ul>
+    </div>
+  </main>
+  <script>window.Prism = window.Prism || {}; Prism.manual = true;</script>
+  <script>
+/**
+ * Minified by jsDelivr using Terser v5.39.0.
+ * Original file: /npm/prismjs@1.29.0/prism.js
+ *
+ * Do NOT use SRI with dynamically generated files! More information: https://www.jsdelivr.com/using-sri-with-dynamic-files
+ */
+var _self="undefined"!=typeof window?window:"undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?self:{},Prism=function(e){var t=/(?:^|\s)lang(?:uage)?-([\w-]+)(?=\s|$)/i,n=0,a={},r={manual:e.Prism&&e.Prism.manual,disableWorkerMessageHandler:e.Prism&&e.Prism.disableWorkerMessageHandler,util:{encode:function e(t){return t instanceof s?new s(t.type,e(t.content),t.alias):Array.isArray(t)?t.map(e):t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/\u00a0/g," ")},type:function(e){return Object.prototype.toString.call(e).slice(8,-1)},objId:function(e){return e.__id||Object.defineProperty(e,"__id",{value:++n}),e.__id},clone:function e(t,n){var a,s;switch(n=n||{},r.util.type(t)){case"Object":if(s=r.util.objId(t),n[s])return n[s];for(var i in a={},n[s]=a,t)t.hasOwnProperty(i)&&(a[i]=e(t[i],n));return a;case"Array":return s=r.util.objId(t),n[s]?n[s]:(a=[],n[s]=a,t.forEach((function(t,r){a[r]=e(t,n)})),a);default:return t}},getLanguage:function(e){for(;e;){var n=t.exec(e.className);if(n)return n[1].toLowerCase();e=e.parentElement}return"none"},setLanguage:function(e,n){e.className=e.className.replace(RegExp(t,"gi"),""),e.classList.add("language-"+n)},currentScript:function(){if("undefined"==typeof document)return null;if("currentScript"in document)return document.currentScript;try{throw new Error}catch(a){var e=(/at [^(\r\n]*\((.*):[^:]+:[^:]+\)$/i.exec(a.stack)||[])[1];if(e){var t=document.getElementsByTagName("script");for(var n in t)if(t[n].src==e)return t[n]}return null}},isActive:function(e,t,n){for(var a="no-"+t;e;){var r=e.classList;if(r.contains(t))return!0;if(r.contains(a))return!1;e=e.parentElement}return!!n}},languages:{plain:a,plaintext:a,text:a,txt:a,extend:function(e,t){var n=r.util.clone(r.languages[e]);for(var a in t)n[a]=t[a];return n},insertBefore:function(e,t,n,a){var s=(a=a||r.languages)[e],i={};for(var o in s)if(s.hasOwnProperty(o)){if(o==t)for(var l in n)n.hasOwnProperty(l)&&(i[l]=n[l]);n.hasOwnProperty(o)||(i[o]=s[o])}var u=a[e];return a[e]=i,r.languages.DFS(r.languages,(function(t,n){n===u&&t!=e&&(this[t]=i)})),i},DFS:function e(t,n,a,s){s=s||{};var i=r.util.objId;for(var o in t)if(t.hasOwnProperty(o)){n.call(t,o,t[o],a||o);var l=t[o],u=r.util.type(l);"Object"!==u||s[i(l)]?"Array"!==u||s[i(l)]||(s[i(l)]=!0,e(l,n,o,s)):(s[i(l)]=!0,e(l,n,null,s))}}},plugins:{},highlightAll:function(e,t){r.highlightAllUnder(document,e,t)},highlightAllUnder:function(e,t,n){var a={callback:n,container:e,selector:'code[class*="language-"], [class*="language-"] code, code[class*="lang-"], [class*="lang-"] code'};r.hooks.run("before-highlightall",a),a.elements=Array.prototype.slice.apply(a.container.querySelectorAll(a.selector)),r.hooks.run("before-all-elements-highlight",a);for(var s,i=0;s=a.elements[i++];)r.highlightElement(s,!0===t,a.callback)},highlightElement:function(t,n,a){var s=r.util.getLanguage(t),i=r.languages[s];r.util.setLanguage(t,s);var o=t.parentElement;o&&"pre"===o.nodeName.toLowerCase()&&r.util.setLanguage(o,s);var l={element:t,language:s,grammar:i,code:t.textContent};function u(e){l.highlightedCode=e,r.hooks.run("before-insert",l),l.element.innerHTML=l.highlightedCode,r.hooks.run("after-highlight",l),r.hooks.run("complete",l),a&&a.call(l.element)}if(r.hooks.run("before-sanity-check",l),(o=l.element.parentElement)&&"pre"===o.nodeName.toLowerCase()&&!o.hasAttribute("tabindex")&&o.setAttribute("tabindex","0"),!l.code)return r.hooks.run("complete",l),void(a&&a.call(l.element));if(r.hooks.run("before-highlight",l),l.grammar)if(n&&e.Worker){var g=new Worker(r.filename);g.onmessage=function(e){u(e.data)},g.postMessage(JSON.stringify({language:l.language,code:l.code,immediateClose:!0}))}else u(r.highlight(l.code,l.grammar,l.language));else u(r.util.encode(l.code))},highlight:function(e,t,n){var a={code:e,grammar:t,language:n};if(r.hooks.run("before-tokenize",a),!a.grammar)throw new Error('The language "'+a.language+'" has no grammar.');return a.tokens=r.tokenize(a.code,a.grammar),r.hooks.run("after-tokenize",a),s.stringify(r.util.encode(a.tokens),a.language)},tokenize:function(e,t){var n=t.rest;if(n){for(var a in n)t[a]=n[a];delete t.rest}var r=new l;return u(r,r.head,e),o(e,r,t,r.head,0),function(e){var t=[],n=e.head.next;for(;n!==e.tail;)t.push(n.value),n=n.next;return t}(r)},hooks:{all:{},add:function(e,t){var n=r.hooks.all;n[e]=n[e]||[],n[e].push(t)},run:function(e,t){var n=r.hooks.all[e];if(n&&n.length)for(var a,s=0;a=n[s++];)a(t)}},Token:s};function s(e,t,n,a){this.type=e,this.content=t,this.alias=n,this.length=0|(a||"").length}function i(e,t,n,a){e.lastIndex=t;var r=e.exec(n);if(r&&a&&r[1]){var s=r[1].length;r.index+=s,r[0]=r[0].slice(s)}return r}function o(e,t,n,a,l,c){for(var d in n)if(n.hasOwnProperty(d)&&n[d]){var p=n[d];p=Array.isArray(p)?p:[p];for(var m=0;m<p.length;++m){if(c&&c.cause==d+","+m)return;var h=p[m],f=h.inside,v=!!h.lookbehind,b=!!h.greedy,y=h.alias;if(b&&!h.pattern.global){var F=h.pattern.toString().match(/[imsuy]*$/)[0];h.pattern=RegExp(h.pattern.source,F+"g")}for(var x=h.pattern||h,k=a.next,w=l;k!==t.tail&&!(c&&w>=c.reach);w+=k.value.length,k=k.next){var A=k.value;if(t.length>e.length)return;if(!(A instanceof s)){var P,$=1;if(b){if(!(P=i(x,w,e,v))||P.index>=e.length)break;var S=P.index,E=P.index+P[0].length,_=w;for(_+=k.value.length;S>=_;)_+=(k=k.next).value.length;if(w=_-=k.value.length,k.value instanceof s)continue;for(var j=k;j!==t.tail&&(_<E||"string"==typeof j.value);j=j.next)$++,_+=j.value.length;$--,A=e.slice(w,_),P.index-=w}else if(!(P=i(x,0,A,v)))continue;S=P.index;var C=P[0],L=A.slice(0,S),z=A.slice(S+C.length),O=w+A.length;c&&O>c.reach&&(c.reach=O);var T=k.prev;if(L&&(T=u(t,T,L),w+=L.length),g(t,T,$),k=u(t,T,new s(d,f?r.tokenize(C,f):C,y,C)),z&&u(t,k,z),$>1){var M={cause:d+","+m,reach:O};o(e,t,n,k.prev,w,M),c&&M.reach>c.reach&&(c.reach=M.reach)}}}}}}function l(){var e={value:null,prev:null,next:null},t={value:null,prev:e,next:null};e.next=t,this.head=e,this.tail=t,this.length=0}function u(e,t,n){var a=t.next,r={value:n,prev:t,next:a};return t.next=r,a.prev=r,e.length++,r}function g(e,t,n){for(var a=t.next,r=0;r<n&&a!==e.tail;r++)a=a.next;t.next=a,a.prev=t,e.length-=r}if(e.Prism=r,s.stringify=function e(t,n){if("string"==typeof t)return t;if(Array.isArray(t)){var a="";return t.forEach((function(t){a+=e(t,n)})),a}var s={type:t.type,content:e(t.content,n),tag:"span",classes:["token",t.type],attributes:{},language:n},i=t.alias;i&&(Array.isArray(i)?Array.prototype.push.apply(s.classes,i):s.classes.push(i)),r.hooks.run("wrap",s);var o="";for(var l in s.attributes)o+=" "+l+'="'+(s.attributes[l]||"").replace(/"/g,"&quot;")+'"';return"<"+s.tag+' class="'+s.classes.join(" ")+'"'+o+">"+s.content+"</"+s.tag+">"},!e.document)return e.addEventListener?(r.disableWorkerMessageHandler||e.addEventListener("message",(function(t){var n=JSON.parse(t.data),a=n.language,s=n.code,i=n.immediateClose;e.postMessage(r.highlight(s,r.languages[a],a)),i&&e.close()}),!1),r):r;var c=r.util.currentScript();function d(){r.manual||r.highlightAll()}if(c&&(r.filename=c.src,c.hasAttribute("data-manual")&&(r.manual=!0)),!r.manual){var p=document.readyState;"loading"===p||"interactive"===p&&c&&c.defer?document.addEventListener("DOMContentLoaded",d):window.requestAnimationFrame?window.requestAnimationFrame(d):window.setTimeout(d,16)}return r}(_self);
+/**
+ * Prism: Lightweight, robust, elegant syntax highlighting
+ *
+ * @license MIT <https://opensource.org/licenses/MIT>
+ * @author Lea Verou <https://lea.verou.me>
+ * @namespace
+ * @public
+ */"undefined"!=typeof module&&module.exports&&(module.exports=Prism),"undefined"!=typeof global&&(global.Prism=Prism),Prism.languages.markup={comment:{pattern:/<!--(?:(?!<!--)[\s\S])*?-->/,greedy:!0},prolog:{pattern:/<\?[\s\S]+?\?>/,greedy:!0},doctype:{pattern:/<!DOCTYPE(?:[^>"'[\]]|"[^"]*"|'[^']*')+(?:\[(?:[^<"'\]]|"[^"]*"|'[^']*'|<(?!!--)|<!--(?:[^-]|-(?!->))*-->)*\]\s*)?>/i,greedy:!0,inside:{"internal-subset":{pattern:/(^[^\[]*\[)[\s\S]+(?=\]>$)/,lookbehind:!0,greedy:!0,inside:null},string:{pattern:/"[^"]*"|'[^']*'/,greedy:!0},punctuation:/^<!|>$|[[\]]/,"doctype-tag":/^DOCTYPE/i,name:/[^\s<>'"]+/}},cdata:{pattern:/<!\[CDATA\[[\s\S]*?\]\]>/i,greedy:!0},tag:{pattern:/<\/?(?!\d)[^\s>\/=$<%]+(?:\s(?:\s*[^\s>\/=]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s'">=]+(?=[\s>]))|(?=[\s/>])))+)?\s*\/?>/,greedy:!0,inside:{tag:{pattern:/^<\/?[^\s>\/]+/,inside:{punctuation:/^<\/?/,namespace:/^[^\s>\/:]+:/}},"special-attr":[],"attr-value":{pattern:/=\s*(?:"[^"]*"|'[^']*'|[^\s'">=]+)/,inside:{punctuation:[{pattern:/^=/,alias:"attr-equals"},{pattern:/^(\s*)["']|["']$/,lookbehind:!0}]}},punctuation:/\/?>/,"attr-name":{pattern:/[^\s>\/]+/,inside:{namespace:/^[^\s>\/:]+:/}}}},entity:[{pattern:/&[\da-z]{1,8};/i,alias:"named-entity"},/&#x?[\da-f]{1,8};/i]},Prism.languages.markup.tag.inside["attr-value"].inside.entity=Prism.languages.markup.entity,Prism.languages.markup.doctype.inside["internal-subset"].inside=Prism.languages.markup,Prism.hooks.add("wrap",(function(e){"entity"===e.type&&(e.attributes.title=e.content.replace(/&amp;/,"&"))})),Object.defineProperty(Prism.languages.markup.tag,"addInlined",{value:function(e,t){var n={};n["language-"+t]={pattern:/(^<!\[CDATA\[)[\s\S]+?(?=\]\]>$)/i,lookbehind:!0,inside:Prism.languages[t]},n.cdata=/^<!\[CDATA\[|\]\]>$/i;var a={"included-cdata":{pattern:/<!\[CDATA\[[\s\S]*?\]\]>/i,inside:n}};a["language-"+t]={pattern:/[\s\S]+/,inside:Prism.languages[t]};var r={};r[e]={pattern:RegExp(/(<__[^>]*>)(?:<!\[CDATA\[(?:[^\]]|\](?!\]>))*\]\]>|(?!<!\[CDATA\[)[\s\S])*?(?=<\/__>)/.source.replace(/__/g,(function(){return e})),"i"),lookbehind:!0,greedy:!0,inside:a},Prism.languages.insertBefore("markup","cdata",r)}}),Object.defineProperty(Prism.languages.markup.tag,"addAttribute",{value:function(e,t){Prism.languages.markup.tag.inside["special-attr"].push({pattern:RegExp(/(^|["'\s])/.source+"(?:"+e+")"+/\s*=\s*(?:"[^"]*"|'[^']*'|[^\s'">=]+(?=[\s>]))/.source,"i"),lookbehind:!0,inside:{"attr-name":/^[^\s=]+/,"attr-value":{pattern:/=[\s\S]+/,inside:{value:{pattern:/(^=\s*(["']|(?!["'])))\S[\s\S]*(?=\2$)/,lookbehind:!0,alias:[t,"language-"+t],inside:Prism.languages[t]},punctuation:[{pattern:/^=/,alias:"attr-equals"},/"|'/]}}}})}}),Prism.languages.html=Prism.languages.markup,Prism.languages.mathml=Prism.languages.markup,Prism.languages.svg=Prism.languages.markup,Prism.languages.xml=Prism.languages.extend("markup",{}),Prism.languages.ssml=Prism.languages.xml,Prism.languages.atom=Prism.languages.xml,Prism.languages.rss=Prism.languages.xml,function(e){var t=/(?:"(?:\\(?:\r\n|[\s\S])|[^"\\\r\n])*"|'(?:\\(?:\r\n|[\s\S])|[^'\\\r\n])*')/;e.languages.css={comment:/\/\*[\s\S]*?\*\//,atrule:{pattern:RegExp("@[\\w-](?:"+/[^;{\s"']|\s+(?!\s)/.source+"|"+t.source+")*?"+/(?:;|(?=\s*\{))/.source),inside:{rule:/^@[\w-]+/,"selector-function-argument":{pattern:/(\bselector\s*\(\s*(?![\s)]))(?:[^()\s]|\s+(?![\s)])|\((?:[^()]|\([^()]*\))*\))+(?=\s*\))/,lookbehind:!0,alias:"selector"},keyword:{pattern:/(^|[^\w-])(?:and|not|only|or)(?![\w-])/,lookbehind:!0}}},url:{pattern:RegExp("\\burl\\((?:"+t.source+"|"+/(?:[^\\\r\n()"']|\\[\s\S])*/.source+")\\)","i"),greedy:!0,inside:{function:/^url/i,punctuation:/^\(|\)$/,string:{pattern:RegExp("^"+t.source+"$"),alias:"url"}}},selector:{pattern:RegExp("(^|[{}\\s])[^{}\\s](?:[^{};\"'\\s]|\\s+(?![\\s{])|"+t.source+")*(?=\\s*\\{)"),lookbehind:!0},string:{pattern:t,greedy:!0},property:{pattern:/(^|[^-\w\xA0-\uFFFF])(?!\s)[-_a-z\xA0-\uFFFF](?:(?!\s)[-\w\xA0-\uFFFF])*(?=\s*:)/i,lookbehind:!0},important:/!important\b/i,function:{pattern:/(^|[^-a-z0-9])[-a-z0-9]+(?=\()/i,lookbehind:!0},punctuation:/[(){};:,]/},e.languages.css.atrule.inside.rest=e.languages.css;var n=e.languages.markup;n&&(n.tag.addInlined("style","css"),n.tag.addAttribute("style","css"))}(Prism),Prism.languages.clike={comment:[{pattern:/(^|[^\\])\/\*[\s\S]*?(?:\*\/|$)/,lookbehind:!0,greedy:!0},{pattern:/(^|[^\\:])\/\/.*/,lookbehind:!0,greedy:!0}],string:{pattern:/(["'])(?:\\(?:\r\n|[\s\S])|(?!\1)[^\\\r\n])*\1/,greedy:!0},"class-name":{pattern:/(\b(?:class|extends|implements|instanceof|interface|new|trait)\s+|\bcatch\s+\()[\w.\\]+/i,lookbehind:!0,inside:{punctuation:/[.\\]/}},keyword:/\b(?:break|catch|continue|do|else|finally|for|function|if|in|instanceof|new|null|return|throw|try|while)\b/,boolean:/\b(?:false|true)\b/,function:/\b\w+(?=\()/,number:/\b0x[\da-f]+\b|(?:\b\d+(?:\.\d*)?|\B\.\d+)(?:e[+-]?\d+)?/i,operator:/[<>]=?|[!=]=?=?|--?|\+\+?|&&?|\|\|?|[?*/~^%]/,punctuation:/[{}[\];(),.:]/},Prism.languages.javascript=Prism.languages.extend("clike",{"class-name":[Prism.languages.clike["class-name"],{pattern:/(^|[^$\w\xA0-\uFFFF])(?!\s)[_$A-Z\xA0-\uFFFF](?:(?!\s)[$\w\xA0-\uFFFF])*(?=\.(?:constructor|prototype))/,lookbehind:!0}],keyword:[{pattern:/((?:^|\})\s*)catch\b/,lookbehind:!0},{pattern:/(^|[^.]|\.\.\.\s*)\b(?:as|assert(?=\s*\{)|async(?=\s*(?:function\b|\(|[$\w\xA0-\uFFFF]|$))|await|break|case|class|const|continue|debugger|default|delete|do|else|enum|export|extends|finally(?=\s*(?:\{|$))|for|from(?=\s*(?:['"]|$))|function|(?:get|set)(?=\s*(?:[#\[$\w\xA0-\uFFFF]|$))|if|implements|import|in|instanceof|interface|let|new|null|of|package|private|protected|public|return|static|super|switch|this|throw|try|typeof|undefined|var|void|while|with|yield)\b/,lookbehind:!0}],function:/#?(?!\s)[_$a-zA-Z\xA0-\uFFFF](?:(?!\s)[$\w\xA0-\uFFFF])*(?=\s*(?:\.\s*(?:apply|bind|call)\s*)?\()/,number:{pattern:RegExp(/(^|[^\w$])/.source+"(?:"+/NaN|Infinity/.source+"|"+/0[bB][01]+(?:_[01]+)*n?/.source+"|"+/0[oO][0-7]+(?:_[0-7]+)*n?/.source+"|"+/0[xX][\dA-Fa-f]+(?:_[\dA-Fa-f]+)*n?/.source+"|"+/\d+(?:_\d+)*n/.source+"|"+/(?:\d+(?:_\d+)*(?:\.(?:\d+(?:_\d+)*)?)?|\.\d+(?:_\d+)*)(?:[Ee][+-]?\d+(?:_\d+)*)?/.source+")"+/(?![\w$])/.source),lookbehind:!0},operator:/--|\+\+|\*\*=?|=>|&&=?|\|\|=?|[!=]==|<<=?|>>>?=?|[-+*/%&|^!=<>]=?|\.{3}|\?\?=?|\?\.?|[~:]/}),Prism.languages.javascript["class-name"][0].pattern=/(\b(?:class|extends|implements|instanceof|interface|new)\s+)[\w.\\]+/,Prism.languages.insertBefore("javascript","keyword",{regex:{pattern:RegExp(/((?:^|[^$\w\xA0-\uFFFF."'\])\s]|\b(?:return|yield))\s*)/.source+/\//.source+"(?:"+/(?:\[(?:[^\]\\\r\n]|\\.)*\]|\\.|[^/\\\[\r\n])+\/[dgimyus]{0,7}/.source+"|"+/(?:\[(?:[^[\]\\\r\n]|\\.|\[(?:[^[\]\\\r\n]|\\.|\[(?:[^[\]\\\r\n]|\\.)*\])*\])*\]|\\.|[^/\\\[\r\n])+\/[dgimyus]{0,7}v[dgimyus]{0,7}/.source+")"+/(?=(?:\s|\/\*(?:[^*]|\*(?!\/))*\*\/)*(?:$|[\r\n,.;:})\]]|\/\/))/.source),lookbehind:!0,greedy:!0,inside:{"regex-source":{pattern:/^(\/)[\s\S]+(?=\/[a-z]*$)/,lookbehind:!0,alias:"language-regex",inside:Prism.languages.regex},"regex-delimiter":/^\/|\/$/,"regex-flags":/^[a-z]+$/}},"function-variable":{pattern:/#?(?!\s)[_$a-zA-Z\xA0-\uFFFF](?:(?!\s)[$\w\xA0-\uFFFF])*(?=\s*[=:]\s*(?:async\s*)?(?:\bfunction\b|(?:\((?:[^()]|\([^()]*\))*\)|(?!\s)[_$a-zA-Z\xA0-\uFFFF](?:(?!\s)[$\w\xA0-\uFFFF])*)\s*=>))/,alias:"function"},parameter:[{pattern:/(function(?:\s+(?!\s)[_$a-zA-Z\xA0-\uFFFF](?:(?!\s)[$\w\xA0-\uFFFF])*)?\s*\(\s*)(?!\s)(?:[^()\s]|\s+(?![\s)])|\([^()]*\))+(?=\s*\))/,lookbehind:!0,inside:Prism.languages.javascript},{pattern:/(^|[^$\w\xA0-\uFFFF])(?!\s)[_$a-z\xA0-\uFFFF](?:(?!\s)[$\w\xA0-\uFFFF])*(?=\s*=>)/i,lookbehind:!0,inside:Prism.languages.javascript},{pattern:/(\(\s*)(?!\s)(?:[^()\s]|\s+(?![\s)])|\([^()]*\))+(?=\s*\)\s*=>)/,lookbehind:!0,inside:Prism.languages.javascript},{pattern:/((?:\b|\s|^)(?!(?:as|async|await|break|case|catch|class|const|continue|debugger|default|delete|do|else|enum|export|extends|finally|for|from|function|get|if|implements|import|in|instanceof|interface|let|new|null|of|package|private|protected|public|return|set|static|super|switch|this|throw|try|typeof|undefined|var|void|while|with|yield)(?![$\w\xA0-\uFFFF]))(?:(?!\s)[_$a-zA-Z\xA0-\uFFFF](?:(?!\s)[$\w\xA0-\uFFFF])*\s*)\(\s*|\]\s*\(\s*)(?!\s)(?:[^()\s]|\s+(?![\s)])|\([^()]*\))+(?=\s*\)\s*\{)/,lookbehind:!0,inside:Prism.languages.javascript}],constant:/\b[A-Z](?:[A-Z_]|\dx?)*\b/}),Prism.languages.insertBefore("javascript","string",{hashbang:{pattern:/^#!.*/,greedy:!0,alias:"comment"},"template-string":{pattern:/`(?:\\[\s\S]|\$\{(?:[^{}]|\{(?:[^{}]|\{[^}]*\})*\})+\}|(?!\$\{)[^\\`])*`/,greedy:!0,inside:{"template-punctuation":{pattern:/^`|`$/,alias:"string"},interpolation:{pattern:/((?:^|[^\\])(?:\\{2})*)\$\{(?:[^{}]|\{(?:[^{}]|\{[^}]*\})*\})+\}/,lookbehind:!0,inside:{"interpolation-punctuation":{pattern:/^\$\{|\}$/,alias:"punctuation"},rest:Prism.languages.javascript}},string:/[\s\S]+/}},"string-property":{pattern:/((?:^|[,{])[ \t]*)(["'])(?:\\(?:\r\n|[\s\S])|(?!\2)[^\\\r\n])*\2(?=\s*:)/m,lookbehind:!0,greedy:!0,alias:"property"}}),Prism.languages.insertBefore("javascript","operator",{"literal-property":{pattern:/((?:^|[,{])[ \t]*)(?!\s)[_$a-zA-Z\xA0-\uFFFF](?:(?!\s)[$\w\xA0-\uFFFF])*(?=\s*:)/m,lookbehind:!0,alias:"property"}}),Prism.languages.markup&&(Prism.languages.markup.tag.addInlined("script","javascript"),Prism.languages.markup.tag.addAttribute(/on(?:abort|blur|change|click|composition(?:end|start|update)|dblclick|error|focus(?:in|out)?|key(?:down|up)|load|mouse(?:down|enter|leave|move|out|over|up)|reset|resize|scroll|select|slotchange|submit|unload|wheel)/.source,"javascript")),Prism.languages.js=Prism.languages.javascript,function(){if(void 0!==Prism&&"undefined"!=typeof document){Element.prototype.matches||(Element.prototype.matches=Element.prototype.msMatchesSelector||Element.prototype.webkitMatchesSelector);var e={js:"javascript",py:"python",rb:"ruby",ps1:"powershell",psm1:"powershell",sh:"bash",bat:"batch",h:"c",tex:"latex"},t="data-src-status",n="loading",a="loaded",r="pre[data-src]:not(["+t+'="'+a+'"]):not(['+t+'="'+n+'"])';Prism.hooks.add("before-highlightall",(function(e){e.selector+=", "+r})),Prism.hooks.add("before-sanity-check",(function(s){var i=s.element;if(i.matches(r)){s.code="",i.setAttribute(t,n);var o=i.appendChild(document.createElement("CODE"));o.textContent="Loading…";var l=i.getAttribute("data-src"),u=s.language;if("none"===u){var g=(/\.(\w+)$/.exec(l)||[,"none"])[1];u=e[g]||g}Prism.util.setLanguage(o,u),Prism.util.setLanguage(i,u);var c=Prism.plugins.autoloader;c&&c.loadLanguages(u),function(e,t,n){var a=new XMLHttpRequest;a.open("GET",e,!0),a.onreadystatechange=function(){4==a.readyState&&(a.status<400&&a.responseText?t(a.responseText):a.status>=400?n("✖ Error "+a.status+" while fetching file: "+a.statusText):n("✖ Error: File does not exist or is empty"))},a.send(null)}(l,(function(e){i.setAttribute(t,a);var n=function(e){var t=/^\s*(\d+)\s*(?:(,)\s*(?:(\d+)\s*)?)?$/.exec(e||"");if(t){var n=Number(t[1]),a=t[2],r=t[3];return a?r?[n,Number(r)]:[n,void 0]:[n,n]}}(i.getAttribute("data-range"));if(n){var r=e.split(/\r\n?|\n/g),s=n[0],l=null==n[1]?r.length:n[1];s<0&&(s+=r.length),s=Math.max(0,Math.min(s-1,r.length)),l<0&&(l+=r.length),l=Math.max(0,Math.min(l,r.length)),e=r.slice(s,l).join("\n"),i.hasAttribute("data-start")||i.setAttribute("data-start",String(s+1))}o.textContent=e,Prism.highlightElement(o)}),(function(e){i.setAttribute(t,"failed"),o.textContent=e}))}})),Prism.plugins.fileHighlight={highlight:function(e){for(var t,n=(e||document).querySelectorAll(r),a=0;t=n[a++];)Prism.highlightElement(t)}};var s=!1;Prism.fileHighlight=function(){s||(console.warn("Prism.fileHighlight is deprecated. Use `Prism.plugins.fileHighlight.highlight` instead."),s=!0),Prism.plugins.fileHighlight.highlight.apply(this,arguments)}}}();
+//# sourceMappingURL=/sm/1f55244a569fc0911044b5e4725a97872b6d85b0662a3429a809bb62f713c381.map
+Prism.languages.go=Prism.languages.extend("clike",{string:{pattern:/(^|[^\\])"(?:\\.|[^"\\\r\n])*"|`[^`]*`/,lookbehind:!0,greedy:!0},keyword:/\b(?:break|case|chan|const|continue|default|defer|else|fallthrough|for|func|go(?:to)?|if|import|interface|map|package|range|return|select|struct|switch|type|var)\b/,boolean:/\b(?:_|false|iota|nil|true)\b/,number:[/\b0(?:b[01_]+|o[0-7_]+)i?\b/i,/\b0x(?:[a-f\d_]+(?:\.[a-f\d_]*)?|\.[a-f\d_]+)(?:p[+-]?\d+(?:_\d+)*)?i?(?!\w)/i,/(?:\b\d[\d_]*(?:\.[\d_]*)?|\B\.\d[\d_]*)(?:e[+-]?[\d_]+)?i?(?!\w)/i],operator:/[*\/%^!=]=?|\+[=+]?|-[=-]?|\|[=|]?|&(?:=|&|\^=?)?|>(?:>=?|=)?|<(?:<=?|=|-)?|:=|\.\.\./,builtin:/\b(?:append|bool|byte|cap|close|complex|complex(?:64|128)|copy|delete|error|float(?:32|64)|u?int(?:8|16|32|64)?|imag|len|make|new|panic|print(?:ln)?|real|recover|rune|string|uintptr)\b/}),Prism.languages.insertBefore("go","string",{char:{pattern:/'(?:\\.|[^'\\\r\n]){0,10}'/,greedy:!0}}),delete Prism.languages.go["class-name"];
+!function(e){e.languages.diff={coord:[/^(?:\*{3}|-{3}|\+{3}).*$/m,/^@@.*@@$/m,/^\d.*$/m]};var n={"deleted-sign":"-","deleted-arrow":"<","inserted-sign":"+","inserted-arrow":">",unchanged:" ",diff:"!"};Object.keys(n).forEach((function(a){var i=n[a],r=[];/^\w+$/.test(a)||r.push(/\w+/.exec(a)[0]),"diff"===a&&r.push("bold"),e.languages.diff[a]={pattern:RegExp("^(?:["+i+"].*(?:\r\n?|\n|(?![\\s\\S])))+","m"),alias:r,inside:{line:{pattern:/(.)(?=[\s\S]).*(?:\r\n?|\n)?/,lookbehind:!0},prefix:{pattern:/[\s\S]/,alias:/\w+/.exec(a)[0]}}}})),Object.defineProperty(e.languages.diff,"PREFIXES",{value:n})}(Prism);
+!function(n){function e(n){return n=n.replace(/<inner>/g,(function(){return"(?:\\\\.|[^\\\\\n\r]|(?:\n|\r\n?)(?![\r\n]))"})),RegExp("((?:^|[^\\\\])(?:\\\\{2})*)(?:"+n+")")}var t="(?:\\\\.|``(?:[^`\r\n]|`(?!`))+``|`[^`\r\n]+`|[^\\\\|\r\n`])+",a="\\|?__(?:\\|__)+\\|?(?:(?:\n|\r\n?)|(?![^]))".replace(/__/g,(function(){return t})),i="\\|?[ \t]*:?-{3,}:?[ \t]*(?:\\|[ \t]*:?-{3,}:?[ \t]*)+\\|?(?:\n|\r\n?)";n.languages.markdown=n.languages.extend("markup",{}),n.languages.insertBefore("markdown","prolog",{"front-matter-block":{pattern:/(^(?:\s*[\r\n])?)---(?!.)[\s\S]*?[\r\n]---(?!.)/,lookbehind:!0,greedy:!0,inside:{punctuation:/^---|---$/,"front-matter":{pattern:/\S+(?:\s+\S+)*/,alias:["yaml","language-yaml"],inside:n.languages.yaml}}},blockquote:{pattern:/^>(?:[\t ]*>)*/m,alias:"punctuation"},table:{pattern:RegExp("^"+a+i+"(?:"+a+")*","m"),inside:{"table-data-rows":{pattern:RegExp("^("+a+i+")(?:"+a+")*$"),lookbehind:!0,inside:{"table-data":{pattern:RegExp(t),inside:n.languages.markdown},punctuation:/\|/}},"table-line":{pattern:RegExp("^("+a+")"+i+"$"),lookbehind:!0,inside:{punctuation:/\||:?-{3,}:?/}},"table-header-row":{pattern:RegExp("^"+a+"$"),inside:{"table-header":{pattern:RegExp(t),alias:"important",inside:n.languages.markdown},punctuation:/\|/}}}},code:[{pattern:/((?:^|\n)[ \t]*\n|(?:^|\r\n?)[ \t]*\r\n?)(?: {4}|\t).+(?:(?:\n|\r\n?)(?: {4}|\t).+)*/,lookbehind:!0,alias:"keyword"},{pattern:/^```[\s\S]*?^```$/m,greedy:!0,inside:{"code-block":{pattern:/^(```.*(?:\n|\r\n?))[\s\S]+?(?=(?:\n|\r\n?)^```$)/m,lookbehind:!0},"code-language":{pattern:/^(```).+/,lookbehind:!0},punctuation:/```/}}],title:[{pattern:/\S.*(?:\n|\r\n?)(?:==+|--+)(?=[ \t]*$)/m,alias:"important",inside:{punctuation:/==+$|--+$/}},{pattern:/(^\s*)#.+/m,lookbehind:!0,alias:"important",inside:{punctuation:/^#+|#+$/}}],hr:{pattern:/(^\s*)([*-])(?:[\t ]*\2){2,}(?=\s*$)/m,lookbehind:!0,alias:"punctuation"},list:{pattern:/(^\s*)(?:[*+-]|\d+\.)(?=[\t ].)/m,lookbehind:!0,alias:"punctuation"},"url-reference":{pattern:/!?\[[^\]]+\]:[\t ]+(?:\S+|<(?:\\.|[^>\\])+>)(?:[\t ]+(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\((?:\\.|[^)\\])*\)))?/,inside:{variable:{pattern:/^(!?\[)[^\]]+/,lookbehind:!0},string:/(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\((?:\\.|[^)\\])*\))$/,punctuation:/^[\[\]!:]|[<>]/},alias:"url"},bold:{pattern:e("\\b__(?:(?!_)<inner>|_(?:(?!_)<inner>)+_)+__\\b|\\*\\*(?:(?!\\*)<inner>|\\*(?:(?!\\*)<inner>)+\\*)+\\*\\*"),lookbehind:!0,greedy:!0,inside:{content:{pattern:/(^..)[\s\S]+(?=..$)/,lookbehind:!0,inside:{}},punctuation:/\*\*|__/}},italic:{pattern:e("\\b_(?:(?!_)<inner>|__(?:(?!_)<inner>)+__)+_\\b|\\*(?:(?!\\*)<inner>|\\*\\*(?:(?!\\*)<inner>)+\\*\\*)+\\*"),lookbehind:!0,greedy:!0,inside:{content:{pattern:/(^.)[\s\S]+(?=.$)/,lookbehind:!0,inside:{}},punctuation:/[*_]/}},strike:{pattern:e("(~~?)(?:(?!~)<inner>)+\\2"),lookbehind:!0,greedy:!0,inside:{content:{pattern:/(^~~?)[\s\S]+(?=\1$)/,lookbehind:!0,inside:{}},punctuation:/~~?/}},"code-snippet":{pattern:/(^|[^\\`])(?:``[^`\r\n]+(?:`[^`\r\n]+)*``(?!`)|`[^`\r\n]+`(?!`))/,lookbehind:!0,greedy:!0,alias:["code","keyword"]},url:{pattern:e('!?\\[(?:(?!\\])<inner>)+\\](?:\\([^\\s)]+(?:[\t ]+"(?:\\\\.|[^"\\\\])*")?\\)|[ \t]?\\[(?:(?!\\])<inner>)+\\])'),lookbehind:!0,greedy:!0,inside:{operator:/^!/,content:{pattern:/(^\[)[^\]]+(?=\])/,lookbehind:!0,inside:{}},variable:{pattern:/(^\][ \t]?\[)[^\]]+(?=\]$)/,lookbehind:!0},url:{pattern:/(^\]\()[^\s)]+/,lookbehind:!0},string:{pattern:/(^[ \t]+)"(?:\\.|[^"\\])*"(?=\)$)/,lookbehind:!0}}}}),["url","bold","italic","strike"].forEach((function(e){["url","bold","italic","strike","code-snippet"].forEach((function(t){e!==t&&(n.languages.markdown[e].inside.content.inside[t]=n.languages.markdown[t])}))})),n.hooks.add("after-tokenize",(function(n){"markdown"!==n.language&&"md"!==n.language||function n(e){if(e&&"string"!=typeof e)for(var t=0,a=e.length;t<a;t++){var i=e[t];if("code"===i.type){var r=i.content[1],o=i.content[3];if(r&&o&&"code-language"===r.type&&"code-block"===o.type&&"string"==typeof r.content){var l=r.content.replace(/\b#/g,"sharp").replace(/\b\+\+/g,"pp"),s="language-"+(l=(/[a-z][\w-]*/i.exec(l)||[""])[0].toLowerCase());o.alias?"string"==typeof o.alias?o.alias=[o.alias,s]:o.alias.push(s):o.alias=[s]}}else n(i.content)}}(n.tokens)})),n.hooks.add("wrap",(function(e){if("code-block"===e.type){for(var t="",a=0,i=e.classes.length;a<i;a++){var s=e.classes[a],d=/language-(.+)/.exec(s);if(d){t=d[1];break}}var p=n.languages[t];if(p)e.content=n.highlight(e.content.replace(r,"").replace(/&(\w{1,8}|#x?[\da-f]{1,8});/gi,(function(n,e){var t;return"#"===(e=e.toLowerCase())[0]?(t="x"===e[1]?parseInt(e.slice(2),16):Number(e.slice(1)),l(t)):o[e]||n})),p,t);else if(t&&"none"!==t&&n.plugins.autoloader){var u="md-"+(new Date).valueOf()+"-"+Math.floor(1e16*Math.random());e.attributes.id=u,n.plugins.autoloader.loadLanguages(t,(function(){var e=document.getElementById(u);e&&(e.innerHTML=n.highlight(e.textContent,n.languages[t],t))}))}}}));var r=RegExp(n.languages.markup.tag.pattern.source,"gi"),o={amp:"&",lt:"<",gt:">",quot:'"'},l=String.fromCodePoint||String.fromCharCode;n.languages.md=n.languages.markdown}(Prism);
+  </script>
+  <script>
+/* Deep Review — Prism initialization and line-number wrapping.
+ * Inlined into each generated HTML file by the beautify-review skill.
+ * Runs synchronously at the end of <body> — no event listeners.
+ *
+ * Prerequisite: a preceding <script> must set Prism.manual = true
+ * before the Prism core <script> loads.
+ */
+
+Prism.highlightAll();
+
+document.querySelectorAll('pre[data-start]').forEach(function(pre) {
+  var startLine = parseInt(pre.getAttribute('data-start'), 10) || 1;
+  var hlAttr = pre.getAttribute('data-line') || '';
+
+  /* Parse data-line into a Set of line numbers to highlight.
+   * Accepts comma-separated values: "75,76,77" or ranges: "75-84". */
+  var hlLines = new Set();
+  hlAttr.split(',').forEach(function(part) {
+    part = part.trim();
+    if (!part) return;
+    var m = part.match(/^(\d+)-(\d+)$/);
+    if (m) {
+      for (var i = parseInt(m[1], 10); i <= parseInt(m[2], 10); i++) hlLines.add(i);
+    } else {
+      hlLines.add(parseInt(part, 10));
+    }
+  });
+
+  var code = pre.querySelector('code');
+  if (!code) return;
+
+  var html = code.innerHTML;
+  var lines = html.split('\n');
+  /* Strip a trailing empty line that Prism sometimes leaves. */
+  if (lines.length > 0 && lines[lines.length - 1].trim() === '') lines.pop();
+
+  var wrapped = lines.map(function(line, idx) {
+    var lineNum = startLine + idx;
+    var cls = 'code-line' + (hlLines.has(lineNum) ? ' line-hl' : '');
+    return '<span class="' + cls + '">' + line + '</span>';
+  });
+
+  /* Join with '' (empty string) — NOT '\n'.
+   * Inside <pre>, newlines are literal whitespace. Since .code-line uses
+   * display: block, joining with '\n' produces double line spacing. */
+  code.innerHTML = wrapped.join('');
+  pre.style.counterReset = 'line ' + (startLine - 1);
+});
+
+/* GitHub reference tooltips — show title and state on hover for #N links.
+ * Links must have class="gh-ref" and data-title set by the generator. */
+document.querySelectorAll('a.gh-ref[data-title]').forEach(function(link) {
+  var tip = null;
+
+  link.addEventListener('mouseenter', function() {
+    if (tip) return;
+    tip = document.createElement('div');
+    tip.className = 'gh-tooltip';
+
+    var state = link.getAttribute('data-state') || '';
+    var type = link.getAttribute('data-type') || 'issue';
+    var label = state.charAt(0).toUpperCase() + state.slice(1).toLowerCase();
+
+    var pill = document.createElement('span');
+    pill.className = 'gh-tooltip-state gh-state-' + state;
+    pill.textContent = label + (type === 'pr' ? ' PR' : '');
+
+    var title = document.createElement('span');
+    title.className = 'gh-tooltip-title';
+    title.textContent = link.getAttribute('data-title');
+
+    tip.appendChild(pill);
+    tip.appendChild(title);
+    document.body.appendChild(tip);
+
+    var rect = link.getBoundingClientRect();
+    var tw = tip.offsetWidth;
+    var th = tip.offsetHeight;
+    var left = rect.left + window.scrollX;
+    var top = rect.top + window.scrollY - th - 8;
+
+    if (left + tw > window.innerWidth - 12) left = window.innerWidth - tw - 12;
+    if (left < 4) left = 4;
+    if (top < window.scrollY + 4) top = rect.bottom + window.scrollY + 8;
+
+    tip.style.left = left + 'px';
+    tip.style.top = top + 'px';
+    tip.style.opacity = '1';
+  });
+
+  link.addEventListener('mouseleave', function() {
+    if (tip) { tip.remove(); tip = null; }
+  });
+});
+
+  </script>
+</body>
+</html>
