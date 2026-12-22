@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deep Review: 20261221-204318-pr-5695</title>
+  <style>
+code[class*=language-],pre[class*=language-]{color:#ccc;background:0 0;font-family:Consolas,Monaco,'Andale Mono','Ubuntu Mono',monospace;font-size:1em;text-align:left;white-space:pre;word-spacing:normal;word-break:normal;word-wrap:normal;line-height:1.5;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-hyphens:none;-moz-hyphens:none;-ms-hyphens:none;hyphens:none}pre[class*=language-]{padding:1em;margin:.5em 0;overflow:auto}:not(pre)>code[class*=language-],pre[class*=language-]{background:#2d2d2d}:not(pre)>code[class*=language-]{padding:.1em;border-radius:.3em;white-space:normal}.token.block-comment,.token.cdata,.token.comment,.token.doctype,.token.prolog{color:#999}.token.punctuation{color:#ccc}.token.attr-name,.token.deleted,.token.namespace,.token.tag{color:#e2777a}.token.function-name{color:#6196cc}.token.boolean,.token.function,.token.number{color:#f08d49}.token.class-name,.token.constant,.token.property,.token.symbol{color:#f8c555}.token.atrule,.token.builtin,.token.important,.token.keyword,.token.selector{color:#cc99cd}.token.attr-value,.token.char,.token.regex,.token.string,.token.variable{color:#7ec699}.token.entity,.token.operator,.token.url{color:#67cdcc}.token.bold,.token.important{font-weight:700}.token.italic{font-style:italic}.token.entity{cursor:help}.token.inserted{color:green}
+  </style>
+  <style>
+/* Deep Review — canonical stylesheet
+ * Inlined into each generated HTML file by the beautify-review skill.
+ * Edit this file to change the look of all future reviews.
+ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  color: #1f2937;
+  background: #f8f9fb;
+  margin: 0;
+  padding: 2rem 1rem;
+}
+main { max-width: 900px; margin: 0 auto; }
+h1 { font-size: 1.6rem; margin-bottom: 0.5rem; color: #111827; }
+h2 { font-size: 1.35rem; margin-top: 2.5rem; margin-bottom: 1rem; color: #111827; border-bottom: 2px solid #e5e7eb; padding-bottom: 0.4rem; }
+h3 { font-size: 1.1rem; margin-top: 1.5rem; margin-bottom: 0.8rem; }
+hr { border: none; border-top: 2px solid #e5e7eb; margin: 2rem 0; }
+a { color: #2563eb; text-decoration: none; }
+a:hover { text-decoration: underline; }
+code { font-family: "SF Mono", "Fira Code", "Fira Mono", Menlo, Consolas, monospace; font-size: 0.85em; background: #f3f4f6; padding: 0.15em 0.35em; border-radius: 4px; }
+
+/* Code blocks — override Prism defaults */
+pre { margin: 0 !important; border-radius: 0 0 8px 8px !important; }
+pre[class*="language-"] { font-size: 0.78rem; line-height: 1.3; }
+pre code { background: none; padding: 0; }
+
+/* Report metadata table */
+.meta-table { width: 100%; border-collapse: collapse; margin-bottom: 1.5rem; }
+.meta-table td { padding: 0.35rem 0.6rem; border: 1px solid #e5e7eb; vertical-align: top; }
+.meta-table td:first-child { font-weight: 600; width: 140px; background: #f9fafb; white-space: nowrap; }
+
+/* Cards — every section and finding lives in a card */
+.card { border-radius: 10px; padding: 1.2rem 1.4rem; margin-bottom: 1.2rem; }
+.card-neutral { background: #f1f3f5; border: 1px solid #d5d9e0; }
+.card-critical { background: #ffeef0; border: 1px solid #f5c6cb; }
+.card-important { background: #fff0e0; border: 1px solid #f5d9a8; }
+.card-suggestion { background: #f0f6ff; border: 1px solid #c7d9f5; }
+.card-design { background: #f0faf4; border: 1px solid #b7e4c7; }
+
+/* Severity section headings — colored to match their cards */
+.section-critical { color: #9b1c1c; }
+.section-important { color: #92400e; }
+.section-suggestion { color: #1e40af; }
+.section-design { color: #065f46; }
+
+/* Agent attribution pills */
+.pill { display: inline-block; font-size: 0.72rem; font-weight: 600; padding: 0.15em 0.55em; border-radius: 999px; margin-right: 0.3em; vertical-align: middle; letter-spacing: 0.01em; }
+.pill-claude { background: #e9d5ff; color: #6b21a8; }
+.pill-codex { background: #d1fae5; color: #065f46; }
+.pill-gemini { background: #ffe4e6; color: #9f1239; }
+.pill-qwen { background: #fed7aa; color: #9a3412; }
+.pill-gemma { background: #fef9c3; color: #854d0e; }
+.pill-glm { background: #cffafe; color: #155e75; }
+
+/* Finding titles */
+.finding-title { font-weight: 700; font-size: 1rem; margin-bottom: 0.6rem; line-height: 1.4; }
+.finding-num { font-weight: 800; }
+.pass-tag, .title-note { font-weight: 400; color: #6b7280; }
+
+/* Code file header — dark bar above each source code block.
+ * The filename is a GitHub permalink to the displayed line range.
+ * Text color is light gray (#adbac7) for the bar, green (#7ee787)
+ * for the hyperlink — matching GitHub's dark-mode file header. */
+.code-file-header { background: #2d333b; color: #adbac7; font-family: "SF Mono", "Fira Code", Menlo, Consolas, monospace; font-size: 0.75rem; padding: 0.4rem 0.9rem; border-radius: 8px 8px 0 0; margin-top: 0.8rem; }
+.code-file-header a { color: #7ee787; }
+.code-file-header a:hover { text-decoration: underline; }
+
+/* Line numbers (CSS counters) and line highlighting */
+.code-line { display: block; }
+.code-line::before {
+  content: counter(line);
+  counter-increment: line;
+  display: inline-block;
+  width: 3em;
+  margin-right: 0.8em;
+  padding-right: 0.5em;
+  text-align: right;
+  color: #636e7b;
+  border-right: 1px solid #3d4556;
+  user-select: none;
+}
+.line-hl { background: rgba(255, 199, 0, 0.18); }
+
+/* Pilcrow anchor links — hidden until parent is hovered */
+.pilcrow { color: #d1d5db; text-decoration: none; font-weight: 400; margin-left: 0.4em; opacity: 0; transition: opacity 0.15s; }
+h2:hover .pilcrow, h3:hover .pilcrow, .finding-title:hover .pilcrow { opacity: 1; }
+.pilcrow:hover { color: #6b7280; text-decoration: none; }
+
+/* Tables written directly in a section body. parseTable classes only the
+ * Retro and Summary tables, so every other one arrives unclassed. */
+table:not([class]) { width: 100%; border-collapse: collapse; margin: 0.8rem 0; font-size: 0.9rem; }
+table:not([class]) th, table:not([class]) td { padding: 0.45rem 0.7rem; border: 1px solid #e5e7eb; text-align: left; vertical-align: top; }
+table:not([class]) th { background: #f3f4f6; font-weight: 600; }
+table:not([class]) tr:nth-child(even) { background: #f9fafb; }
+/* A long path or job name offers no break of its own, so one cell can push
+ * the whole page into a horizontal scroll. Let those tokens wrap. */
+table:not([class]) code { overflow-wrap: anywhere; }
+
+/* Collapsible folds, for the bulk detail a report keeps out of the way */
+details { margin: 0.8rem 0; }
+summary { cursor: pointer; font-weight: 600; }
+
+/* Agent retro summary table */
+.retro-table { width: 100%; border-collapse: collapse; margin-top: 0.8rem; font-size: 0.9rem; table-layout: fixed; }
+.retro-table th, .retro-table td { padding: 0.45rem 0.7rem; border: 1px solid #e5e7eb; text-align: left; }
+.retro-table th { background: #f3f4f6; font-weight: 600; }
+.retro-table tr:nth-child(even) { background: #f9fafb; }
+
+/* Supply-chain Summary table — first column gets breathing room,
+ * numeric middle columns center, header keeps its label on one line. */
+.summary-table { width: 100%; border-collapse: collapse; margin: 0.4rem 0 0.8rem; font-size: 0.92rem; }
+.summary-table th, .summary-table td {
+  padding: 0.4rem 0.7rem;
+  border: 1px solid #d5d9e0;
+  vertical-align: top;
+  text-align: left;
+}
+.summary-table th { background: rgba(255, 255, 255, 0.65); font-weight: 600; white-space: nowrap; }
+.summary-table td:first-child { min-width: 11rem; white-space: nowrap; }
+.summary-table th:not(:first-child):not(:last-child),
+.summary-table td:not(:first-child):not(:last-child) { text-align: center; }
+
+/* Lists and paragraphs inside cards */
+.card ul, .card ol { margin: 0.4rem 0; padding-left: 1.5rem; }
+.card li { margin-bottom: 0.3rem; }
+.card p { margin: 0.5rem 0; }
+.card p:first-child { margin-top: 0; }
+
+/* Supply-chain issue rows — used by issueList for bullets that
+ * uniformly start with a `file:line` reference. The location renders
+ * in a dark bar above the description so the eye picks up the path
+ * separately from the prose. */
+.issue-list { margin: 0.6rem 0; }
+.issue-row {
+  margin-bottom: 0.7rem;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 6px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.55);
+}
+.issue-loc {
+  background: #2d333b;
+  color: #adbac7;
+  padding: 0.3rem 0.7rem;
+  font-family: "SF Mono", "Fira Code", Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+}
+.issue-loc a { color: #7ee787; text-decoration: none; }
+.issue-loc a:hover { text-decoration: underline; }
+.issue-loc code { background: none; padding: 0; color: inherit; font-size: 1em; }
+.issue-desc { padding: 0.55rem 0.8rem; }
+.issue-desc code { font-size: 0.85em; }
+
+/* Verdict highlight in metadata table */
+.verdict { font-weight: 700; }
+
+/* GitHub reference tooltips — shown on hover for #N links */
+.gh-tooltip {
+  position: absolute;
+  background: #1f2328;
+  color: #e6edf3;
+  padding: 0.55em 0.75em;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  max-width: 380px;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.28);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+.gh-tooltip-state {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.15em 0.5em;
+  border-radius: 999px;
+  margin-right: 0.4em;
+  vertical-align: baseline;
+  white-space: nowrap;
+}
+.gh-state-open { background: #238636; color: #fff; }
+.gh-state-closed { background: #848d97; color: #fff; }
+.gh-state-merged { background: #8957e5; color: #fff; }
+.gh-tooltip-title { vertical-align: baseline; }
+
+/* Mobile */
+@media (max-width: 640px) {
+  body { padding: 1rem 0.5rem; }
+  .card { padding: 0.9rem 1rem; }
+  pre code { font-size: 0.72rem; }
+}
+
+/* Reproducers and patches, collapsed so a long block keeps the next finding on screen */
+details.fold { margin: 0.8rem 0; border: 1px solid #d0d7de; border-radius: 8px; overflow: hidden; }
+details.fold > summary { cursor: pointer; padding: 0.45rem 0.9rem; font-size: 0.8rem; font-weight: 600; color: #57606a; background: #f6f8fa; user-select: none; }
+details.fold > summary:hover { background: #eef1f4; }
+details.fold[open] > summary { border-bottom: 1px solid #d0d7de; }
+details.fold pre { border-radius: 0 !important; }
+details.fold .code-file-header { margin-top: 0; border-radius: 0; }
+
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Deep Review: 20261221-204318-pr-5695</h1>
+
+    <table class="meta-table">
+      <tr><td>Date</td><td>2026-12-21 20:43</td></tr>
+      <tr><td>Repo</td><td><a href="https://github.com/lima-vm/lima">lima-vm/lima</a></td></tr>
+      <tr><td>Round</td><td>1 (of target)</td></tr>
+      <tr><td>Author</td><td><a href="https://github.com/marsluca">@marsluca</a></td></tr>
+      <tr><td>PR</td><td><a href="https://github.com/lima-vm/lima/pull/5695" class="gh-ref" data-title="limayaml: add sysctls for Linux guests" data-state="open" data-type="pr">#5695</a> — limayaml: add sysctls for Linux guests</td></tr>
+      <tr><td>Branch</td><td><code>inotify-limits</code></td></tr>
+      <tr><td>Commits</td><td><a href="https://github.com/lima-vm/lima/commit/bba13f88"><code>bba13f88</code></a> limayaml: add sysctls for Linux guests</td></tr>
+      <tr><td>Review SHA</td><td><a href="https://github.com/lima-vm/lima/commit/bba13f881b7b430405582dcdc38e0b42a219dc63"><code>bba13f881b7b430405582dcdc38e0b42a219dc63</code></a></td></tr>
+      <tr><td>Reviewers</td><td><span class="pill pill-claude">Claude Opus 5.6</span> (effort: high), <span class="pill pill-codex">Codex GPT 6.3 Astra</span> (effort: high), <span class="pill pill-gemini">Gemini 3.1 Pro</span> (effort: default), <span class="pill pill-gemini">Gemini 3.5 Flash</span> (effort: default)</td></tr>
+      <tr><td>Verdict</td><td><span class="verdict">Merge with fixes</span> &mdash; it works on alpine-iso, but every boot resets kernel settings on Ubuntu guests, and upgrades can lower a guest&#39;s limits</td></tr>
+      <tr><td>Wall-clock time</td><td><code>13 min 54 s</code></td></tr>
+    </table>
+
+    <hr>
+
+    <hr>
+    <h2 id="executive-summary">Executive Summary <a href="#executive-summary" class="pilcrow">&#182;</a></h2>
+
+    <div class="card card-neutral">
+    <p>The PR adds a <code>sysctls</code> map to <code>lima.yaml</code> and applies it on every boot. The boot script works on alpine-iso without a change to alpine-lima or a new ISO. The main problem is on systemd guests. There, <code>sysctl --system</code> now runs on every boot, after services have started, and resets what they have set. On the default Ubuntu template it disables apport&#39;s crash handler. The upgrade can also lower inotify limits, and the release notes don&#39;t mention it.</p>
+    </div>
+    <hr>
+    <h2 id="critical-issues" class="section-critical">Critical Issues <a href="#critical-issues" class="pilcrow">&#182;</a></h2>
+
+    <div class="card card-critical">
+    <p>None.</p>
+    </div>
+    <hr>
+    <h2 id="important-issues" class="section-important">Important Issues <a href="#important-issues" class="pilcrow">&#182;</a></h2>
+
+    <div class="card card-important" data-file="pkg/cidata/cidata.TEMPLATE.d/boot.Linux/20-sysctls.sh">
+      <div class="finding-title" id="I1">
+        <span class="finding-num">I1.</span> Every boot resets kernel settings made by services <span class="pill pill-claude">Claude Opus 5.6</span><a href="#I1" class="pilcrow">&#182;</a>
+      </div>
+      <div class="code-file-header"><a href="https://github.com/lima-vm/lima/blob/bba13f881b7b430405582dcdc38e0b42a219dc63/pkg/cidata/cidata.TEMPLATE.d/boot.Linux/20-sysctls.sh#L12-L18">pkg/cidata/cidata.TEMPLATE.d/boot.Linux/20-sysctls.sh</a></div>
+      <pre data-start="12" data-line="17"><code class="language-sh">if [ &quot;$(readlink -f &quot;$(command -v sysctl)&quot;)&quot; = /bin/busybox ]; then
+	# No support for --system and the &quot;-&quot; prefix. Unknown keys are ignored.
+	sed -i &#39;s/^-//&#39; /etc/sysctl.d/99-lima.conf
+	rc-service sysctl restart
+else
+	sysctl --system
+fi</code></pre>
+    <p>The old script ran <code>sysctl --system</code> only when it created <code>99-lima.conf</code>, so once per instance. The new one runs it on every boot, after services have started, and it applies every sysctl file in the guest again. On the default Ubuntu template, apport has set <code>kernel.core_pattern</code> to its handler by then. Ubuntu&#39;s <code>10-coredump-debian.conf</code> sets it back to <code>core</code>, so apport no longer receives crashes although its service is active.</p>
+      <details class="fold">
+        <summary>Reproducer</summary>
+      <pre><code class="language-bash"># Save as probe-core.sh; run: bash probe-core.sh &lt;limactl of the merge-base&gt; &lt;limactl of this PR&gt;
+# Boots two throwaway Ubuntu guests in a private LIMA_HOME, restarts each, and deletes them.
+export LIMA_HOME=$HOME/.lima.noindex/pc
+mkdir -p &quot;$LIMA_HOME&quot;
+for limactl in &quot;$1&quot; &quot;$2&quot;; do
+	&quot;$limactl&quot; start --tty=false --mount-none --containerd=none --name=c template:default &gt;/dev/null 2&gt;&amp;1
+	&quot;$limactl&quot; stop c &gt;/dev/null 2&gt;&amp;1
+	&quot;$limactl&quot; start --tty=false c &gt;/dev/null 2&gt;&amp;1
+	echo &quot;$(&quot;$limactl&quot; --version), after a restart:&quot;
+	&quot;$limactl&quot; shell --workdir=/ c sh -c &#39;echo &quot;  apport: $(systemctl is-active apport)&quot;; echo &quot;  core_pattern: $(cat /proc/sys/kernel/core_pattern)&quot;&#39;
+	&quot;$limactl&quot; delete --force c &gt;/dev/null 2&gt;&amp;1
+done</code></pre>
+      <pre><code class="language-text">$ bash probe-core.sh &quot;$OLD&quot; &quot;$NEW&quot;
+limactl version 2.3.1-61-gd7459be3, after a restart:
+  apport: active
+  core_pattern: |/usr/share/apport/apport -p%p -s%s -c%c -d%d -P%P -u%u -g%g -F%F -- %E
+limactl version 2.3.1-62-gbba13f88, after a restart:
+  apport: active
+  core_pattern: core</code></pre>
+      </details>
+    <p>Fix: skip the reload when <code>99-lima.conf</code> is unchanged and <code>systemd-sysctl</code> has already applied it on this boot. In real guests with this patch, apport&#39;s handler survives a restart, an edited value still applies, and both Alpine images behave as before. The boot after an edit still resets the handler once. Some keys exist only after a kernel module is loaded. If that happens after <code>systemd-sysctl</code> has run, the patched script doesn&#39;t set them while the file is unchanged.</p>
+      <details class="fold">
+        <summary>Patch</summary>
+      <pre><code class="language-diff">diff --git a/pkg/cidata/cidata.TEMPLATE.d/boot.Linux/20-sysctls.sh b/pkg/cidata/cidata.TEMPLATE.d/boot.Linux/20-sysctls.sh
+index 77503fd6..05c35fa8 100644
+--- a/pkg/cidata/cidata.TEMPLATE.d/boot.Linux/20-sysctls.sh
++++ b/pkg/cidata/cidata.TEMPLATE.d/boot.Linux/20-sysctls.sh
+@@ -7,6 +7,13 @@ set -eux
+ 
+ # Not in `write_files` of user-data, because WSL2 and alpine-iso do not process it
+ mkdir -p /etc/sysctl.d
++# systemd-sysctl has already applied an unchanged file on this boot. Running `sysctl --system` again
++# would reset the values that services have set since, e.g. kernel.core_pattern by apport.
++if [ -e /etc/sysctl.d/99-lima.conf ] &amp;&amp;
++	[ &quot;$(cat &quot;${LIMA_CIDATA_MNT}/sysctl.conf&quot;)&quot; = &quot;$(cat /etc/sysctl.d/99-lima.conf)&quot; ] &amp;&amp;
++	command -v systemctl &gt;/dev/null 2&gt;&amp;1 &amp;&amp; systemctl is-active --quiet systemd-sysctl.service; then
++	exit 0
++fi
+ cat &quot;${LIMA_CIDATA_MNT}/sysctl.conf&quot; &gt;/etc/sysctl.d/99-lima.conf
+ 
+ if [ &quot;$(readlink -f &quot;$(command -v sysctl)&quot;)&quot; = /bin/busybox ]; then</code></pre>
+      </details>
+    </div>
+    <div class="card card-important" data-file="pkg/cidata/cidata.TEMPLATE.d/boot.Linux/20-sysctls.sh">
+      <div class="finding-title" id="I2">
+        <span class="finding-num">I2.</span> Upgrading can lower a guest&#39;s inotify limits, and the release notes don&#39;t say so <span class="pill pill-claude">Claude Opus 5.6</span> <span class="pill pill-codex">Codex GPT 6.3 Astra</span><a href="#I2" class="pilcrow">&#182;</a>
+      </div>
+      <div class="code-file-header"><a href="https://github.com/lima-vm/lima/blob/bba13f881b7b430405582dcdc38e0b42a219dc63/pkg/cidata/cidata.TEMPLATE.d/boot.Linux/20-sysctls.sh#L5-L15">pkg/cidata/cidata.TEMPLATE.d/boot.Linux/20-sysctls.sh</a></div>
+      <pre data-start="5" data-line="10"><code class="language-sh">
+set -eux
+
+# Not in `write_files` of user-data, because WSL2 and alpine-iso do not process it
+mkdir -p /etc/sysctl.d
+cat &quot;${LIMA_CIDATA_MNT}/sysctl.conf&quot; &gt;/etc/sysctl.d/99-lima.conf
+
+if [ &quot;$(readlink -f &quot;$(command -v sysctl)&quot;)&quot; = /bin/busybox ]; then
+	# No support for --system and the &quot;-&quot; prefix. Unknown keys are ignored.
+	sed -i &#39;s/^-//&#39; /etc/sysctl.d/99-lima.conf
+	rc-service sysctl restart</code></pre>
+    <p><code>99-lima.conf</code> sorts after most other files, so Lima&#39;s defaults win even when the guest had higher limits. A user&#39;s <code>99-inotify.conf</code> with 1048576 watches drops to 524288 on the next start. Arch Linux ships <code>max_user_instances = 1024</code> in <code>10-arch.conf</code>, so Lima would lower it to 512. I tested that by writing this setting on an Ubuntu guest, not on Arch. The line also overwrites local edits to <code>99-lima.conf</code>. The old script kept them.</p>
+    <p>The author mentioned the <code>99-inotify.conf</code> precedence in a review thread, but <code>breaking.md</code> covers only the port change.</p>
+      <details class="fold">
+        <summary>Reproducer</summary>
+      <pre><code class="language-bash"># Save as probe-limits.sh; run: bash probe-limits.sh &lt;limactl of the merge-base&gt; &lt;limactl of this PR&gt;
+# Boots a throwaway Ubuntu guest in a private LIMA_HOME, restarts it with both builds, and deletes it.
+export LIMA_HOME=$HOME/.lima.noindex/pl
+mkdir -p &quot;$LIMA_HOME&quot;
+&quot;$1&quot; start --tty=false --mount-none --containerd=none --name=l template:default &gt;/dev/null 2&gt;&amp;1
+# A user&#39;s own drop-in, and the file that Arch Linux ships
+&quot;$1&quot; shell --workdir=/ l sudo sh -c &#39;
+	echo &quot;fs.inotify.max_user_watches = 1048576&quot; &gt;/etc/sysctl.d/99-inotify.conf
+	echo &quot;fs.inotify.max_user_instances = 1024&quot; &gt;/usr/lib/sysctl.d/10-arch.conf&#39;
+for limactl in &quot;$1&quot; &quot;$2&quot;; do
+	&quot;$1&quot; stop l &gt;/dev/null 2&gt;&amp;1
+	&quot;$limactl&quot; start --tty=false l &gt;/dev/null 2&gt;&amp;1
+	echo &quot;restarted with $(&quot;$limactl&quot; --version)&quot;
+	&quot;$limactl&quot; shell --workdir=/ l sysctl fs.inotify.max_user_watches fs.inotify.max_user_instances
+done
+&quot;$1&quot; delete --force l &gt;/dev/null 2&gt;&amp;1</code></pre>
+      <pre><code class="language-text">$ bash probe-limits.sh &quot;$OLD&quot; &quot;$NEW&quot;
+restarted with limactl version 2.3.1-61-gd7459be3
+fs.inotify.max_user_watches = 1048576
+fs.inotify.max_user_instances = 1024
+restarted with limactl version 2.3.1-62-gbba13f88
+fs.inotify.max_user_watches = 524288
+fs.inotify.max_user_instances = 512</code></pre>
+      </details>
+    <p>Fix: document it in <code>breaking.md</code>, as the patch in I3 does. Raising the <code>max_user_instances</code> default to 1024 would also avoid the Arch regression.</p>
+    <p>No patch: the patch in I3 adds the release note, and the default value is the maintainers&#39; choice.</p>
+    </div>
+    <div class="card card-important" data-file="website/content/en/docs/releases/breaking.md">
+      <div class="finding-title" id="I3">
+        <span class="finding-num">I3.</span> <code>breaking.md</code> gives Alpine users the wrong way back <span class="pill pill-claude">Claude Opus 5.6</span> <span class="pill pill-codex">Codex GPT 6.3 Astra</span><a href="#I3" class="pilcrow">&#182;</a>
+      </div>
+      <div class="code-file-header"><a href="https://github.com/lima-vm/lima/blob/bba13f881b7b430405582dcdc38e0b42a219dc63/website/content/en/docs/releases/breaking.md#L3-L15">website/content/en/docs/releases/breaking.md</a></div>
+      <pre data-start="3" data-line="8-10"><code class="language-markdown">weight: 20
+---
+
+## v2.4.0
+- `net.ipv4.ip_unprivileged_port_start` in the guest was changed from `0` to `23`, so only root can bind ports 1-22,
+  including the SSH port. Rootless containers can no longer publish these ports; to get the old behavior back, set
+  `net.ipv4.ip_unprivileged_port_start: 0` under `sysctls` in `lima.yaml`.
+  This also applies to existing instances, from their next start.
+
+## v2.3.0
+- The experimental `_LIMA_WINDOWS_EXTRA_PATH` environment variable was removed. It prepended directories to
+  `limactl.exe`&#39;s own PATH on Windows hosts, leaving the calling shell&#39;s PATH untouched. Put them on `PATH`
+  instead.</code></pre>
+    <p>The old script exited on guests without systemd, so Alpine kept its default of 1024. This PR changes it to 23 there, and any user in the guest can now bind ports 23 to 1023. An Alpine user who follows the note sets 0 and opens every port, including 22. Setting the key to <code>null</code> restores 1024.</p>
+      <details class="fold">
+        <summary>Reproducer</summary>
+      <pre><code class="language-bash"># Save as probe-alpine.sh; run: bash probe-alpine.sh &lt;limactl of the merge-base&gt; &lt;limactl of this PR&gt;
+# Boots throwaway alpine-iso guests in a private LIMA_HOME and deletes them.
+export LIMA_HOME=$HOME/.lima.noindex/pa
+mkdir -p &quot;$LIMA_HOME&quot;
+key=net.ipv4.ip_unprivileged_port_start
+try() {
+	local label=$1 limactl=$2
+	shift 2
+	&quot;$limactl&quot; start --tty=false --mount-none --name=i &quot;$@&quot; template:alpine-iso &gt;/dev/null 2&gt;&amp;1
+	echo &quot;$label: $(&quot;$limactl&quot; shell --workdir=/ i sysctl -n $key)&quot;
+	&quot;$limactl&quot; delete --force i &gt;/dev/null 2&gt;&amp;1
+}
+try &quot;merge-base&quot; &quot;$1&quot;
+try &quot;PR, default&quot; &quot;$2&quot;
+try &quot;PR, set to 0 as breaking.md says&quot; &quot;$2&quot; --set &quot;.sysctls.\&quot;$key\&quot;=0&quot;
+try &quot;PR, set to null&quot; &quot;$2&quot; --set &quot;.sysctls.\&quot;$key\&quot;=null&quot;</code></pre>
+      <pre><code class="language-text">$ bash probe-alpine.sh &quot;$OLD&quot; &quot;$NEW&quot;
+merge-base: 1024
+PR, default: 23
+PR, set to 0 as breaking.md says: 0
+PR, set to null: 1024</code></pre>
+      </details>
+    <p>Fix: say what Alpine had and how to keep it. The patch also adds the note for I2.</p>
+      <details class="fold">
+        <summary>Patch</summary>
+      <pre><code class="language-diff">diff --git a/website/content/en/docs/releases/breaking.md b/website/content/en/docs/releases/breaking.md
+index f964161f..52a763d9 100644
+--- a/website/content/en/docs/releases/breaking.md
++++ b/website/content/en/docs/releases/breaking.md
+@@ -7,7 +7,12 @@ weight: 20
+ - `net.ipv4.ip_unprivileged_port_start` in the guest was changed from `0` to `23`, so only root can bind ports 1-22,
+   including the SSH port. Rootless containers can no longer publish these ports; to get the old behavior back, set
+   `net.ipv4.ip_unprivileged_port_start: 0` under `sysctls` in `lima.yaml`.
++  Guests without systemd, such as Alpine, had the value of the distro (`1024`); to keep it, set the key to `null`.
+   This also applies to existing instances, from their next start.
++- Lima now sets `fs.inotify.max_user_instances` to `512` and `fs.inotify.max_user_watches` to `524288` in the guest, and
++  overwrites `/etc/sysctl.d/99-lima.conf` on every start, also for existing instances. The file takes precedence over
++  files that sort before it, such as `99-inotify.conf`, even when they set higher limits. Move such settings to `sysctls`
++  in `lima.yaml`.
+ 
+ ## v2.3.0
+ - The experimental `_LIMA_WINDOWS_EXTRA_PATH` environment variable was removed. It prepended directories to</code></pre>
+      </details>
+    </div>
+    <div class="card card-important" data-file="pkg/limayaml/defaults.go">
+      <div class="finding-title" id="I4">
+        <span class="finding-num">I4.</span> <code>-key</code> and <code>key</code> count as different sysctls, so an override can be ignored <span class="pill pill-claude">Claude Opus 5.6</span> <span class="pill pill-codex">Codex GPT 6.3 Astra</span> <span class="pill pill-gemini">Gemini 3.5 Flash</span><a href="#I4" class="pilcrow">&#182;</a>
+      </div>
+      <div class="code-file-header"><a href="https://github.com/lima-vm/lima/blob/bba13f881b7b430405582dcdc38e0b42a219dc63/pkg/limayaml/defaults.go#L881-L895">pkg/limayaml/defaults.go</a></div>
+      <pre data-start="881" data-line="886-890"><code class="language-go">		sysctls[&quot;net.ipv4.ip_unprivileged_port_start&quot;] = new(&quot;23&quot;)
+		sysctls[&quot;net.ipv4.ping_group_range&quot;] = new(&quot;0 2147483647&quot;)
+	}
+	// The builtin defaults are set even when the user specifies sysctls, so that setting
+	// one key does not drop the others, e.g. those needed by rootless containers.
+	maps.Copy(sysctls, d.Sysctls)
+	maps.Copy(sysctls, y.Sysctls)
+	maps.Copy(sysctls, o.Sysctls)
+	// null removes the key, to use the value of the distro. An empty value is kept.
+	maps.DeleteFunc(sysctls, func(_ string, v *string) bool { return v == nil })
+	y.Sysctls = sysctls
+
+	vmOpts := make(limatype.VMOpts)
+	maps.Copy(vmOpts, d.VMOpts)
+	maps.Copy(vmOpts, y.VMOpts)</code></pre>
+    <p>The <code>-</code> prefix only tells <code>sysctl</code> to ignore a failure, but the merge treats it as part of the name. <code>kernel.unprivileged_userns_clone: null</code> therefore leaves the builtin <code>-kernel.unprivileged_userns_clone</code> in place. <code>-fs.inotify.max_user_watches: 1048576</code> is written before the builtin line, and the later line wins. An Ubuntu guest with that setting still had 524288. <code>Validate</code> accepts both without a warning.</p>
+      <details class="fold">
+        <summary>Reproducer</summary>
+      <pre><code class="language-go">// Save as pkg/limayaml/sysctls_prefix_test.go
+// Run: go test ./pkg/limayaml -run TestSysctlsPrefixIsSameKey
+package limayaml
+
+import (
+	&quot;maps&quot;
+	&quot;slices&quot;
+	&quot;strings&quot;
+	&quot;testing&quot;
+
+	&quot;gotest.tools/v3/assert&quot;
+)
+
+func TestSysctlsPrefixIsSameKey(t *testing.T) {
+	for sysctls, expected := range map[string]string{
+		`{-net.ipv4.ip_unprivileged_port_start: 0}`: &quot;net.ipv4.ip_unprivileged_port_start=0&quot;,
+		`{kernel.unprivileged_userns_clone: null}`:  &quot;kernel.unprivileged_userns_clone=unset&quot;,
+	} {
+		t.Run(sysctls, func(t *testing.T) {
+			y, err := Load(t.Context(), []byte(&quot;images: [{location: /}]\nsysctls: &quot;+sysctls), &quot;lima.yaml&quot;)
+			assert.NilError(t, err)
+			name, _, _ := strings.Cut(expected, &quot;=&quot;)
+			effective := &quot;unset&quot;
+			// sysctl.conf is rendered in sorted key order, and the last assignment wins in the guest
+			for _, k := range slices.Sorted(maps.Keys(y.Sysctls)) {
+				if strings.TrimPrefix(k, &quot;-&quot;) == name {
+					effective = *y.Sysctls[k]
+				}
+			}
+			assert.Equal(t, name+&quot;=&quot;+effective, expected)
+		})
+	}
+}</code></pre>
+      <pre><code class="language-text">$ go test ./pkg/limayaml -run TestSysctlsPrefixIsSameKey
+--- FAIL: TestSysctlsPrefixIsSameKey (0.00s)
+    --- FAIL: TestSysctlsPrefixIsSameKey/{-net.ipv4.ip_unprivileged_port_start:_0} (0.00s)
+        sysctls_prefix_test.go:30: assertion failed: net.ipv4.ip_unprivileged_port_start=23 (name + &quot;=&quot; + effective string) != net.ipv4.ip_unprivileged_port_start=0 (expected string)
+    --- FAIL: TestSysctlsPrefixIsSameKey/{kernel.unprivileged_userns_clone:_null} (0.00s)
+        sysctls_prefix_test.go:30: assertion failed: kernel.unprivileged_userns_clone=1 (name + &quot;=&quot; + effective string) != kernel.unprivileged_userns_clone=unset (expected string)
+FAIL
+FAIL	github.com/lima-vm/lima/v2/pkg/limayaml	0.228s
+FAIL</code></pre>
+      </details>
+    <p>Fix: replace both spellings when a key is merged. The patch doesn&#39;t cover a template whose <code>base:</code> uses the other spelling, because both keys then arrive in one map and the plain one wins.</p>
+      <details class="fold">
+        <summary>Patch</summary>
+      <pre><code class="language-diff">diff --git a/pkg/limayaml/defaults.go b/pkg/limayaml/defaults.go
+index 8ad84098..227fc793 100644
+--- a/pkg/limayaml/defaults.go
++++ b/pkg/limayaml/defaults.go
+@@ -883,9 +883,9 @@ func FillDefault(ctx context.Context, y, d, o *limatype.LimaYAML, filePath strin
+ 	}
+ 	// The builtin defaults are set even when the user specifies sysctls, so that setting
+ 	// one key does not drop the others, e.g. those needed by rootless containers.
+-	maps.Copy(sysctls, d.Sysctls)
+-	maps.Copy(sysctls, y.Sysctls)
+-	maps.Copy(sysctls, o.Sysctls)
++	mergeSysctls(sysctls, d.Sysctls)
++	mergeSysctls(sysctls, y.Sysctls)
++	mergeSysctls(sysctls, o.Sysctls)
+ 	// null removes the key, to use the value of the distro. An empty value is kept.
+ 	maps.DeleteFunc(sysctls, func(_ string, v *string) bool { return v == nil })
+ 	y.Sysctls = sysctls
+@@ -980,6 +980,18 @@ func ExistingLimaVersion(instDir string) string {
+ 	}
+ }
+ 
++// mergeSysctls copies src into dst. The &quot;-&quot; prefix only tells sysctl to ignore a failure,
++// so &quot;-key&quot; and &quot;key&quot; name the same kernel parameter, and one replaces the other.
++func mergeSysctls(dst, src map[string]*string) {
++	// Sorted, so that &quot;key&quot; always wins when src has both.
++	for _, key := range slices.Sorted(maps.Keys(src)) {
++		name := strings.TrimPrefix(key, &quot;-&quot;)
++		delete(dst, name)
++		delete(dst, &quot;-&quot;+name)
++		dst[key] = src[key]
++	}
++}
++
+ func fixUpForPlainMode(y *limatype.LimaYAML) {
+ 	if !*y.Plain {
+ 		return
+diff --git a/pkg/limayaml/defaults_test.go b/pkg/limayaml/defaults_test.go
+index 814680e9..f141bea4 100644
+--- a/pkg/limayaml/defaults_test.go
++++ b/pkg/limayaml/defaults_test.go
+@@ -833,6 +833,19 @@ func TestFillDefaultSysctls(t *testing.T) {
+ 			},
+ 			expected: map[string]*string{&quot;net.ipv4.ping_group_range&quot;: new(&quot;0 2147483647&quot;), &quot;kernel.core_pattern&quot;: new(&quot;&quot;)},
+ 		},
++		{
++			name: &quot;the - prefix is not part of the key&quot;, os: limatype.LINUX,
++			d: map[string]*string{&quot;vm.max_map_count&quot;: new(&quot;1&quot;)},
++			y: map[string]*string{
++				&quot;-&quot; + watches:                         new(&quot;3&quot;),
++				&quot;kernel.unprivileged_userns_clone&quot;:    nil,
++				&quot;fs.inotify.max_user_instances&quot;:       nil,
++				&quot;-net.ipv4.ping_group_range&quot;:          nil,
++				&quot;net.ipv4.ip_unprivileged_port_start&quot;: nil,
++			},
++			o:        map[string]*string{&quot;-vm.max_map_count&quot;: new(&quot;2&quot;)},
++			expected: map[string]*string{&quot;-&quot; + watches: new(&quot;3&quot;), &quot;-vm.max_map_count&quot;: new(&quot;2&quot;)},
++		},
+ 		{name: &quot;no builtin for macOS guests&quot;, os: limatype.DARWIN, expected: map[string]*string{}},
+ 		{name: &quot;ignored in plain mode&quot;, os: limatype.LINUX, plain: true, y: map[string]*string{watches: new(&quot;3&quot;)}},
+ 	}</code></pre>
+      </details>
+    </div>
+    <div class="card card-important" data-file="pkg/cidata/cidata.go">
+      <div class="finding-title" id="I5">
+        <span class="finding-num">I5.</span> No test notices when the sysctls don&#39;t reach the guest <span class="pill pill-claude">Claude Opus 5.6</span> <span class="pill pill-codex">Codex GPT 6.3 Astra</span><a href="#I5" class="pilcrow">&#182;</a>
+      </div>
+      <div class="code-file-header"><a href="https://github.com/lima-vm/lima/blob/bba13f881b7b430405582dcdc38e0b42a219dc63/pkg/cidata/cidata.go#L169-L179">pkg/cidata/cidata.go</a></div>
+      <pre data-start="169" data-line="174"><code class="language-go">		RosettaBinFmt:  rosettaBinFmt,
+		Plain:          *instConfig.Plain,
+		TimeZone:       *instConfig.TimeZone,
+		NoCloudInit:    noCloudInit,
+		Param:          instConfig.Param,
+		Sysctls:        instConfig.Sysctls,
+		LegacyBIOS:     *instConfig.Firmware.LegacyBIOS,
+		TPM:            *instConfig.TPM,
+
+		SuppressFirstLoginSetup:      darwinOpts.SuppressFirstLoginSetup != nil &amp;&amp; *darwinOpts.SuppressFirstLoginSetup,
+		SuppressFirstLoginSetupPlist: suppressFirstLoginSetupPlist,</code></pre>
+    <p>Without this line, <code>sysctl.conf</code> is empty, but the tests in <code>pkg/cidata</code>, <code>pkg/limayaml</code> and <code>cmd/limactl</code> still pass, because <code>TestTemplateSysctls</code> fills <code>TemplateArgs</code> by hand. The guest side isn&#39;t checked either. <code>boot.sh</code> turns a failing script into a warning in the guest&#39;s log, and the CI jobs don&#39;t read any sysctl value back. A user would only see the &quot;too many open files&quot; error from <a href="https://github.com/lima-vm/lima/issues/5609" class="gh-ref" data-title="Make inotify limits configurable in the template" data-state="open" data-type="issue">#5609</a> again.</p>
+      <details class="fold">
+        <summary>Reproducer</summary>
+      <pre><code class="language-sh"># Save as probe-wiring.sh; run in a clean checkout of this PR: sh probe-wiring.sh
+f=pkg/cidata/cidata.go
+run() { go test ./pkg/cidata ./pkg/limayaml ./cmd/limactl 2&gt;&amp;1 | grep -E &#39;^(ok|FAIL)&#39; | awk &#39;{print &quot;  &quot; $1, $2}&#39;; }
+cp $f /tmp/cidata.go.orig
+grep -v &#39;Sysctls:        instConfig.Sysctls,&#39; /tmp/cidata.go.orig &gt;$f
+echo &quot;without the Sysctls line in templateArgs ($(git diff --numstat $f | cut -f1,2 | tr &#39;\t&#39; &#39;/&#39;) lines):&quot;
+run
+cp /tmp/cidata.go.orig $f
+t=pkg/cidata/cidata.TEMPLATE.d/sysctl.conf
+cp $t /tmp/sysctl.conf.orig
+: &gt;$t
+echo &quot;with an empty sysctl.conf template:&quot;
+run
+cp /tmp/sysctl.conf.orig $t</code></pre>
+      <pre><code class="language-text">$ sh probe-wiring.sh
+without the Sysctls line in templateArgs (0/1 lines):
+  ok github.com/lima-vm/lima/v2/pkg/cidata
+  ok github.com/lima-vm/lima/v2/pkg/limayaml
+  ok github.com/lima-vm/lima/v2/cmd/limactl
+with an empty sysctl.conf template:
+  FAIL 
+  FAIL github.com/lima-vm/lima/v2/pkg/cidata
+  ok github.com/lima-vm/lima/v2/pkg/limayaml
+  ok github.com/lima-vm/lima/v2/cmd/limactl
+  FAIL </code></pre>
+      </details>
+    <p>Fix: read two values back in <code>hack/test-templates.sh</code>, on the first boot and after the restart. I ran the new function on its own. It fails on an alpine-iso guest from the merge-base (<code>got=128 1024</code>) and passes on two Alpine guests from this PR. The complete script has not run with it.</p>
+      <details class="fold">
+        <summary>Patch</summary>
+      <pre><code class="language-diff">diff --git a/hack/test-templates.sh b/hack/test-templates.sh
+index a8ed93d4..1abf9c46 100755
+--- a/hack/test-templates.sh
++++ b/hack/test-templates.sh
+@@ -230,6 +230,17 @@ if [[ -n ${CHECKS[&quot;mount-path-with-spaces&quot;]} ]]; then
+ 	[ &quot;$(limactl shell &quot;$NAME&quot; cat &quot;/tmp/lima test dir with spaces/test file&quot;)&quot; = &quot;test file content&quot; ]
+ fi
+ 
++check_sysctls() {
++	INFO &quot;Testing that the builtin sysctls are applied&quot;
++	local got expected=&quot;512 23&quot;
++	got=$(limactl shell --workdir=/ &quot;$NAME&quot; cat /proc/sys/fs/inotify/max_user_instances /proc/sys/net/ipv4/ip_unprivileged_port_start | xargs)
++	if [ &quot;$got&quot; != &quot;$expected&quot; ]; then
++		ERROR &quot;sysctls: expected=${expected} got=${got}&quot;
++		exit 1
++	fi
++}
++check_sysctls
++
+ if [[ -n ${CHECKS[&quot;provision-data&quot;]} ]]; then
+ 	INFO &#39;Testing that /etc/sysctl.d/99-inotify.conf was created successfully on provision&#39;
+ 	limactl shell &quot;$NAME&quot; grep -q fs.inotify.max_user_watches /etc/sysctl.d/99-inotify.conf
+@@ -645,6 +656,9 @@ if [[ -n ${CHECKS[&quot;restart&quot;]} ]]; then
+ 		exit 1
+ 	fi
+ 
++	# alpine-iso has to apply them again on every boot
++	check_sysctls
++
+ 	# shellcheck disable=SC2016
+ 	if ! limactl shell &quot;$NAME&quot; sh -c &#39;test -f $HOME/sweet-home&#39;; then
+ 		ERROR &quot;Guest home directory does not persist across restarts&quot;</code></pre>
+      </details>
+    </div>
+    <hr>
+    <h2 id="suggestions" class="section-suggestion">Suggestions <a href="#suggestions" class="pilcrow">&#182;</a></h2>
+
+    <div class="card card-suggestion" data-file="pkg/limayaml/defaults.go">
+      <div class="finding-title" id="S1">
+        <span class="finding-num">S1.</span> A filled template copy brings removed defaults back <span class="pill pill-codex">Codex GPT 6.3 Astra</span><a href="#S1" class="pilcrow">&#182;</a>
+      </div>
+      <div class="code-file-header"><a href="https://github.com/lima-vm/lima/blob/bba13f881b7b430405582dcdc38e0b42a219dc63/pkg/limayaml/defaults.go#L884-L896">pkg/limayaml/defaults.go</a></div>
+      <pre data-start="884" data-line="889-891"><code class="language-go">	// The builtin defaults are set even when the user specifies sysctls, so that setting
+	// one key does not drop the others, e.g. those needed by rootless containers.
+	maps.Copy(sysctls, d.Sysctls)
+	maps.Copy(sysctls, y.Sysctls)
+	maps.Copy(sysctls, o.Sysctls)
+	// null removes the key, to use the value of the distro. An empty value is kept.
+	maps.DeleteFunc(sysctls, func(_ string, v *string) bool { return v == nil })
+	y.Sysctls = sysctls
+
+	vmOpts := make(limatype.VMOpts)
+	maps.Copy(vmOpts, d.VMOpts)
+	maps.Copy(vmOpts, y.VMOpts)
+	maps.Copy(vmOpts, o.VMOpts)</code></pre>
+    <p><code>limactl template copy --fill</code> writes the merged config, and by then the <code>null</code> is gone. Loading that file again sets <code>fs.inotify.max_user_instances</code> back to 512, which I confirmed with the CLI. Normal instance creation keeps the original YAML, so only users who create an instance from a filled copy see this.</p>
+    <p>Fix: keep the <code>null</code> entries in <code>y.Sysctls</code>, and drop them in <code>templateArgs</code> when Lima writes <code>sysctl.conf</code>.</p>
+    </div>
+    <div class="card card-suggestion" data-file="pkg/cidata/cidata.TEMPLATE.d/boot.Linux/20-sysctls.sh">
+      <div class="finding-title" id="S2">
+        <span class="finding-num">S2.</span> The BusyBox test misses a merged <code>/usr</code> <span class="pill pill-claude">Claude Opus 5.6</span> <span class="pill pill-gemini">Gemini 3.5 Flash</span><a href="#S2" class="pilcrow">&#182;</a>
+      </div>
+      <div class="code-file-header"><a href="https://github.com/lima-vm/lima/blob/bba13f881b7b430405582dcdc38e0b42a219dc63/pkg/cidata/cidata.TEMPLATE.d/boot.Linux/20-sysctls.sh#L7-L17">pkg/cidata/cidata.TEMPLATE.d/boot.Linux/20-sysctls.sh</a></div>
+      <pre data-start="7" data-line="12"><code class="language-sh">
+# Not in `write_files` of user-data, because WSL2 and alpine-iso do not process it
+mkdir -p /etc/sysctl.d
+cat &quot;${LIMA_CIDATA_MNT}/sysctl.conf&quot; &gt;/etc/sysctl.d/99-lima.conf
+
+if [ &quot;$(readlink -f &quot;$(command -v sysctl)&quot;)&quot; = /bin/busybox ]; then
+	# No support for --system and the &quot;-&quot; prefix. Unknown keys are ignored.
+	sed -i &#39;s/^-//&#39; /etc/sysctl.d/99-lima.conf
+	rc-service sysctl restart
+else
+	sysctl --system</code></pre>
+    <p>When <code>/bin</code> is a link to <code>usr/bin</code>, <code>readlink -f</code> prints <code>/usr/bin/busybox</code>, and the script runs <code>sysctl --system</code>, which BusyBox doesn&#39;t support. The pinned 3.24.4 ISO and cloud image both have a separate <code>/bin</code>, so nothing fails today. Alpine <a href="https://alpinelinux.org/posts/2025-10-01-usr-merge.html">announced</a> a merged <code>/usr</code> for new installations from 3.23 on, and a later release will require it.</p>
+    <p>Fix: compare only the name, with <code>[ &quot;$(basename &quot;$(readlink -f &quot;$(command -v sysctl)&quot;)&quot;)&quot; = busybox ]</code>.</p>
+    </div>
+    <div class="card card-suggestion" data-file="pkg/limayaml/validate.go">
+      <div class="finding-title" id="S3">
+        <span class="finding-num">S3.</span> <code>sysctls</code> is ignored without a warning on other guests <span class="pill pill-claude">Claude Opus 5.6</span> <span class="pill pill-codex">Codex GPT 6.3 Astra</span> <span class="pill pill-gemini">Gemini 3.5 Flash</span><a href="#S3" class="pilcrow">&#182;</a>
+      </div>
+      <div class="code-file-header"><a href="https://github.com/lima-vm/lima/blob/bba13f881b7b430405582dcdc38e0b42a219dc63/pkg/limayaml/validate.go#L477-L489">pkg/limayaml/validate.go</a></div>
+      <pre data-start="477" data-line="482-484"><code class="language-go">				errs = errors.Join(errs, fmt.Errorf(&quot;param %#q value contains unprintable character %#q&quot;, param, r))
+			}
+		}
+	}
+
+	// Sysctls are written to a sysctl.d file, one `key = value` per line
+	validSysctlName := regexp.MustCompile(`^-?[a-zA-Z0-9_][a-zA-Z0-9_.-]*$`)
+	for name, value := range y.Sysctls {
+		if !validSysctlName.MatchString(name) {
+			errs = errors.Join(errs, fmt.Errorf(&quot;sysctl %#q name does not match regex %#q&quot;, name, validSysctlName.String()))
+		}
+		if value == nil {
+			continue</code></pre>
+    <p>FreeBSD and macOS have sysctls too, so a user may expect the setting to work there. Lima accepts the map but ignores it.</p>
+    <p>Fix: log a warning when <code>warn</code> is set, the guest isn&#39;t Linux and the map isn&#39;t empty. An error would break a shared <code>default.yaml</code> that sets sysctls for all Linux instances.</p>
+    </div>
+    <div class="card card-suggestion" data-file="templates/default.yaml">
+      <div class="finding-title" id="S4">
+        <span class="finding-num">S4.</span> <code>null</code> needs a second restart on most guests <span class="pill pill-claude">Claude Opus 5.6</span><a href="#S4" class="pilcrow">&#182;</a>
+      </div>
+      <div class="code-file-header"><a href="https://github.com/lima-vm/lima/blob/bba13f881b7b430405582dcdc38e0b42a219dc63/templates/default.yaml#L623-L633">templates/default.yaml</a></div>
+      <pre data-start="623" data-line="628"><code class="language-yaml">
+# Kernel parameters of Linux guests, written to /etc/sysctl.d/99-lima.conf. Ignored in plain mode.
+# The inotify limits are higher than most kernel defaults, so that kind clusters
+# and file watchers don&#39;t hit &quot;too many open files&quot;. The other values are for rootless containers.
+# A failure to set a key that begins with &quot;-&quot; is ignored.
+# Set a key to null to use the value of the distro.
+# 🟢 Builtin default:
+#   -kernel.unprivileged_userns_clone: 1
+#   fs.inotify.max_user_instances: 512
+#   fs.inotify.max_user_watches: 524288
+#   net.ipv4.ip_unprivileged_port_start: 23</code></pre>
+    <p>On systemd guests, <code>systemd-sysctl</code> applies the old <code>99-lima.conf</code> before Lima rewrites it, so the old value stays until the restart after that. An Ubuntu guest still had port start 23 after one restart, and 1024 after two. On alpine-iso one restart is enough. The author said this in a review thread, but users won&#39;t find it there.</p>
+    <p>Fix: add &quot;On an existing instance, this can take two restarts.&quot;</p>
+    </div>
+    <div class="card card-suggestion" data-file="pkg/cidata/cidata.TEMPLATE.d/boot.Linux/20-sysctls.sh">
+      <div class="finding-title" id="S5">
+        <span class="finding-num">S5.</span> Alpine guests log an error on every boot <span class="pill pill-codex">Codex GPT 6.3 Astra</span><a href="#S5" class="pilcrow">&#182;</a>
+      </div>
+      <div class="code-file-header"><a href="https://github.com/lima-vm/lima/blob/bba13f881b7b430405582dcdc38e0b42a219dc63/pkg/cidata/cidata.TEMPLATE.d/boot.Linux/20-sysctls.sh#L8-L18">pkg/cidata/cidata.TEMPLATE.d/boot.Linux/20-sysctls.sh</a></div>
+      <pre data-start="8" data-line="13-15"><code class="language-sh"># Not in `write_files` of user-data, because WSL2 and alpine-iso do not process it
+mkdir -p /etc/sysctl.d
+cat &quot;${LIMA_CIDATA_MNT}/sysctl.conf&quot; &gt;/etc/sysctl.d/99-lima.conf
+
+if [ &quot;$(readlink -f &quot;$(command -v sysctl)&quot;)&quot; = /bin/busybox ]; then
+	# No support for --system and the &quot;-&quot; prefix. Unknown keys are ignored.
+	sed -i &#39;s/^-//&#39; /etc/sysctl.d/99-lima.conf
+	rc-service sysctl restart
+else
+	sysctl --system
+fi</code></pre>
+    <p>Alpine&#39;s kernel doesn&#39;t have <code>kernel.unprivileged_userns_clone</code>, so BusyBox prints <code>sysctl: error: &#39;kernel.unprivileged_userns_clone&#39; is an unknown key</code> and the service still reports <code>ok</code>. The message is harmless, but someone reading the log may take it for a failure.</p>
+    <p>Fix: mention the message in the comment, or drop <code>-</code> keys that are missing from <code>/proc/sys</code>.</p>
+    </div>
+    <hr>
+    <h2 id="design-observations" class="section-design">Design Observations <a href="#design-observations" class="pilcrow">&#182;</a></h2>
+
+    <div class="card card-design">
+    <h3 id="the-alpine-iso-image">The alpine-iso image <a href="#the-alpine-iso-image" class="pilcrow">&#182;</a></h3>
+    <p>The PR needs no change in alpine-lima and no new ISO. The author&#39;s answer in the [<code>write_files</code> thread](https://github.com/lima-vm/lima/pull/5695#discussion_r4787907459) is correct on both points:</p>
+    <ul>
+      <li>The ISO doesn&#39;t run cloud-init. <code>lima-init.sh</code> reads a few <code>user-data</code> keys with <code>awk</code> and <code>grep</code>, and <code>write_files</code> isn&#39;t one of them.</li>
+      <li>Support in <code>lima-init.sh</code> alone wouldn&#39;t be enough. It writes to the RAM disk, and on a restart <code>20-persistent-data-volume.sh</code> then mounts the persistent <code>/etc</code> over it. The OpenRC <code>sysctl</code> service has also run by then, so a script would still have to apply the values.</li>
+    </ul>
+    <p>I booted the pinned ISO (v0.2.52, Alpine 3.24.4, aarch64, vz) with this PR and with its merge-base:</p>
+    <table>
+      <thead><tr><th>Event</th><th>Result with this PR</th></tr></thead>
+      <tbody>
+        <tr><td>First boot</td><td>All settings are applied except <code>kernel.unprivileged_userns_clone</code>, which this kernel doesn&#39;t have. <code>boot.sh</code> exits 0. At the merge-base, the guest kept its own values.</td></tr>
+        <tr><td>Restart</td><td><code>max_user_watches</code> and <code>ip_unprivileged_port_start</code> had Lima&#39;s values again. The script has to run on every boot, because the early <code>sysctl</code> service sees the <code>/etc</code> of the ISO.</td></tr>
+        <tr><td>Added value, or <code>null</code></td><td>Applied after one restart.</td></tr>
+        <tr><td>The user&#39;s own files in <code>/etc/sysctl.d</code></td><td>Now applied after a restart too. At the merge-base they were ignored (<code>vm.swappiness = 7</code> went back to 60).</td></tr>
+      </tbody>
+    </table>
+    <table>
+      <thead><tr><th>Setting</th><th>Merge-base</th><th>This PR</th></tr></thead>
+      <tbody>
+        <tr><td><code>fs.inotify.max_user_instances</code></td><td>128</td><td>512</td></tr>
+        <tr><td><code>fs.inotify.max_user_watches</code></td><td>31592</td><td>524288</td></tr>
+        <tr><td><code>net.ipv4.ip_unprivileged_port_start</code></td><td>1024</td><td>23</td></tr>
+        <tr><td><code>net.ipv4.ping_group_range</code></td><td>999 59999</td><td>0 2147483647</td></tr>
+      </tbody>
+    </table>
+    <p>The script also works on ISO v0.2.37 (Alpine 3.19) and on the Alpine 3.24.4 cloud image. Of these changes, only the port setting is a problem for Alpine users (I3).</p>
+    <h3 id="concerns">Concerns <a href="#concerns" class="pilcrow">&#182;</a></h3>
+    <ul>
+      <li><strong>Two spellings for one setting</strong> <code>(in-scope)</code>: the map key includes the <code>-</code> flag, which leads to I4. Keeping the flag out of the key would prevent it for good. <span class="pill pill-codex">Codex GPT 6.3 Astra</span> <span class="pill pill-gemini">Gemini 3.5 Flash</span></li>
+    </ul>
+    <h3 id="strengths">Strengths <a href="#strengths" class="pilcrow">&#182;</a></h3>
+    <ul>
+      <li><code>--system</code> is a better choice than <code>sysctl -p</code>. With an unknown <code>-</code> key, <code>-p</code> failed and <code>--system</code> succeeded in all eight distro containers that I tried, with procps 3.3.15 to 4.0.6. <span class="pill pill-claude">Claude Opus 5.6</span> <span class="pill pill-codex">Codex GPT 6.3 Astra</span></li>
+      <li>Lima rewrites one file from <code>lima.yaml</code> on every start, so a changed default also reaches existing instances. <span class="pill pill-claude">Claude Opus 5.6</span></li>
+      <li>Setting one key keeps the other defaults, and a comment explains why. <span class="pill pill-claude">Claude Opus 5.6</span> <span class="pill pill-gemini">Gemini 3.5 Flash</span></li>
+      <li>Validation rejects newlines in names and values, so an entry can&#39;t add lines to the file. <span class="pill pill-claude">Claude Opus 5.6</span></li>
+    </ul>
+    </div>
+    <hr>
+    <h2 id="testing-assessment">Testing Assessment <a href="#testing-assessment" class="pilcrow">&#182;</a></h2>
+
+    <div class="card card-neutral">
+    <p><code>go test</code> passes for <code>pkg/limayaml</code>, <code>pkg/cidata</code>, <code>cmd/limactl</code> and <code>pkg/driver</code> on macOS arm64, and CI is green on the reviewed commit. The four patches apply one after another, and <code>pkg/limayaml</code> and <code>pkg/cidata</code> pass with all of them.</p>
+    <ol>
+      <li>A check that the values reach the guest is required (I5).</li>
+      <li>A test for the <code>-</code> spelling is required, and the patch in I4 has it.</li>
+      <li>CI doesn&#39;t boot the ISO pinned in <code>alpine-iso.yaml</code>. <code>test.yml</code> says that <code>alpine-iso-9p-writable.yaml</code> &quot;Covers alpine-iso.yaml&quot;, but that template uses v0.2.37 with Alpine 3.19. This PR didn&#39;t introduce that.</li>
+    </ol>
+    </div>
+    <hr>
+    <h2 id="documentation-assessment">Documentation Assessment <a href="#documentation-assessment" class="pilcrow">&#182;</a></h2>
+
+    <div class="card card-neutral">
+    <p><code>breaking.md</code> needs the changes in I2 and I3, and <code>default.yaml</code> the sentence in S4. <code>plain.md</code> and <code>internals.md</code> match the code.</p>
+    </div>
+    <hr>
+    <h2 id="acknowledged-limitations">Acknowledged Limitations <a href="#acknowledged-limitations" class="pilcrow">&#182;</a></h2>
+
+    <div class="card card-neutral">
+    <ul>
+      <li><em></em>Boot script instead of <code>write_files</code><em></em>: Akihiro Suda accepted it (&quot;OK for now&quot;), and the reason given in the code comment is correct. Do not suggest <code>write_files</code> again unless alpine-lima gains support for it.</li>
+      <li><em></em><code>--system</code> instead of <code>-p</code><em></em>: the author said that <code>-p</code> fails on Fedora when a <code>-</code> key is missing, and the container runs above confirm it. I1 keeps <code>--system</code> and changes only how often it runs.</li>
+      <li><em></em>Builtin defaults stay when the user sets <code>sysctls</code><em></em>: Akihiro Suda agreed, and the code comment explains it.</li>
+    </ul>
+    </div>
+    <hr>
+    <h2 id="unresolved-feedback">Unresolved Feedback <a href="#unresolved-feedback" class="pilcrow">&#182;</a></h2>
+
+    <div class="card card-neutral">
+    <p>None. The author answered or resolved every review comment. Copilot&#39;s claim that OpenRC ignores <code>/etc/sysctl.d</code> is wrong for Alpine 3.19 and 3.24.</p>
+    </div>
+    <hr>
+    <h2 id="agent-performance-retro">Agent Performance Retro <a href="#agent-performance-retro" class="pilcrow">&#182;</a></h2>
+
+    <div class="card card-neutral">
+    <h3 id="claude-opus-5-6"><span class="pill pill-claude">Claude Opus 5.6</span> <a href="#claude-opus-5-6" class="pilcrow">&#182;</a></h3>
+    <p>It gave the best answer to the alpine-iso question. It worked out from source that <code>null</code> takes one restart there and two elsewhere, and guests confirmed both. It saw that <code>sysctl --system</code> resets values on every boot, and it alone named apport as the likely victim. Codex mentioned the reset only as a future concern. It could not confirm that and filed it as a suggestion, so it became I1 only after a guest test.</p>
+    <h3 id="codex-gpt-6-3-astra"><span class="pill pill-codex">Codex GPT 6.3 Astra</span> <a href="#codex-gpt-6-3-astra" class="pilcrow">&#182;</a></h3>
+    <p>It alone found that a filled template copy loses <code>null</code>, with a working reproducer. It rated that Important, which is high for a path that few users take. It described the overwritten <code>99-lima.conf</code> as data loss and asked for a backup and migration scheme, where a release note is enough.</p>
+    <h3 id="gemini-3-1-pro"><span class="pill pill-gemini">Gemini 3.1 Pro</span> <a href="#gemini-3-1-pro" class="pilcrow">&#182;</a></h3>
+    <p>It reported no findings and called the code &quot;thoroughly tested&quot;. Two of its statements about Alpine are wrong. The old script didn&#39;t fail there. It exited early because Alpine has no systemd. <code>/etc</code> isn&#39;t wiped on a restart, because it is on the data disk.</p>
+    <h3 id="gemini-3-5-flash"><span class="pill pill-gemini">Gemini 3.5 Flash</span> <a href="#gemini-3-5-flash" class="pilcrow">&#182;</a></h3>
+    <p>It found the <code>-</code> spelling problem and the merged <code>/usr</code> problem. It rated the <code>/usr</code> problem and the missing OS check Important. But the pinned images don&#39;t trigger the <code>/usr</code> problem, and a warning is enough for the OS check. It passed <code>breaking.md</code> and the untested wiring without comment.</p>
+    <h3 id="summary">Summary <a href="#summary" class="pilcrow">&#182;</a></h3>
+    <table class="retro-table">
+      <thead><tr><th></th><th><span class="pill pill-claude">Claude Opus 5.6</span></th><th><span class="pill pill-codex">Codex GPT 6.3 Astra</span></th><th><span class="pill pill-gemini">Gemini 3.1 Pro</span></th><th><span class="pill pill-gemini">Gemini 3.5 Flash</span></th></tr></thead>
+      <tbody>
+        <tr><td>Duration</td><td>5m 55s</td><td>5m 32s</td><td>6m 09s</td><td>10m 31s</td></tr>
+        <tr><td>Findings</td><td>5I 3S</td><td>4I 3S</td><td>none</td><td>1I 2S</td></tr>
+        <tr><td>Tool calls</td><td>20 (Bash 18, Read 2)</td><td>22 (shell 21, stdin 1)</td><td>27 (run<em>shell</em>command 21, write_file 6)</td><td>68 (read<em>file 23, grep</em>search 17, run<em>shell</em>command 13)</td></tr>
+        <tr><td>Design observations</td><td>4</td><td>7</td><td>2</td><td>3</td></tr>
+        <tr><td>False positives</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+        <tr><td>Unique insights</td><td>2</td><td>2</td><td>0</td><td>0</td></tr>
+        <tr><td>Files reviewed</td><td>19</td><td>19</td><td>19</td><td>19</td></tr>
+        <tr><td>Coverage misses</td><td>0</td><td>0</td><td>4</td><td>2</td></tr>
+        <tr><td><strong>Totals</strong></td><td><strong>5I 3S</strong></td><td><strong>4I 3S</strong></td><td><strong>none</strong></td><td><strong>1I 2S</strong></td></tr>
+        <tr><td>Downgraded</td><td>0</td><td>1</td><td>0</td><td>2</td></tr>
+        <tr><td>Dropped</td><td>0</td><td>0</td><td>0</td><td>2</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Reconciliation</strong>: Claude&#39;s <code>sysctl --system</code> finding: suggestion → important I1. Codex&#39;s filled copy: important → suggestion S1. Flash&#39;s non-Linux check: important → suggestion S3. Flash&#39;s merged <code>/usr</code>: important → suggestion S2. Two Flash suggestions were dropped: a nil check for a case that <code>FillDefault</code> already prevents, and an optional version note in <code>default.yaml</code>.</p>
+    <p>Claude and Codex provided almost all the value. The guest tests settled the two findings with the widest effect, I1 and I2.</p>
+    </div>
+    <hr>
+    <h2 id="review-process-notes">Review Process Notes <a href="#review-process-notes" class="pilcrow">&#182;</a></h2>
+
+    <div class="card card-neutral">
+    <h3 id="skill-improvements">Skill improvements <a href="#skill-improvements" class="pilcrow">&#182;</a></h3>
+    <ul>
+      <li>When a change turns a one-time action into one that runs on every start, compare the state after a restart in the old and new version. List what else changes the same state between the two runs, because the repeated action can undo it. A first-boot test can&#39;t show this.</li>
+    </ul>
+    <h3 id="repo-context-updates">Repo context updates <a href="#repo-context-updates" class="pilcrow">&#182;</a></h3>
+    <ul>
+      <li>The review preamble bans every <code>limactl</code> command, while the repo context allows <code>validate</code>, <code>template</code> and <code>list</code> with <code>LIMA_HOME</code> under <code>.scratch/</code>. Say in the repo context that this is an exception to the ban, or drop it.</li>
+      <li><code>boot.Linux/</code> scripts run late, after systemd has started services. A script that reloads configuration for the whole system there can undo what those services have set. Check the state after a restart, not only after the first boot.</li>
+      <li><code>/etc/sysctl.d/99-lima.conf</code> sorts after most distro and user files, so a default that Lima writes there also lowers a higher value. Compare a new default with what the supported distros ship, for example Arch&#39;s <code>10-arch.conf</code>.</li>
+      <li>The CI template for alpine-iso pins its own, older ISO. A green alpine-iso job doesn&#39;t show that a change works on the ISO in <code>templates/_images/alpine-iso.yaml</code>.</li>
+    </ul>
+    </div>
+  </main>
+  <script>window.Prism = window.Prism || {}; Prism.manual = true;</script>
+  <script>
+/**
+ * Minified by jsDelivr using Terser v5.39.0.
+ * Original file: /npm/prismjs@1.29.0/prism.js
+ *
+ * Do NOT use SRI with dynamically generated files! More information: https://www.jsdelivr.com/using-sri-with-dynamic-files
+ */
+var _self="undefined"!=typeof window?window:"undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?self:{},Prism=function(e){var t=/(?:^|\s)lang(?:uage)?-([\w-]+)(?=\s|$)/i,n=0,a={},r={manual:e.Prism&&e.Prism.manual,disableWorkerMessageHandler:e.Prism&&e.Prism.disableWorkerMessageHandler,util:{encode:function e(t){return t instanceof s?new s(t.type,e(t.content),t.alias):Array.isArray(t)?t.map(e):t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/\u00a0/g," ")},type:function(e){return Object.prototype.toString.call(e).slice(8,-1)},objId:function(e){return e.__id||Object.defineProperty(e,"__id",{value:++n}),e.__id},clone:function e(t,n){var a,s;switch(n=n||{},r.util.type(t)){case"Object":if(s=r.util.objId(t),n[s])return n[s];for(var i in a={},n[s]=a,t)t.hasOwnProperty(i)&&(a[i]=e(t[i],n));return a;case"Array":return s=r.util.objId(t),n[s]?n[s]:(a=[],n[s]=a,t.forEach((function(t,r){a[r]=e(t,n)})),a);default:return t}},getLanguage:function(e){for(;e;){var n=t.exec(e.className);if(n)return n[1].toLowerCase();e=e.parentElement}return"none"},setLanguage:function(e,n){e.className=e.className.replace(RegExp(t,"gi"),""),e.classList.add("language-"+n)},currentScript:function(){if("undefined"==typeof document)return null;if("currentScript"in document)return document.currentScript;try{throw new Error}catch(a){var e=(/at [^(\r\n]*\((.*):[^:]+:[^:]+\)$/i.exec(a.stack)||[])[1];if(e){var t=document.getElementsByTagName("script");for(var n in t)if(t[n].src==e)return t[n]}return null}},isActive:function(e,t,n){for(var a="no-"+t;e;){var r=e.classList;if(r.contains(t))return!0;if(r.contains(a))return!1;e=e.parentElement}return!!n}},languages:{plain:a,plaintext:a,text:a,txt:a,extend:function(e,t){var n=r.util.clone(r.languages[e]);for(var a in t)n[a]=t[a];return n},insertBefore:function(e,t,n,a){var s=(a=a||r.languages)[e],i={};for(var o in s)if(s.hasOwnProperty(o)){if(o==t)for(var l in n)n.hasOwnProperty(l)&&(i[l]=n[l]);n.hasOwnProperty(o)||(i[o]=s[o])}var u=a[e];return a[e]=i,r.languages.DFS(r.languages,(function(t,n){n===u&&t!=e&&(this[t]=i)})),i},DFS:function e(t,n,a,s){s=s||{};var i=r.util.objId;for(var o in t)if(t.hasOwnProperty(o)){n.call(t,o,t[o],a||o);var l=t[o],u=r.util.type(l);"Object"!==u||s[i(l)]?"Array"!==u||s[i(l)]||(s[i(l)]=!0,e(l,n,o,s)):(s[i(l)]=!0,e(l,n,null,s))}}},plugins:{},highlightAll:function(e,t){r.highlightAllUnder(document,e,t)},highlightAllUnder:function(e,t,n){var a={callback:n,container:e,selector:'code[class*="language-"], [class*="language-"] code, code[class*="lang-"], [class*="lang-"] code'};r.hooks.run("before-highlightall",a),a.elements=Array.prototype.slice.apply(a.container.querySelectorAll(a.selector)),r.hooks.run("before-all-elements-highlight",a);for(var s,i=0;s=a.elements[i++];)r.highlightElement(s,!0===t,a.callback)},highlightElement:function(t,n,a){var s=r.util.getLanguage(t),i=r.languages[s];r.util.setLanguage(t,s);var o=t.parentElement;o&&"pre"===o.nodeName.toLowerCase()&&r.util.setLanguage(o,s);var l={element:t,language:s,grammar:i,code:t.textContent};function u(e){l.highlightedCode=e,r.hooks.run("before-insert",l),l.element.innerHTML=l.highlightedCode,r.hooks.run("after-highlight",l),r.hooks.run("complete",l),a&&a.call(l.element)}if(r.hooks.run("before-sanity-check",l),(o=l.element.parentElement)&&"pre"===o.nodeName.toLowerCase()&&!o.hasAttribute("tabindex")&&o.setAttribute("tabindex","0"),!l.code)return r.hooks.run("complete",l),void(a&&a.call(l.element));if(r.hooks.run("before-highlight",l),l.grammar)if(n&&e.Worker){var g=new Worker(r.filename);g.onmessage=function(e){u(e.data)},g.postMessage(JSON.stringify({language:l.language,code:l.code,immediateClose:!0}))}else u(r.highlight(l.code,l.grammar,l.language));else u(r.util.encode(l.code))},highlight:function(e,t,n){var a={code:e,grammar:t,language:n};if(r.hooks.run("before-tokenize",a),!a.grammar)throw new Error('The language "'+a.language+'" has no grammar.');return a.tokens=r.tokenize(a.code,a.grammar),r.hooks.run("after-tokenize",a),s.stringify(r.util.encode(a.tokens),a.language)},tokenize:function(e,t){var n=t.rest;if(n){for(var a in n)t[a]=n[a];delete t.rest}var r=new l;return u(r,r.head,e),o(e,r,t,r.head,0),function(e){var t=[],n=e.head.next;for(;n!==e.tail;)t.push(n.value),n=n.next;return t}(r)},hooks:{all:{},add:function(e,t){var n=r.hooks.all;n[e]=n[e]||[],n[e].push(t)},run:function(e,t){var n=r.hooks.all[e];if(n&&n.length)for(var a,s=0;a=n[s++];)a(t)}},Token:s};function s(e,t,n,a){this.type=e,this.content=t,this.alias=n,this.length=0|(a||"").length}function i(e,t,n,a){e.lastIndex=t;var r=e.exec(n);if(r&&a&&r[1]){var s=r[1].length;r.index+=s,r[0]=r[0].slice(s)}return r}function o(e,t,n,a,l,c){for(var d in n)if(n.hasOwnProperty(d)&&n[d]){var p=n[d];p=Array.isArray(p)?p:[p];for(var m=0;m<p.length;++m){if(c&&c.cause==d+","+m)return;var h=p[m],f=h.inside,v=!!h.lookbehind,b=!!h.greedy,y=h.alias;if(b&&!h.pattern.global){var F=h.pattern.toString().match(/[imsuy]*$/)[0];h.pattern=RegExp(h.pattern.source,F+"g")}for(var x=h.pattern||h,k=a.next,w=l;k!==t.tail&&!(c&&w>=c.reach);w+=k.value.length,k=k.next){var A=k.value;if(t.length>e.length)return;if(!(A instanceof s)){var P,$=1;if(b){if(!(P=i(x,w,e,v))||P.index>=e.length)break;var S=P.index,E=P.index+P[0].length,_=w;for(_+=k.value.length;S>=_;)_+=(k=k.next).value.length;if(w=_-=k.value.length,k.value instanceof s)continue;for(var j=k;j!==t.tail&&(_<E||"string"==typeof j.value);j=j.next)$++,_+=j.value.length;$--,A=e.slice(w,_),P.index-=w}else if(!(P=i(x,0,A,v)))continue;S=P.index;var C=P[0],L=A.slice(0,S),z=A.slice(S+C.length),O=w+A.length;c&&O>c.reach&&(c.reach=O);var T=k.prev;if(L&&(T=u(t,T,L),w+=L.length),g(t,T,$),k=u(t,T,new s(d,f?r.tokenize(C,f):C,y,C)),z&&u(t,k,z),$>1){var M={cause:d+","+m,reach:O};o(e,t,n,k.prev,w,M),c&&M.reach>c.reach&&(c.reach=M.reach)}}}}}}function l(){var e={value:null,prev:null,next:null},t={value:null,prev:e,next:null};e.next=t,this.head=e,this.tail=t,this.length=0}function u(e,t,n){var a=t.next,r={value:n,prev:t,next:a};return t.next=r,a.prev=r,e.length++,r}function g(e,t,n){for(var a=t.next,r=0;r<n&&a!==e.tail;r++)a=a.next;t.next=a,a.prev=t,e.length-=r}if(e.Prism=r,s.stringify=function e(t,n){if("string"==typeof t)return t;if(Array.isArray(t)){var a="";return t.forEach((function(t){a+=e(t,n)})),a}var s={type:t.type,content:e(t.content,n),tag:"span",classes:["token",t.type],attributes:{},language:n},i=t.alias;i&&(Array.isArray(i)?Array.prototype.push.apply(s.classes,i):s.classes.push(i)),r.hooks.run("wrap",s);var o="";for(var l in s.attributes)o+=" "+l+'="'+(s.attributes[l]||"").replace(/"/g,"&quot;")+'"';return"<"+s.tag+' class="'+s.classes.join(" ")+'"'+o+">"+s.content+"</"+s.tag+">"},!e.document)return e.addEventListener?(r.disableWorkerMessageHandler||e.addEventListener("message",(function(t){var n=JSON.parse(t.data),a=n.language,s=n.code,i=n.immediateClose;e.postMessage(r.highlight(s,r.languages[a],a)),i&&e.close()}),!1),r):r;var c=r.util.currentScript();function d(){r.manual||r.highlightAll()}if(c&&(r.filename=c.src,c.hasAttribute("data-manual")&&(r.manual=!0)),!r.manual){var p=document.readyState;"loading"===p||"interactive"===p&&c&&c.defer?document.addEventListener("DOMContentLoaded",d):window.requestAnimationFrame?window.requestAnimationFrame(d):window.setTimeout(d,16)}return r}(_self);
+/**
+ * Prism: Lightweight, robust, elegant syntax highlighting
+ *
+ * @license MIT <https://opensource.org/licenses/MIT>
+ * @author Lea Verou <https://lea.verou.me>
+ * @namespace
+ * @public
+ */"undefined"!=typeof module&&module.exports&&(module.exports=Prism),"undefined"!=typeof global&&(global.Prism=Prism),Prism.languages.markup={comment:{pattern:/<!--(?:(?!<!--)[\s\S])*?-->/,greedy:!0},prolog:{pattern:/<\?[\s\S]+?\?>/,greedy:!0},doctype:{pattern:/<!DOCTYPE(?:[^>"'[\]]|"[^"]*"|'[^']*')+(?:\[(?:[^<"'\]]|"[^"]*"|'[^']*'|<(?!!--)|<!--(?:[^-]|-(?!->))*-->)*\]\s*)?>/i,greedy:!0,inside:{"internal-subset":{pattern:/(^[^\[]*\[)[\s\S]+(?=\]>$)/,lookbehind:!0,greedy:!0,inside:null},string:{pattern:/"[^"]*"|'[^']*'/,greedy:!0},punctuation:/^<!|>$|[[\]]/,"doctype-tag":/^DOCTYPE/i,name:/[^\s<>'"]+/}},cdata:{pattern:/<!\[CDATA\[[\s\S]*?\]\]>/i,greedy:!0},tag:{pattern:/<\/?(?!\d)[^\s>\/=$<%]+(?:\s(?:\s*[^\s>\/=]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s'">=]+(?=[\s>]))|(?=[\s/>])))+)?\s*\/?>/,greedy:!0,inside:{tag:{pattern:/^<\/?[^\s>\/]+/,inside:{punctuation:/^<\/?/,namespace:/^[^\s>\/:]+:/}},"special-attr":[],"attr-value":{pattern:/=\s*(?:"[^"]*"|'[^']*'|[^\s'">=]+)/,inside:{punctuation:[{pattern:/^=/,alias:"attr-equals"},{pattern:/^(\s*)["']|["']$/,lookbehind:!0}]}},punctuation:/\/?>/,"attr-name":{pattern:/[^\s>\/]+/,inside:{namespace:/^[^\s>\/:]+:/}}}},entity:[{pattern:/&[\da-z]{1,8};/i,alias:"named-entity"},/&#x?[\da-f]{1,8};/i]},Prism.languages.markup.tag.inside["attr-value"].inside.entity=Prism.languages.markup.entity,Prism.languages.markup.doctype.inside["internal-subset"].inside=Prism.languages.markup,Prism.hooks.add("wrap",(function(e){"entity"===e.type&&(e.attributes.title=e.content.replace(/&amp;/,"&"))})),Object.defineProperty(Prism.languages.markup.tag,"addInlined",{value:function(e,t){var n={};n["language-"+t]={pattern:/(^<!\[CDATA\[)[\s\S]+?(?=\]\]>$)/i,lookbehind:!0,inside:Prism.languages[t]},n.cdata=/^<!\[CDATA\[|\]\]>$/i;var a={"included-cdata":{pattern:/<!\[CDATA\[[\s\S]*?\]\]>/i,inside:n}};a["language-"+t]={pattern:/[\s\S]+/,inside:Prism.languages[t]};var r={};r[e]={pattern:RegExp(/(<__[^>]*>)(?:<!\[CDATA\[(?:[^\]]|\](?!\]>))*\]\]>|(?!<!\[CDATA\[)[\s\S])*?(?=<\/__>)/.source.replace(/__/g,(function(){return e})),"i"),lookbehind:!0,greedy:!0,inside:a},Prism.languages.insertBefore("markup","cdata",r)}}),Object.defineProperty(Prism.languages.markup.tag,"addAttribute",{value:function(e,t){Prism.languages.markup.tag.inside["special-attr"].push({pattern:RegExp(/(^|["'\s])/.source+"(?:"+e+")"+/\s*=\s*(?:"[^"]*"|'[^']*'|[^\s'">=]+(?=[\s>]))/.source,"i"),lookbehind:!0,inside:{"attr-name":/^[^\s=]+/,"attr-value":{pattern:/=[\s\S]+/,inside:{value:{pattern:/(^=\s*(["']|(?!["'])))\S[\s\S]*(?=\2$)/,lookbehind:!0,alias:[t,"language-"+t],inside:Prism.languages[t]},punctuation:[{pattern:/^=/,alias:"attr-equals"},/"|'/]}}}})}}),Prism.languages.html=Prism.languages.markup,Prism.languages.mathml=Prism.languages.markup,Prism.languages.svg=Prism.languages.markup,Prism.languages.xml=Prism.languages.extend("markup",{}),Prism.languages.ssml=Prism.languages.xml,Prism.languages.atom=Prism.languages.xml,Prism.languages.rss=Prism.languages.xml,function(e){var t=/(?:"(?:\\(?:\r\n|[\s\S])|[^"\\\r\n])*"|'(?:\\(?:\r\n|[\s\S])|[^'\\\r\n])*')/;e.languages.css={comment:/\/\*[\s\S]*?\*\//,atrule:{pattern:RegExp("@[\\w-](?:"+/[^;{\s"']|\s+(?!\s)/.source+"|"+t.source+")*?"+/(?:;|(?=\s*\{))/.source),inside:{rule:/^@[\w-]+/,"selector-function-argument":{pattern:/(\bselector\s*\(\s*(?![\s)]))(?:[^()\s]|\s+(?![\s)])|\((?:[^()]|\([^()]*\))*\))+(?=\s*\))/,lookbehind:!0,alias:"selector"},keyword:{pattern:/(^|[^\w-])(?:and|not|only|or)(?![\w-])/,lookbehind:!0}}},url:{pattern:RegExp("\\burl\\((?:"+t.source+"|"+/(?:[^\\\r\n()"']|\\[\s\S])*/.source+")\\)","i"),greedy:!0,inside:{function:/^url/i,punctuation:/^\(|\)$/,string:{pattern:RegExp("^"+t.source+"$"),alias:"url"}}},selector:{pattern:RegExp("(^|[{}\\s])[^{}\\s](?:[^{};\"'\\s]|\\s+(?![\\s{])|"+t.source+")*(?=\\s*\\{)"),lookbehind:!0},string:{pattern:t,greedy:!0},property:{pattern:/(^|[^-\w\xA0-\uFFFF])(?!\s)[-_a-z\xA0-\uFFFF](?:(?!\s)[-\w\xA0-\uFFFF])*(?=\s*:)/i,lookbehind:!0},important:/!important\b/i,function:{pattern:/(^|[^-a-z0-9])[-a-z0-9]+(?=\()/i,lookbehind:!0},punctuation:/[(){};:,]/},e.languages.css.atrule.inside.rest=e.languages.css;var n=e.languages.markup;n&&(n.tag.addInlined("style","css"),n.tag.addAttribute("style","css"))}(Prism),Prism.languages.clike={comment:[{pattern:/(^|[^\\])\/\*[\s\S]*?(?:\*\/|$)/,lookbehind:!0,greedy:!0},{pattern:/(^|[^\\:])\/\/.*/,lookbehind:!0,greedy:!0}],string:{pattern:/(["'])(?:\\(?:\r\n|[\s\S])|(?!\1)[^\\\r\n])*\1/,greedy:!0},"class-name":{pattern:/(\b(?:class|extends|implements|instanceof|interface|new|trait)\s+|\bcatch\s+\()[\w.\\]+/i,lookbehind:!0,inside:{punctuation:/[.\\]/}},keyword:/\b(?:break|catch|continue|do|else|finally|for|function|if|in|instanceof|new|null|return|throw|try|while)\b/,boolean:/\b(?:false|true)\b/,function:/\b\w+(?=\()/,number:/\b0x[\da-f]+\b|(?:\b\d+(?:\.\d*)?|\B\.\d+)(?:e[+-]?\d+)?/i,operator:/[<>]=?|[!=]=?=?|--?|\+\+?|&&?|\|\|?|[?*/~^%]/,punctuation:/[{}[\];(),.:]/},Prism.languages.javascript=Prism.languages.extend("clike",{"class-name":[Prism.languages.clike["class-name"],{pattern:/(^|[^$\w\xA0-\uFFFF])(?!\s)[_$A-Z\xA0-\uFFFF](?:(?!\s)[$\w\xA0-\uFFFF])*(?=\.(?:constructor|prototype))/,lookbehind:!0}],keyword:[{pattern:/((?:^|\})\s*)catch\b/,lookbehind:!0},{pattern:/(^|[^.]|\.\.\.\s*)\b(?:as|assert(?=\s*\{)|async(?=\s*(?:function\b|\(|[$\w\xA0-\uFFFF]|$))|await|break|case|class|const|continue|debugger|default|delete|do|else|enum|export|extends|finally(?=\s*(?:\{|$))|for|from(?=\s*(?:['"]|$))|function|(?:get|set)(?=\s*(?:[#\[$\w\xA0-\uFFFF]|$))|if|implements|import|in|instanceof|interface|let|new|null|of|package|private|protected|public|return|static|super|switch|this|throw|try|typeof|undefined|var|void|while|with|yield)\b/,lookbehind:!0}],function:/#?(?!\s)[_$a-zA-Z\xA0-\uFFFF](?:(?!\s)[$\w\xA0-\uFFFF])*(?=\s*(?:\.\s*(?:apply|bind|call)\s*)?\()/,number:{pattern:RegExp(/(^|[^\w$])/.source+"(?:"+/NaN|Infinity/.source+"|"+/0[bB][01]+(?:_[01]+)*n?/.source+"|"+/0[oO][0-7]+(?:_[0-7]+)*n?/.source+"|"+/0[xX][\dA-Fa-f]+(?:_[\dA-Fa-f]+)*n?/.source+"|"+/\d+(?:_\d+)*n/.source+"|"+/(?:\d+(?:_\d+)*(?:\.(?:\d+(?:_\d+)*)?)?|\.\d+(?:_\d+)*)(?:[Ee][+-]?\d+(?:_\d+)*)?/.source+")"+/(?![\w$])/.source),lookbehind:!0},operator:/--|\+\+|\*\*=?|=>|&&=?|\|\|=?|[!=]==|<<=?|>>>?=?|[-+*/%&|^!=<>]=?|\.{3}|\?\?=?|\?\.?|[~:]/}),Prism.languages.javascript["class-name"][0].pattern=/(\b(?:class|extends|implements|instanceof|interface|new)\s+)[\w.\\]+/,Prism.languages.insertBefore("javascript","keyword",{regex:{pattern:RegExp(/((?:^|[^$\w\xA0-\uFFFF."'\])\s]|\b(?:return|yield))\s*)/.source+/\//.source+"(?:"+/(?:\[(?:[^\]\\\r\n]|\\.)*\]|\\.|[^/\\\[\r\n])+\/[dgimyus]{0,7}/.source+"|"+/(?:\[(?:[^[\]\\\r\n]|\\.|\[(?:[^[\]\\\r\n]|\\.|\[(?:[^[\]\\\r\n]|\\.)*\])*\])*\]|\\.|[^/\\\[\r\n])+\/[dgimyus]{0,7}v[dgimyus]{0,7}/.source+")"+/(?=(?:\s|\/\*(?:[^*]|\*(?!\/))*\*\/)*(?:$|[\r\n,.;:})\]]|\/\/))/.source),lookbehind:!0,greedy:!0,inside:{"regex-source":{pattern:/^(\/)[\s\S]+(?=\/[a-z]*$)/,lookbehind:!0,alias:"language-regex",inside:Prism.languages.regex},"regex-delimiter":/^\/|\/$/,"regex-flags":/^[a-z]+$/}},"function-variable":{pattern:/#?(?!\s)[_$a-zA-Z\xA0-\uFFFF](?:(?!\s)[$\w\xA0-\uFFFF])*(?=\s*[=:]\s*(?:async\s*)?(?:\bfunction\b|(?:\((?:[^()]|\([^()]*\))*\)|(?!\s)[_$a-zA-Z\xA0-\uFFFF](?:(?!\s)[$\w\xA0-\uFFFF])*)\s*=>))/,alias:"function"},parameter:[{pattern:/(function(?:\s+(?!\s)[_$a-zA-Z\xA0-\uFFFF](?:(?!\s)[$\w\xA0-\uFFFF])*)?\s*\(\s*)(?!\s)(?:[^()\s]|\s+(?![\s)])|\([^()]*\))+(?=\s*\))/,lookbehind:!0,inside:Prism.languages.javascript},{pattern:/(^|[^$\w\xA0-\uFFFF])(?!\s)[_$a-z\xA0-\uFFFF](?:(?!\s)[$\w\xA0-\uFFFF])*(?=\s*=>)/i,lookbehind:!0,inside:Prism.languages.javascript},{pattern:/(\(\s*)(?!\s)(?:[^()\s]|\s+(?![\s)])|\([^()]*\))+(?=\s*\)\s*=>)/,lookbehind:!0,inside:Prism.languages.javascript},{pattern:/((?:\b|\s|^)(?!(?:as|async|await|break|case|catch|class|const|continue|debugger|default|delete|do|else|enum|export|extends|finally|for|from|function|get|if|implements|import|in|instanceof|interface|let|new|null|of|package|private|protected|public|return|set|static|super|switch|this|throw|try|typeof|undefined|var|void|while|with|yield)(?![$\w\xA0-\uFFFF]))(?:(?!\s)[_$a-zA-Z\xA0-\uFFFF](?:(?!\s)[$\w\xA0-\uFFFF])*\s*)\(\s*|\]\s*\(\s*)(?!\s)(?:[^()\s]|\s+(?![\s)])|\([^()]*\))+(?=\s*\)\s*\{)/,lookbehind:!0,inside:Prism.languages.javascript}],constant:/\b[A-Z](?:[A-Z_]|\dx?)*\b/}),Prism.languages.insertBefore("javascript","string",{hashbang:{pattern:/^#!.*/,greedy:!0,alias:"comment"},"template-string":{pattern:/`(?:\\[\s\S]|\$\{(?:[^{}]|\{(?:[^{}]|\{[^}]*\})*\})+\}|(?!\$\{)[^\\`])*`/,greedy:!0,inside:{"template-punctuation":{pattern:/^`|`$/,alias:"string"},interpolation:{pattern:/((?:^|[^\\])(?:\\{2})*)\$\{(?:[^{}]|\{(?:[^{}]|\{[^}]*\})*\})+\}/,lookbehind:!0,inside:{"interpolation-punctuation":{pattern:/^\$\{|\}$/,alias:"punctuation"},rest:Prism.languages.javascript}},string:/[\s\S]+/}},"string-property":{pattern:/((?:^|[,{])[ \t]*)(["'])(?:\\(?:\r\n|[\s\S])|(?!\2)[^\\\r\n])*\2(?=\s*:)/m,lookbehind:!0,greedy:!0,alias:"property"}}),Prism.languages.insertBefore("javascript","operator",{"literal-property":{pattern:/((?:^|[,{])[ \t]*)(?!\s)[_$a-zA-Z\xA0-\uFFFF](?:(?!\s)[$\w\xA0-\uFFFF])*(?=\s*:)/m,lookbehind:!0,alias:"property"}}),Prism.languages.markup&&(Prism.languages.markup.tag.addInlined("script","javascript"),Prism.languages.markup.tag.addAttribute(/on(?:abort|blur|change|click|composition(?:end|start|update)|dblclick|error|focus(?:in|out)?|key(?:down|up)|load|mouse(?:down|enter|leave|move|out|over|up)|reset|resize|scroll|select|slotchange|submit|unload|wheel)/.source,"javascript")),Prism.languages.js=Prism.languages.javascript,function(){if(void 0!==Prism&&"undefined"!=typeof document){Element.prototype.matches||(Element.prototype.matches=Element.prototype.msMatchesSelector||Element.prototype.webkitMatchesSelector);var e={js:"javascript",py:"python",rb:"ruby",ps1:"powershell",psm1:"powershell",sh:"bash",bat:"batch",h:"c",tex:"latex"},t="data-src-status",n="loading",a="loaded",r="pre[data-src]:not(["+t+'="'+a+'"]):not(['+t+'="'+n+'"])';Prism.hooks.add("before-highlightall",(function(e){e.selector+=", "+r})),Prism.hooks.add("before-sanity-check",(function(s){var i=s.element;if(i.matches(r)){s.code="",i.setAttribute(t,n);var o=i.appendChild(document.createElement("CODE"));o.textContent="Loading…";var l=i.getAttribute("data-src"),u=s.language;if("none"===u){var g=(/\.(\w+)$/.exec(l)||[,"none"])[1];u=e[g]||g}Prism.util.setLanguage(o,u),Prism.util.setLanguage(i,u);var c=Prism.plugins.autoloader;c&&c.loadLanguages(u),function(e,t,n){var a=new XMLHttpRequest;a.open("GET",e,!0),a.onreadystatechange=function(){4==a.readyState&&(a.status<400&&a.responseText?t(a.responseText):a.status>=400?n("✖ Error "+a.status+" while fetching file: "+a.statusText):n("✖ Error: File does not exist or is empty"))},a.send(null)}(l,(function(e){i.setAttribute(t,a);var n=function(e){var t=/^\s*(\d+)\s*(?:(,)\s*(?:(\d+)\s*)?)?$/.exec(e||"");if(t){var n=Number(t[1]),a=t[2],r=t[3];return a?r?[n,Number(r)]:[n,void 0]:[n,n]}}(i.getAttribute("data-range"));if(n){var r=e.split(/\r\n?|\n/g),s=n[0],l=null==n[1]?r.length:n[1];s<0&&(s+=r.length),s=Math.max(0,Math.min(s-1,r.length)),l<0&&(l+=r.length),l=Math.max(0,Math.min(l,r.length)),e=r.slice(s,l).join("\n"),i.hasAttribute("data-start")||i.setAttribute("data-start",String(s+1))}o.textContent=e,Prism.highlightElement(o)}),(function(e){i.setAttribute(t,"failed"),o.textContent=e}))}})),Prism.plugins.fileHighlight={highlight:function(e){for(var t,n=(e||document).querySelectorAll(r),a=0;t=n[a++];)Prism.highlightElement(t)}};var s=!1;Prism.fileHighlight=function(){s||(console.warn("Prism.fileHighlight is deprecated. Use `Prism.plugins.fileHighlight.highlight` instead."),s=!0),Prism.plugins.fileHighlight.highlight.apply(this,arguments)}}}();
+//# sourceMappingURL=/sm/1f55244a569fc0911044b5e4725a97872b6d85b0662a3429a809bb62f713c381.map
+Prism.languages.go=Prism.languages.extend("clike",{string:{pattern:/(^|[^\\])"(?:\\.|[^"\\\r\n])*"|`[^`]*`/,lookbehind:!0,greedy:!0},keyword:/\b(?:break|case|chan|const|continue|default|defer|else|fallthrough|for|func|go(?:to)?|if|import|interface|map|package|range|return|select|struct|switch|type|var)\b/,boolean:/\b(?:_|false|iota|nil|true)\b/,number:[/\b0(?:b[01_]+|o[0-7_]+)i?\b/i,/\b0x(?:[a-f\d_]+(?:\.[a-f\d_]*)?|\.[a-f\d_]+)(?:p[+-]?\d+(?:_\d+)*)?i?(?!\w)/i,/(?:\b\d[\d_]*(?:\.[\d_]*)?|\B\.\d[\d_]*)(?:e[+-]?[\d_]+)?i?(?!\w)/i],operator:/[*\/%^!=]=?|\+[=+]?|-[=-]?|\|[=|]?|&(?:=|&|\^=?)?|>(?:>=?|=)?|<(?:<=?|=|-)?|:=|\.\.\./,builtin:/\b(?:append|bool|byte|cap|close|complex|complex(?:64|128)|copy|delete|error|float(?:32|64)|u?int(?:8|16|32|64)?|imag|len|make|new|panic|print(?:ln)?|real|recover|rune|string|uintptr)\b/}),Prism.languages.insertBefore("go","string",{char:{pattern:/'(?:\\.|[^'\\\r\n]){0,10}'/,greedy:!0}}),delete Prism.languages.go["class-name"];
+!function(e){var t="\\b(?:BASH|BASHOPTS|BASH_ALIASES|BASH_ARGC|BASH_ARGV|BASH_CMDS|BASH_COMPLETION_COMPAT_DIR|BASH_LINENO|BASH_REMATCH|BASH_SOURCE|BASH_VERSINFO|BASH_VERSION|COLORTERM|COLUMNS|COMP_WORDBREAKS|DBUS_SESSION_BUS_ADDRESS|DEFAULTS_PATH|DESKTOP_SESSION|DIRSTACK|DISPLAY|EUID|GDMSESSION|GDM_LANG|GNOME_KEYRING_CONTROL|GNOME_KEYRING_PID|GPG_AGENT_INFO|GROUPS|HISTCONTROL|HISTFILE|HISTFILESIZE|HISTSIZE|HOME|HOSTNAME|HOSTTYPE|IFS|INSTANCE|JOB|LANG|LANGUAGE|LC_ADDRESS|LC_ALL|LC_IDENTIFICATION|LC_MEASUREMENT|LC_MONETARY|LC_NAME|LC_NUMERIC|LC_PAPER|LC_TELEPHONE|LC_TIME|LESSCLOSE|LESSOPEN|LINES|LOGNAME|LS_COLORS|MACHTYPE|MAILCHECK|MANDATORY_PATH|NO_AT_BRIDGE|OLDPWD|OPTERR|OPTIND|ORBIT_SOCKETDIR|OSTYPE|PAPERSIZE|PATH|PIPESTATUS|PPID|PS1|PS2|PS3|PS4|PWD|RANDOM|REPLY|SECONDS|SELINUX_INIT|SESSION|SESSIONTYPE|SESSION_MANAGER|SHELL|SHELLOPTS|SHLVL|SSH_AUTH_SOCK|TERM|UID|UPSTART_EVENTS|UPSTART_INSTANCE|UPSTART_JOB|UPSTART_SESSION|USER|WINDOWID|XAUTHORITY|XDG_CONFIG_DIRS|XDG_CURRENT_DESKTOP|XDG_DATA_DIRS|XDG_GREETER_DATA_DIR|XDG_MENU_PREFIX|XDG_RUNTIME_DIR|XDG_SEAT|XDG_SEAT_PATH|XDG_SESSION_DESKTOP|XDG_SESSION_ID|XDG_SESSION_PATH|XDG_SESSION_TYPE|XDG_VTNR|XMODIFIERS)\\b",a={pattern:/(^(["']?)\w+\2)[ \t]+\S.*/,lookbehind:!0,alias:"punctuation",inside:null},n={bash:a,environment:{pattern:RegExp("\\$"+t),alias:"constant"},variable:[{pattern:/\$?\(\([\s\S]+?\)\)/,greedy:!0,inside:{variable:[{pattern:/(^\$\(\([\s\S]+)\)\)/,lookbehind:!0},/^\$\(\(/],number:/\b0x[\dA-Fa-f]+\b|(?:\b\d+(?:\.\d*)?|\B\.\d+)(?:[Ee]-?\d+)?/,operator:/--|\+\+|\*\*=?|<<=?|>>=?|&&|\|\||[=!+\-*/%<>^&|]=?|[?~:]/,punctuation:/\(\(?|\)\)?|,|;/}},{pattern:/\$\((?:\([^)]+\)|[^()])+\)|`[^`]+`/,greedy:!0,inside:{variable:/^\$\(|^`|\)$|`$/}},{pattern:/\$\{[^}]+\}/,greedy:!0,inside:{operator:/:[-=?+]?|[!\/]|##?|%%?|\^\^?|,,?/,punctuation:/[\[\]]/,environment:{pattern:RegExp("(\\{)"+t),lookbehind:!0,alias:"constant"}}},/\$(?:\w+|[#?*!@$])/],entity:/\\(?:[abceEfnrtv\\"]|O?[0-7]{1,3}|U[0-9a-fA-F]{8}|u[0-9a-fA-F]{4}|x[0-9a-fA-F]{1,2})/};e.languages.bash={shebang:{pattern:/^#!\s*\/.*/,alias:"important"},comment:{pattern:/(^|[^"{\\$])#.*/,lookbehind:!0},"function-name":[{pattern:/(\bfunction\s+)[\w-]+(?=(?:\s*\(?:\s*\))?\s*\{)/,lookbehind:!0,alias:"function"},{pattern:/\b[\w-]+(?=\s*\(\s*\)\s*\{)/,alias:"function"}],"for-or-select":{pattern:/(\b(?:for|select)\s+)\w+(?=\s+in\s)/,alias:"variable",lookbehind:!0},"assign-left":{pattern:/(^|[\s;|&]|[<>]\()\w+(?:\.\w+)*(?=\+?=)/,inside:{environment:{pattern:RegExp("(^|[\\s;|&]|[<>]\\()"+t),lookbehind:!0,alias:"constant"}},alias:"variable",lookbehind:!0},parameter:{pattern:/(^|\s)-{1,2}(?:\w+:[+-]?)?\w+(?:\.\w+)*(?=[=\s]|$)/,alias:"variable",lookbehind:!0},string:[{pattern:/((?:^|[^<])<<-?\s*)(\w+)\s[\s\S]*?(?:\r?\n|\r)\2/,lookbehind:!0,greedy:!0,inside:n},{pattern:/((?:^|[^<])<<-?\s*)(["'])(\w+)\2\s[\s\S]*?(?:\r?\n|\r)\3/,lookbehind:!0,greedy:!0,inside:{bash:a}},{pattern:/(^|[^\\](?:\\\\)*)"(?:\\[\s\S]|\$\([^)]+\)|\$(?!\()|`[^`]+`|[^"\\`$])*"/,lookbehind:!0,greedy:!0,inside:n},{pattern:/(^|[^$\\])'[^']*'/,lookbehind:!0,greedy:!0},{pattern:/\$'(?:[^'\\]|\\[\s\S])*'/,greedy:!0,inside:{entity:n.entity}}],environment:{pattern:RegExp("\\$?"+t),alias:"constant"},variable:n.variable,function:{pattern:/(^|[\s;|&]|[<>]\()(?:add|apropos|apt|apt-cache|apt-get|aptitude|aspell|automysqlbackup|awk|basename|bash|bc|bconsole|bg|bzip2|cal|cargo|cat|cfdisk|chgrp|chkconfig|chmod|chown|chroot|cksum|clear|cmp|column|comm|composer|cp|cron|crontab|csplit|curl|cut|date|dc|dd|ddrescue|debootstrap|df|diff|diff3|dig|dir|dircolors|dirname|dirs|dmesg|docker|docker-compose|du|egrep|eject|env|ethtool|expand|expect|expr|fdformat|fdisk|fg|fgrep|file|find|fmt|fold|format|free|fsck|ftp|fuser|gawk|git|gparted|grep|groupadd|groupdel|groupmod|groups|grub-mkconfig|gzip|halt|head|hg|history|host|hostname|htop|iconv|id|ifconfig|ifdown|ifup|import|install|ip|java|jobs|join|kill|killall|less|link|ln|locate|logname|logrotate|look|lpc|lpr|lprint|lprintd|lprintq|lprm|ls|lsof|lynx|make|man|mc|mdadm|mkconfig|mkdir|mke2fs|mkfifo|mkfs|mkisofs|mknod|mkswap|mmv|more|most|mount|mtools|mtr|mutt|mv|nano|nc|netstat|nice|nl|node|nohup|notify-send|npm|nslookup|op|open|parted|passwd|paste|pathchk|ping|pkill|pnpm|podman|podman-compose|popd|pr|printcap|printenv|ps|pushd|pv|quota|quotacheck|quotactl|ram|rar|rcp|reboot|remsync|rename|renice|rev|rm|rmdir|rpm|rsync|scp|screen|sdiff|sed|sendmail|seq|service|sftp|sh|shellcheck|shuf|shutdown|sleep|slocate|sort|split|ssh|stat|strace|su|sudo|sum|suspend|swapon|sync|sysctl|tac|tail|tar|tee|time|timeout|top|touch|tr|traceroute|tsort|tty|umount|uname|unexpand|uniq|units|unrar|unshar|unzip|update-grub|uptime|useradd|userdel|usermod|users|uudecode|uuencode|v|vcpkg|vdir|vi|vim|virsh|vmstat|wait|watch|wc|wget|whereis|which|who|whoami|write|xargs|xdg-open|yarn|yes|zenity|zip|zsh|zypper)(?=$|[)\s;|&])/,lookbehind:!0},keyword:{pattern:/(^|[\s;|&]|[<>]\()(?:case|do|done|elif|else|esac|fi|for|function|if|in|select|then|until|while)(?=$|[)\s;|&])/,lookbehind:!0},builtin:{pattern:/(^|[\s;|&]|[<>]\()(?:\.|:|alias|bind|break|builtin|caller|cd|command|continue|declare|echo|enable|eval|exec|exit|export|getopts|hash|help|let|local|logout|mapfile|printf|pwd|read|readarray|readonly|return|set|shift|shopt|source|test|times|trap|type|typeset|ulimit|umask|unalias|unset)(?=$|[)\s;|&])/,lookbehind:!0,alias:"class-name"},boolean:{pattern:/(^|[\s;|&]|[<>]\()(?:false|true)(?=$|[)\s;|&])/,lookbehind:!0},"file-descriptor":{pattern:/\B&\d\b/,alias:"important"},operator:{pattern:/\d?<>|>\||\+=|=[=~]?|!=?|<<[<-]?|[&\d]?>>|\d[<>]&?|[<>][&=]?|&[>&]?|\|[&|]?/,inside:{"file-descriptor":{pattern:/^\d/,alias:"important"}}},punctuation:/\$?\(\(?|\)\)?|\.\.|[{}[\];\\]/,number:{pattern:/(^|\s)(?:[1-9]\d*|0)(?:[.,]\d+)?\b/,lookbehind:!0}},a.inside=e.languages.bash;for(var s=["comment","function-name","for-or-select","assign-left","parameter","string","environment","function","keyword","builtin","boolean","file-descriptor","operator","punctuation","number"],o=n.variable[1].inside,i=0;i<s.length;i++)o[s[i]]=e.languages.bash[s[i]];e.languages.sh=e.languages.bash,e.languages.shell=e.languages.bash}(Prism);
+!function(e){e.languages.diff={coord:[/^(?:\*{3}|-{3}|\+{3}).*$/m,/^@@.*@@$/m,/^\d.*$/m]};var n={"deleted-sign":"-","deleted-arrow":"<","inserted-sign":"+","inserted-arrow":">",unchanged:" ",diff:"!"};Object.keys(n).forEach((function(a){var i=n[a],r=[];/^\w+$/.test(a)||r.push(/\w+/.exec(a)[0]),"diff"===a&&r.push("bold"),e.languages.diff[a]={pattern:RegExp("^(?:["+i+"].*(?:\r\n?|\n|(?![\\s\\S])))+","m"),alias:r,inside:{line:{pattern:/(.)(?=[\s\S]).*(?:\r\n?|\n)?/,lookbehind:!0},prefix:{pattern:/[\s\S]/,alias:/\w+/.exec(a)[0]}}}})),Object.defineProperty(e.languages.diff,"PREFIXES",{value:n})}(Prism);
+!function(e){var n=/[*&][^\s[\]{},]+/,r=/!(?:<[\w\-%#;/?:@&=+$,.!~*'()[\]]+>|(?:[a-zA-Z\d-]*!)?[\w\-%#;/?:@&=+$.~*'()]+)?/,t="(?:"+r.source+"(?:[ \t]+"+n.source+")?|"+n.source+"(?:[ \t]+"+r.source+")?)",a="(?:[^\\s\\x00-\\x08\\x0e-\\x1f!\"#%&'*,\\-:>?@[\\]`{|}\\x7f-\\x84\\x86-\\x9f\\ud800-\\udfff\\ufffe\\uffff]|[?:-]<PLAIN>)(?:[ \t]*(?:(?![#:])<PLAIN>|:<PLAIN>))*".replace(/<PLAIN>/g,(function(){return"[^\\s\\x00-\\x08\\x0e-\\x1f,[\\]{}\\x7f-\\x84\\x86-\\x9f\\ud800-\\udfff\\ufffe\\uffff]"})),d="\"(?:[^\"\\\\\r\n]|\\\\.)*\"|'(?:[^'\\\\\r\n]|\\\\.)*'";function o(e,n){n=(n||"").replace(/m/g,"")+"m";var r="([:\\-,[{]\\s*(?:\\s<<prop>>[ \t]+)?)(?:<<value>>)(?=[ \t]*(?:$|,|\\]|\\}|(?:[\r\n]\\s*)?#))".replace(/<<prop>>/g,(function(){return t})).replace(/<<value>>/g,(function(){return e}));return RegExp(r,n)}e.languages.yaml={scalar:{pattern:RegExp("([\\-:]\\s*(?:\\s<<prop>>[ \t]+)?[|>])[ \t]*(?:((?:\r?\n|\r)[ \t]+)\\S[^\r\n]*(?:\\2[^\r\n]+)*)".replace(/<<prop>>/g,(function(){return t}))),lookbehind:!0,alias:"string"},comment:/#.*/,key:{pattern:RegExp("((?:^|[:\\-,[{\r\n?])[ \t]*(?:<<prop>>[ \t]+)?)<<key>>(?=\\s*:\\s)".replace(/<<prop>>/g,(function(){return t})).replace(/<<key>>/g,(function(){return"(?:"+a+"|"+d+")"}))),lookbehind:!0,greedy:!0,alias:"atrule"},directive:{pattern:/(^[ \t]*)%.+/m,lookbehind:!0,alias:"important"},datetime:{pattern:o("\\d{4}-\\d\\d?-\\d\\d?(?:[tT]|[ \t]+)\\d\\d?:\\d{2}:\\d{2}(?:\\.\\d*)?(?:[ \t]*(?:Z|[-+]\\d\\d?(?::\\d{2})?))?|\\d{4}-\\d{2}-\\d{2}|\\d\\d?:\\d{2}(?::\\d{2}(?:\\.\\d*)?)?"),lookbehind:!0,alias:"number"},boolean:{pattern:o("false|true","i"),lookbehind:!0,alias:"important"},null:{pattern:o("null|~","i"),lookbehind:!0,alias:"important"},string:{pattern:o(d),lookbehind:!0,greedy:!0},number:{pattern:o("[+-]?(?:0x[\\da-f]+|0o[0-7]+|(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:e[+-]?\\d+)?|\\.inf|\\.nan)","i"),lookbehind:!0},tag:r,important:n,punctuation:/---|[:[\]{}\-,|>?]|\.\.\./},e.languages.yml=e.languages.yaml}(Prism);
+!function(n){function e(n){return n=n.replace(/<inner>/g,(function(){return"(?:\\\\.|[^\\\\\n\r]|(?:\n|\r\n?)(?![\r\n]))"})),RegExp("((?:^|[^\\\\])(?:\\\\{2})*)(?:"+n+")")}var t="(?:\\\\.|``(?:[^`\r\n]|`(?!`))+``|`[^`\r\n]+`|[^\\\\|\r\n`])+",a="\\|?__(?:\\|__)+\\|?(?:(?:\n|\r\n?)|(?![^]))".replace(/__/g,(function(){return t})),i="\\|?[ \t]*:?-{3,}:?[ \t]*(?:\\|[ \t]*:?-{3,}:?[ \t]*)+\\|?(?:\n|\r\n?)";n.languages.markdown=n.languages.extend("markup",{}),n.languages.insertBefore("markdown","prolog",{"front-matter-block":{pattern:/(^(?:\s*[\r\n])?)---(?!.)[\s\S]*?[\r\n]---(?!.)/,lookbehind:!0,greedy:!0,inside:{punctuation:/^---|---$/,"front-matter":{pattern:/\S+(?:\s+\S+)*/,alias:["yaml","language-yaml"],inside:n.languages.yaml}}},blockquote:{pattern:/^>(?:[\t ]*>)*/m,alias:"punctuation"},table:{pattern:RegExp("^"+a+i+"(?:"+a+")*","m"),inside:{"table-data-rows":{pattern:RegExp("^("+a+i+")(?:"+a+")*$"),lookbehind:!0,inside:{"table-data":{pattern:RegExp(t),inside:n.languages.markdown},punctuation:/\|/}},"table-line":{pattern:RegExp("^("+a+")"+i+"$"),lookbehind:!0,inside:{punctuation:/\||:?-{3,}:?/}},"table-header-row":{pattern:RegExp("^"+a+"$"),inside:{"table-header":{pattern:RegExp(t),alias:"important",inside:n.languages.markdown},punctuation:/\|/}}}},code:[{pattern:/((?:^|\n)[ \t]*\n|(?:^|\r\n?)[ \t]*\r\n?)(?: {4}|\t).+(?:(?:\n|\r\n?)(?: {4}|\t).+)*/,lookbehind:!0,alias:"keyword"},{pattern:/^```[\s\S]*?^```$/m,greedy:!0,inside:{"code-block":{pattern:/^(```.*(?:\n|\r\n?))[\s\S]+?(?=(?:\n|\r\n?)^```$)/m,lookbehind:!0},"code-language":{pattern:/^(```).+/,lookbehind:!0},punctuation:/```/}}],title:[{pattern:/\S.*(?:\n|\r\n?)(?:==+|--+)(?=[ \t]*$)/m,alias:"important",inside:{punctuation:/==+$|--+$/}},{pattern:/(^\s*)#.+/m,lookbehind:!0,alias:"important",inside:{punctuation:/^#+|#+$/}}],hr:{pattern:/(^\s*)([*-])(?:[\t ]*\2){2,}(?=\s*$)/m,lookbehind:!0,alias:"punctuation"},list:{pattern:/(^\s*)(?:[*+-]|\d+\.)(?=[\t ].)/m,lookbehind:!0,alias:"punctuation"},"url-reference":{pattern:/!?\[[^\]]+\]:[\t ]+(?:\S+|<(?:\\.|[^>\\])+>)(?:[\t ]+(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\((?:\\.|[^)\\])*\)))?/,inside:{variable:{pattern:/^(!?\[)[^\]]+/,lookbehind:!0},string:/(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\((?:\\.|[^)\\])*\))$/,punctuation:/^[\[\]!:]|[<>]/},alias:"url"},bold:{pattern:e("\\b__(?:(?!_)<inner>|_(?:(?!_)<inner>)+_)+__\\b|\\*\\*(?:(?!\\*)<inner>|\\*(?:(?!\\*)<inner>)+\\*)+\\*\\*"),lookbehind:!0,greedy:!0,inside:{content:{pattern:/(^..)[\s\S]+(?=..$)/,lookbehind:!0,inside:{}},punctuation:/\*\*|__/}},italic:{pattern:e("\\b_(?:(?!_)<inner>|__(?:(?!_)<inner>)+__)+_\\b|\\*(?:(?!\\*)<inner>|\\*\\*(?:(?!\\*)<inner>)+\\*\\*)+\\*"),lookbehind:!0,greedy:!0,inside:{content:{pattern:/(^.)[\s\S]+(?=.$)/,lookbehind:!0,inside:{}},punctuation:/[*_]/}},strike:{pattern:e("(~~?)(?:(?!~)<inner>)+\\2"),lookbehind:!0,greedy:!0,inside:{content:{pattern:/(^~~?)[\s\S]+(?=\1$)/,lookbehind:!0,inside:{}},punctuation:/~~?/}},"code-snippet":{pattern:/(^|[^\\`])(?:``[^`\r\n]+(?:`[^`\r\n]+)*``(?!`)|`[^`\r\n]+`(?!`))/,lookbehind:!0,greedy:!0,alias:["code","keyword"]},url:{pattern:e('!?\\[(?:(?!\\])<inner>)+\\](?:\\([^\\s)]+(?:[\t ]+"(?:\\\\.|[^"\\\\])*")?\\)|[ \t]?\\[(?:(?!\\])<inner>)+\\])'),lookbehind:!0,greedy:!0,inside:{operator:/^!/,content:{pattern:/(^\[)[^\]]+(?=\])/,lookbehind:!0,inside:{}},variable:{pattern:/(^\][ \t]?\[)[^\]]+(?=\]$)/,lookbehind:!0},url:{pattern:/(^\]\()[^\s)]+/,lookbehind:!0},string:{pattern:/(^[ \t]+)"(?:\\.|[^"\\])*"(?=\)$)/,lookbehind:!0}}}}),["url","bold","italic","strike"].forEach((function(e){["url","bold","italic","strike","code-snippet"].forEach((function(t){e!==t&&(n.languages.markdown[e].inside.content.inside[t]=n.languages.markdown[t])}))})),n.hooks.add("after-tokenize",(function(n){"markdown"!==n.language&&"md"!==n.language||function n(e){if(e&&"string"!=typeof e)for(var t=0,a=e.length;t<a;t++){var i=e[t];if("code"===i.type){var r=i.content[1],o=i.content[3];if(r&&o&&"code-language"===r.type&&"code-block"===o.type&&"string"==typeof r.content){var l=r.content.replace(/\b#/g,"sharp").replace(/\b\+\+/g,"pp"),s="language-"+(l=(/[a-z][\w-]*/i.exec(l)||[""])[0].toLowerCase());o.alias?"string"==typeof o.alias?o.alias=[o.alias,s]:o.alias.push(s):o.alias=[s]}}else n(i.content)}}(n.tokens)})),n.hooks.add("wrap",(function(e){if("code-block"===e.type){for(var t="",a=0,i=e.classes.length;a<i;a++){var s=e.classes[a],d=/language-(.+)/.exec(s);if(d){t=d[1];break}}var p=n.languages[t];if(p)e.content=n.highlight(e.content.replace(r,"").replace(/&(\w{1,8}|#x?[\da-f]{1,8});/gi,(function(n,e){var t;return"#"===(e=e.toLowerCase())[0]?(t="x"===e[1]?parseInt(e.slice(2),16):Number(e.slice(1)),l(t)):o[e]||n})),p,t);else if(t&&"none"!==t&&n.plugins.autoloader){var u="md-"+(new Date).valueOf()+"-"+Math.floor(1e16*Math.random());e.attributes.id=u,n.plugins.autoloader.loadLanguages(t,(function(){var e=document.getElementById(u);e&&(e.innerHTML=n.highlight(e.textContent,n.languages[t],t))}))}}}));var r=RegExp(n.languages.markup.tag.pattern.source,"gi"),o={amp:"&",lt:"<",gt:">",quot:'"'},l=String.fromCodePoint||String.fromCharCode;n.languages.md=n.languages.markdown}(Prism);
+  </script>
+  <script>
+/* Deep Review — Prism initialization and line-number wrapping.
+ * Inlined into each generated HTML file by the beautify-review skill.
+ * Runs synchronously at the end of <body> — no event listeners.
+ *
+ * Prerequisite: a preceding <script> must set Prism.manual = true
+ * before the Prism core <script> loads.
+ */
+
+Prism.highlightAll();
+
+document.querySelectorAll('pre[data-start]').forEach(function(pre) {
+  var startLine = parseInt(pre.getAttribute('data-start'), 10) || 1;
+  var hlAttr = pre.getAttribute('data-line') || '';
+
+  /* Parse data-line into a Set of line numbers to highlight.
+   * Accepts comma-separated values: "75,76,77" or ranges: "75-84". */
+  var hlLines = new Set();
+  hlAttr.split(',').forEach(function(part) {
+    part = part.trim();
+    if (!part) return;
+    var m = part.match(/^(\d+)-(\d+)$/);
+    if (m) {
+      for (var i = parseInt(m[1], 10); i <= parseInt(m[2], 10); i++) hlLines.add(i);
+    } else {
+      hlLines.add(parseInt(part, 10));
+    }
+  });
+
+  var code = pre.querySelector('code');
+  if (!code) return;
+
+  var html = code.innerHTML;
+  var lines = html.split('\n');
+  /* Strip a trailing empty line that Prism sometimes leaves. */
+  if (lines.length > 0 && lines[lines.length - 1].trim() === '') lines.pop();
+
+  var wrapped = lines.map(function(line, idx) {
+    var lineNum = startLine + idx;
+    var cls = 'code-line' + (hlLines.has(lineNum) ? ' line-hl' : '');
+    return '<span class="' + cls + '">' + line + '</span>';
+  });
+
+  /* Join with '' (empty string) — NOT '\n'.
+   * Inside <pre>, newlines are literal whitespace. Since .code-line uses
+   * display: block, joining with '\n' produces double line spacing. */
+  code.innerHTML = wrapped.join('');
+  pre.style.counterReset = 'line ' + (startLine - 1);
+});
+
+/* GitHub reference tooltips — show title and state on hover for #N links.
+ * Links must have class="gh-ref" and data-title set by the generator. */
+document.querySelectorAll('a.gh-ref[data-title]').forEach(function(link) {
+  var tip = null;
+
+  link.addEventListener('mouseenter', function() {
+    if (tip) return;
+    tip = document.createElement('div');
+    tip.className = 'gh-tooltip';
+
+    var state = link.getAttribute('data-state') || '';
+    var type = link.getAttribute('data-type') || 'issue';
+    var label = state.charAt(0).toUpperCase() + state.slice(1).toLowerCase();
+
+    var pill = document.createElement('span');
+    pill.className = 'gh-tooltip-state gh-state-' + state;
+    pill.textContent = label + (type === 'pr' ? ' PR' : '');
+
+    var title = document.createElement('span');
+    title.className = 'gh-tooltip-title';
+    title.textContent = link.getAttribute('data-title');
+
+    tip.appendChild(pill);
+    tip.appendChild(title);
+    document.body.appendChild(tip);
+
+    var rect = link.getBoundingClientRect();
+    var tw = tip.offsetWidth;
+    var th = tip.offsetHeight;
+    var left = rect.left + window.scrollX;
+    var top = rect.top + window.scrollY - th - 8;
+
+    if (left + tw > window.innerWidth - 12) left = window.innerWidth - tw - 12;
+    if (left < 4) left = 4;
+    if (top < window.scrollY + 4) top = rect.bottom + window.scrollY + 8;
+
+    tip.style.left = left + 'px';
+    tip.style.top = top + 'px';
+    tip.style.opacity = '1';
+  });
+
+  link.addEventListener('mouseleave', function() {
+    if (tip) { tip.remove(); tip = null; }
+  });
+});
+
+  </script>
+</body>
+</html>
