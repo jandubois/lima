@@ -1,0 +1,86 @@
+name: wsl2-disk-ci
+on:
+  push:
+    branches: [wsl2-disk-ci]
+env:
+  LIMACTL_CREATE_ARGS: ""
+  GOTOOLCHAIN: local
+permissions:
+  contents: read
+jobs:
+  windows-wsl2:
+    name: "Windows tests (WSL2)"
+    runs-on: windows-2025
+    timeout-minutes: 45
+    steps:
+    - name: Set gitconfig
+      run: |
+        git config --global core.autocrlf false
+        git config --global core.eol lf
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      with:
+        # Submodules are required by the BATS port-forwarding test
+        submodules: true
+        persist-credentials: false
+    - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5  # v7.1.0
+      with:
+        go-version: stable
+        cache: false
+    - uses: $/.github/actions/windows_wsl2_setup
+    - uses: $/.github/actions/windows_msys2_prep
+    - name: Unit tests
+      run: go test -v ./...
+    - name: Make
+      run: make
+    - name: WSL version
+      run: wsl --version
+      env:
+        WSL_UTF8: "1"
+    - name: Integration tests (WSL2, Windows host)
+      run: |
+        $env:PATH = "$pwd\_output\bin;" + $env:PATH
+        $env:MSYS2_ENV_CONV_EXCL = 'HOME_HOST;HOME_GUEST'
+        $env:HOME_HOST = $(cygpath.exe "$env:USERPROFILE")
+        $env:HOME_GUEST = "/mnt$env:HOME_HOST"
+        $env:LIMACTL_CREATE_ARGS = '--vm-type=wsl2 --mount-type=wsl2 --containerd=system'
+        bash.exe -c "./hack/test-templates.sh templates/experimental/wsl2.yaml"
+
+  windows-wsl2-image-wsl:
+    name: "Windows tests (WSL2 from the runner image)"
+    runs-on: windows-2025
+    timeout-minutes: 45
+    steps:
+    - name: Set gitconfig
+      run: |
+        git config --global core.autocrlf false
+        git config --global core.eol lf
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      with:
+        # Submodules are required by the BATS port-forwarding test
+        submodules: true
+        persist-credentials: false
+    - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5  # v7.1.0
+      with:
+        go-version: stable
+        cache: false
+    - name: Enable WSL2 without updating it
+      run: |
+        wsl --set-default-version 2
+        wsl --shutdown
+    - uses: $/.github/actions/windows_msys2_prep
+    - name: Unit tests
+      run: go test -v ./...
+    - name: Make
+      run: make
+    - name: WSL version
+      run: wsl --version
+      env:
+        WSL_UTF8: "1"
+    - name: Integration tests (WSL2, Windows host)
+      run: |
+        $env:PATH = "$pwd\_output\bin;" + $env:PATH
+        $env:MSYS2_ENV_CONV_EXCL = 'HOME_HOST;HOME_GUEST'
+        $env:HOME_HOST = $(cygpath.exe "$env:USERPROFILE")
+        $env:HOME_GUEST = "/mnt$env:HOME_HOST"
+        $env:LIMACTL_CREATE_ARGS = '--vm-type=wsl2 --mount-type=wsl2 --containerd=system'
+        bash.exe -c "./hack/test-templates.sh templates/experimental/wsl2.yaml"
