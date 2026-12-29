@@ -167,3 +167,5 @@ require (
 	go.opentelemetry.io/otel/trace v1.47.0 // indirect
 	golang.org/x/exp v0.0.0-20241108190413-2d47ceb2692f // indirect
 )
+
+replace github.com/lima-vm/go-qcow2reader => github.com/jandubois/go-qcow2reader v0.0.0-20261229210324-4be71a000b45
