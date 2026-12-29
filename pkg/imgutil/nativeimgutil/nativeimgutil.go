@@ -173,6 +173,13 @@ func convertTo(destType image.Type, source, dest string, size *int64, allowSourc
 			return err
 		}
 	}
+	// source and dest may be the same file, so the data must be on the disk before the rename replaces it.
+	// An ASIF image is written through its attached device, which does not support fsync.
+	if destType != asif.Type {
+		if err = destTmpF.Sync(); err != nil {
+			return err
+		}
+	}
 	if err = destTmpF.Close(); err != nil {
 		return err
 	}
@@ -188,10 +195,7 @@ func convertTo(destType image.Type, source, dest string, size *int64, allowSourc
 		return err
 	}
 
-	// Rename destTmp into dest
-	if err = os.RemoveAll(dest); err != nil {
-		return err
-	}
+	// Rename destTmp into dest. Removing dest first would lose the disk if the rename then failed.
 	return os.Rename(destTmp, dest)
 }
 
@@ -263,7 +267,7 @@ func DetectFormat(path string) (string, error) {
 
 // CreateDisk creates a new disk image with the specified size.
 func (n *NativeImageUtil) CreateDisk(_ context.Context, disk string, size int64, format image.Type) error {
-	if format != "" && format != raw.Type {
+	if format != "" && format != raw.Type && format != vhdx.Type {
 		return fmt.Errorf("cannot create a %s disk without qemu-img", format)
 	}
 	if _, err := os.Stat(disk); err == nil || !errors.Is(err, fs.ErrNotExist) {
@@ -275,6 +279,13 @@ func (n *NativeImageUtil) CreateDisk(_ context.Context, disk string, size int64,
 	}
 	defer f.Close()
 	roundedSize := roundUp(size)
+	if format == vhdx.Type {
+		w, err := vhdx.NewWriter(f, roundedSize, vhdx.WriterOptions{})
+		if err != nil {
+			return err
+		}
+		return w.Close()
+	}
 	return f.Truncate(roundedSize)
 }
 

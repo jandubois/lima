@@ -9,6 +9,7 @@ import (
 	"errors"
 	"fmt"
 	"net"
+	"os"
 	"regexp"
 
 	"github.com/Microsoft/go-winio"
@@ -19,10 +20,12 @@ import (
 	"github.com/lima-vm/lima/v2/pkg/freeport"
 	"github.com/lima-vm/lima/v2/pkg/limatype"
 	"github.com/lima-vm/lima/v2/pkg/reflectutil"
+	"github.com/lima-vm/lima/v2/pkg/store"
 	"github.com/lima-vm/lima/v2/pkg/windows"
 )
 
 var knownYamlProperties = []string{
+	"AdditionalDisks",
 	"Arch",
 	"Audio",
 	"Containerd",
@@ -96,9 +99,17 @@ func (l *LimaWslDriver) Configure(ctx context.Context, inst *limatype.Instance) 
 }
 
 func (l *LimaWslDriver) Validate(ctx context.Context) error {
-	// Configure, which deletion also uses, runs validateConfig, so this start-time check is here.
-	if cfg := l.Instance.Config; cfg != nil && cfg.NetworkOpts.HostLoopback != nil && !*cfg.NetworkOpts.HostLoopback {
-		return fmt.Errorf("field `networkOpts.hostLoopback: false` is not supported for vmType: %s", limatype.WSL2)
+	// Configure, which deletion also uses, runs validateConfig, so these start-time checks are here.
+	if cfg := l.Instance.Config; cfg != nil {
+		if cfg.NetworkOpts.HostLoopback != nil && !*cfg.NetworkOpts.HostLoopback {
+			return fmt.Errorf("field `networkOpts.hostLoopback: false` is not supported for vmType: %s", limatype.WSL2)
+		}
+		for i, d := range cfg.AdditionalDisks {
+			// All distros share one kernel, so the swap would stay active after the distro stops and the disk is detached.
+			if d.FSType != nil && *d.FSType == "swap" {
+				return fmt.Errorf("field `additionalDisks[%d].fsType: swap` is not supported for vmType: %s", i, limatype.WSL2)
+			}
+		}
 	}
 	return validateConfig(ctx, l.Instance.Config)
 }
@@ -257,16 +268,79 @@ func (l *LimaWslDriver) Delete(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
+	disks := l.additionalDisks()
+	if status == limatype.StatusRunning && len(disks) > 0 {
+		if err := stopVM(ctx, distroName); err != nil {
+			logrus.WithError(err).Warn("Failed to stop the WSL2 VM before unregistering it")
+		}
+	}
 	switch status {
 	case limatype.StatusRunning, limatype.StatusStopped, limatype.StatusBroken, limatype.StatusInstalling:
-		return unregisterVM(ctx, distroName)
+		if err := unregisterVM(ctx, distroName); err != nil {
+			return err
+		}
+	default:
+		logrus.Info("WSL VM is not running or does not exist, skipping deletion")
 	}
-
-	logrus.Info("WSL VM is not running or does not exist, skipping deletion")
+	if err := l.detachDisks(ctx, disks); err != nil {
+		logrus.WithError(err).Warn("Failed to detach the additional disks")
+	}
 	return nil
 }
 
-func (l *LimaWslDriver) Start(ctx context.Context) (chan error, error) {
+func (l *LimaWslDriver) additionalDisks() []limatype.Disk {
+	if l.Instance.Config == nil {
+		return nil
+	}
+	return l.Instance.Config.AdditionalDisks
+}
+
+// attachDisk attaches a disk that is locked for the instance, and returns its VirtualDiskId.
+func attachDisk(ctx context.Context, disk *store.Disk) (string, error) {
+	id, err := ensureVHDX(ctx, disk)
+	if err != nil {
+		return "", err
+	}
+	return id, attachVHD(ctx, vhdxLinkPath(disk.Dir))
+}
+
+// detachDisks detaches and unlocks the disks. The distro must be stopped, because WSL detaches a disk even while
+// the guest has it mounted, and any data that the guest has not synced yet is then lost.
+func (l *LimaWslDriver) detachDisks(ctx context.Context, disks []limatype.Disk) error {
+	var errs []error
+	for _, d := range disks {
+		errs = append(errs, l.detachDisk(ctx, d.Name))
+	}
+	return errors.Join(errs...)
+}
+
+// detachDisk detaches and unlocks a disk, unless its lock is held elsewhere.
+func (l *LimaWslDriver) detachDisk(ctx context.Context, diskName string) (retErr error) {
+	disk, err := store.InspectDisk(diskName, nil)
+	if err != nil {
+		return fmt.Errorf("failed to load disk %#q: %w", diskName, err)
+	}
+	locked, err := lockForDetach(disk, l.Instance.Dir)
+	if err != nil {
+		return fmt.Errorf("failed to lock disk %#q for detaching: %w", diskName, err)
+	}
+	if !locked {
+		// Another instance uses the disk, or another process is already detaching it for this instance.
+		logrus.Infof("Not detaching disk %#q, because it is locked", diskName)
+		return nil
+	}
+	defer func() {
+		retErr = errors.Join(retErr, unlockAfterDetach(disk))
+	}()
+	link := vhdxLinkPath(disk.Dir)
+	if _, err := os.Stat(link); errors.Is(err, os.ErrNotExist) {
+		// The disk is not attached. Lima attaches it through this link, and Windows refuses to delete an attached file.
+		return nil
+	}
+	return detachVHD(ctx, link)
+}
+
+func (l *LimaWslDriver) Start(ctx context.Context) (_ chan error, retErr error) {
 	if l.Instance.Config.SSH.OverVsock != nil && *l.Instance.Config.SSH.OverVsock {
 		// Probably never supportable for WSL2
 		logrus.Warn(".ssh.overVsock is not supported for WSL2 driver")
@@ -288,8 +362,55 @@ func (l *LimaWslDriver) Start(ctx context.Context) (chan error, error) {
 		}
 	}
 
+	disks := l.additionalDisks()
+	if status == limatype.StatusRunning && len(disks) > 0 {
+		// The distro outlived its host agent and may still have the disks mounted.
+		if err := stopVM(ctx, distroName); err != nil {
+			return nil, err
+		}
+	}
+
+	var (
+		lockedDisks []limatype.Disk
+		diskIDs     []string
+		vmStarted   bool
+	)
+	defer func() {
+		if retErr == nil || len(lockedDisks) == 0 {
+			return
+		}
+		ctx := context.WithoutCancel(ctx)
+		if vmStarted {
+			if err := stopVM(ctx, distroName); err != nil {
+				logrus.WithError(err).Warn("Not detaching the additional disks, because the WSL2 VM did not stop")
+				return
+			}
+		}
+		if err := l.detachDisks(ctx, lockedDisks); err != nil {
+			logrus.WithError(err).Warn("Failed to detach the additional disks")
+		}
+	}()
+	for _, d := range disks {
+		disk, err := store.InspectDisk(d.Name, d.FSType)
+		if err != nil {
+			return nil, fmt.Errorf("failed to load disk %#q: %w", d.Name, err)
+		}
+		logrus.Infof("Attaching disk %#q", d.Name)
+		if err := disk.LockForInstance(l.Instance.Dir); err != nil {
+			return nil, fmt.Errorf("failed to attach disk %#q: %w", d.Name, err)
+		}
+		lockedDisks = append(lockedDisks, d)
+		id, err := attachDisk(ctx, disk)
+		if err != nil {
+			return nil, fmt.Errorf("failed to attach disk %#q: %w", d.Name, err)
+		}
+		diskIDs = append(diskIDs, id)
+	}
+
 	errCh := make(chan error)
 
+	// Set before the call, because a failed or canceled startVM can still leave the distro running.
+	vmStarted = true
 	if err := startVM(ctx, distroName); err != nil {
 		return nil, err
 	}
@@ -299,6 +420,7 @@ func (l *LimaWslDriver) Start(ctx context.Context) (chan error, error) {
 		l.Instance.Dir,
 		l.Instance.Name,
 		distroName,
+		diskIDs,
 		errCh,
 	); err != nil {
 		return nil, err
@@ -322,7 +444,11 @@ func (l *LimaWslDriver) RunGUI(_ context.Context) error {
 func (l *LimaWslDriver) Stop(ctx context.Context) error {
 	logrus.Info("Shutting down WSL2 VM")
 	distroName := "lima-" + l.Instance.Name
-	return stopVM(ctx, distroName)
+	if err := stopVM(ctx, distroName); err != nil {
+		return err
+	}
+	// Disks stay attached when the distro stops.
+	return l.detachDisks(ctx, l.additionalDisks())
 }
 
 // GuestAgentConn returns the guest agent connection, or nil (if forwarded by ssh).

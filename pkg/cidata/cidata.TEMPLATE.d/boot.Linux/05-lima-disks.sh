@@ -47,6 +47,35 @@ partition_needs_setup() {
 	[ -z "$blkid_fstype" ]
 }
 
+# On WSL2 the device names change between boots, and the guest also sees the disks
+# of other distros, so LIMA_CIDATA_DISK_<i>_DEVICE from lima.env can be wrong. The
+# WSL2 driver therefore sets LIMA_CIDATA_DISK_<i>_ID to the VirtualDiskId from the
+# VHDX file. The kernel exposes this ID in vpd_pg83, the SCSI device identification
+# page.
+#
+# Formatting the wrong disk loses data, so a disk without exactly one match is an
+# error. This loop looks up all disks before the next loop changes any of them.
+for i in $(seq 0 $((LIMA_CIDATA_DISKS - 1))); do
+	eval "DISK_ID=\"\${LIMA_CIDATA_DISK_${i}_ID-}\""
+	test -n "$DISK_ID" || continue
+	DEVICE_NAME=""
+	DEVICE_COUNT=0
+	for sysdev in /sys/block/sd*; do
+		test -r "$sysdev/device/vpd_pg83" || continue
+		case "$(od -An -v -tx1 "$sysdev/device/vpd_pg83" | tr -d ' \n')" in
+		*"$DISK_ID"*)
+			DEVICE_NAME="${sysdev##*/}"
+			DEVICE_COUNT=$((DEVICE_COUNT + 1))
+			;;
+		esac
+	done
+	if [ "$DEVICE_COUNT" -ne 1 ]; then
+		echo >&2 "ERROR: expected 1 device with ID $DISK_ID for disk '$(get_disk_var "$i" "NAME")', found $DEVICE_COUNT; not setting up any disk"
+		exit 1
+	fi
+	eval "LIMA_CIDATA_DISK_${i}_DEVICE=\$DEVICE_NAME"
+done
+
 for i in $(seq 0 $((LIMA_CIDATA_DISKS - 1))); do
 	DISK_NAME="$(get_disk_var "$i" "NAME")"
 	DEVICE_NAME="$(get_disk_var "$i" "DEVICE")"

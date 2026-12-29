@@ -26,6 +26,15 @@ func TestValidateRejectsHostLoopbackFalse(t *testing.T) {
 	assert.ErrorContains(t, l.Validate(t.Context()), "field `networkOpts.hostLoopback: false` is not supported for vmType: wsl2")
 }
 
+func TestValidateRejectsSwapDisk(t *testing.T) {
+	arch := limatype.NewArch(runtime.GOARCH)
+	cfg := &limatype.LimaYAML{Arch: &arch, AdditionalDisks: []limatype.Disk{{Name: "data"}, {Name: "swap", FSType: new("swap")}}}
+	// validateConfig also runs on deletion, which must keep working.
+	assert.NilError(t, validateConfig(t.Context(), cfg))
+	l := &LimaWslDriver{Instance: &limatype.Instance{Config: cfg}}
+	assert.ErrorContains(t, l.Validate(t.Context()), "field `additionalDisks[1].fsType: swap` is not supported for vmType: wsl2")
+}
+
 func TestValidateConfigImages(t *testing.T) {
 	var arch limatype.Arch
 	switch runtime.GOARCH {

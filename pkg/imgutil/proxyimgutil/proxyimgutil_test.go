@@ -12,6 +12,7 @@ import (
 
 	"github.com/lima-vm/go-qcow2reader/image/qcow2"
 	"github.com/lima-vm/go-qcow2reader/image/raw"
+	"github.com/lima-vm/go-qcow2reader/image/vhdx"
 	"gotest.tools/v3/assert"
 )
 
@@ -63,7 +64,7 @@ func TestCreateDiskDefaultFormat(t *testing.T) {
 	assert.Equal(t, string(args), "create\n-f\nqcow2\n"+disk+"\n1024\n")
 }
 
-// Without qemu-img a raw disk still works, but a qcow2 disk has to fail instead
+// Without qemu-img raw and VHDX disks still work, but a qcow2 disk has to fail instead
 // of silently producing a raw file.
 func TestCreateDiskWithoutQemuImg(t *testing.T) {
 	ctx := t.Context()
@@ -73,6 +74,8 @@ func TestCreateDiskWithoutQemuImg(t *testing.T) {
 	rawDisk := filepath.Join(t.TempDir(), "disk.raw")
 	assert.NilError(t, util.CreateDisk(ctx, rawDisk, 1024, raw.Type))
 	assert.NilError(t, os.Remove(rawDisk))
+
+	assert.NilError(t, util.CreateDisk(ctx, filepath.Join(t.TempDir(), "disk.vhdx"), 1024, vhdx.Type))
 
 	err := util.CreateDisk(ctx, filepath.Join(t.TempDir(), "disk.qcow2"), 1024, qcow2.Type)
 	assert.ErrorContains(t, err, "without qemu-img")

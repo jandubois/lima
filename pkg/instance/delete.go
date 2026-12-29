@@ -22,7 +22,7 @@ func Delete(ctx context.Context, inst *limatype.Instance, force bool) error {
 		return fmt.Errorf("expected status %#q, got %#q", limatype.StatusStopped, inst.Status)
 	}
 
-	StopForcibly(inst)
+	StopForcibly(ctx, inst)
 
 	if len(inst.Errors) == 0 {
 		if err := unregister(ctx, inst); err != nil {

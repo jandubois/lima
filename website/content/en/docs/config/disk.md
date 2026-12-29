@@ -2,7 +2,7 @@
 title: Disks
 ---
 
-This guide explains how to manage Lima disks: standalone raw/qcow2 block devices that persist independently of any instance.
+This guide explains how to manage Lima disks: standalone qcow2, raw, or VHDX block devices that persist independently of any instance.
 
 ## Additional Disks (limactl disk)
 
@@ -19,10 +19,12 @@ limactl disk ls
 ### Creating a disk
 
 ```sh
-limactl disk create NAME --size SIZE [--format qcow2|raw]
+limactl disk create NAME --size SIZE [--format qcow2|raw|vhdx]
 ```
 
-The supported formats are `qcow2` (default) and `raw`.
+The supported formats are `qcow2` (default), `raw`, and `vhdx`.
+Lima needs `qemu-img` to create a `qcow2` disk, but not for the other two.
+The [WSL2]({{< ref "/docs/config/vmtype/wsl2#additional-disks" >}}) driver converts `qcow2` and `raw` disks to `vhdx` when it first uses them.
 
 Example – create a 20 GiB disk named `data`:
 
@@ -57,6 +59,8 @@ limactl edit <instance> --set '.additionalDisks += [{"name":"data"}]'
 ```sh
 limactl disk resize NAME --size NEW-SIZE
 ```
+
+Lima cannot resize a `vhdx` disk.
 
 ### Deleting a disk
 

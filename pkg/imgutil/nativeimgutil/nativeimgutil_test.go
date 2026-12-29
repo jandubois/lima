@@ -12,6 +12,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/lima-vm/go-qcow2reader"
 	"github.com/lima-vm/go-qcow2reader/image/raw"
 	"github.com/lima-vm/go-qcow2reader/image/vhdx"
 	"gotest.tools/v3/assert"
@@ -97,6 +98,33 @@ func TestConvertToRaw(t *testing.T) {
 		assert.NilError(t, err)
 		assertFileEquals(t, rawImage.Name(), resultImage)
 	})
+}
+
+func TestCreateDiskVHDX(t *testing.T) {
+	disk := filepath.Join(t.TempDir(), "disk")
+	assert.NilError(t, (&NativeImageUtil{}).CreateDisk(t.Context(), disk, 1024*1024+1, vhdx.Type))
+
+	f, err := os.Open(disk)
+	assert.NilError(t, err)
+	defer f.Close()
+	img, err := qcow2reader.Open(f)
+	assert.NilError(t, err)
+	assert.Equal(t, img.Type(), vhdx.Type)
+	assert.Equal(t, img.Size(), int64(1024*1024+sectorSize))
+}
+
+func TestConvertKeepsDestinationWhenRenameFails(t *testing.T) {
+	source := filepath.Join(t.TempDir(), "disk")
+	assert.NilError(t, os.WriteFile(source, make([]byte, 1024*1024), 0o644))
+	// A file cannot be renamed over a directory.
+	dest := t.TempDir()
+	kept := filepath.Join(dest, "kept")
+	assert.NilError(t, os.WriteFile(kept, nil, 0o644))
+
+	err := convertTo(vhdx.Type, source, dest, nil, false)
+	assert.Assert(t, err != nil)
+	_, err = os.Stat(kept)
+	assert.NilError(t, err)
 }
 
 func TestConvertToVHDX(t *testing.T) {

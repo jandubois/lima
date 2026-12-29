@@ -51,6 +51,7 @@ declare -A CHECKS=(
 	["port-forwards"]="1"
 	["vmnet"]=""
 	["disk"]=""
+	["disk-wsl2"]=""
 	["user-v2"]=""
 	["mount-path-with-spaces"]=""
 	["provision-data"]=""
@@ -94,6 +95,8 @@ case "$NAME" in
 "wsl2")
 	# TODO https://github.com/lima-vm/lima/issues/3268
 	CHECKS["proxy-settings"]=
+	# The "disk" check needs swap and resizing, which WSL2 disks do not support.
+	CHECKS["disk-wsl2"]=1
 	;;
 "archlinux")
 	;;
@@ -196,6 +199,16 @@ if [[ -n ${CHECKS["disk"]} ]]; then
 		defer "limactl disk delete data-with-a-long-name"
 		limactl disk create data-with-a-long-name --size 1G
 	fi
+fi
+
+# Lima converts the raw disk to VHDX when the instance starts.
+WSL2_DISKS=(from-raw from-vhdx)
+if [[ -n ${CHECKS["disk-wsl2"]} ]]; then
+	for disk in "${WSL2_DISKS[@]}"; do
+		defer "limactl disk delete ${disk}"
+		limactl disk create "${disk}" --size 1G --format "${disk#from-}"
+		LIMACTL_CREATE+=(--set ".additionalDisks += [{\"name\": \"${disk}\"}]")
+	done
 fi
 
 set -x
@@ -591,6 +604,17 @@ if [[ -n ${CHECKS["disk"]} ]]; then
 	set +x
 fi
 
+if [[ -n ${CHECKS["disk-wsl2"]} ]]; then
+	for disk in "${WSL2_DISKS[@]}"; do
+		INFO "Testing disk \"${disk}\" is attached"
+		if ! limactl shell "$NAME" mountpoint "/mnt/lima-${disk}"; then
+			ERROR "Disk \"${disk}\" is not mounted"
+			exit 1
+		fi
+		limactl shell "$NAME" sudo touch "/mnt/lima-${disk}/sweet-${disk}"
+	done
+fi
+
 # `limactl shell --reconnect` ends the ssh ControlMaster, and with it every port
 # forward that the master holds, so this runs after the port forwarding checks.
 if [[ -n ${CHECKS["mount-home"]} ]] && limactl shell "$NAME" grep -qs ' fuse.sshfs ' /proc/mounts; then
@@ -671,6 +695,23 @@ if [[ -n ${CHECKS["restart"]} ]]; then
 			ERROR "Disk with a long name was reformatted across restart: UUID ${longdisk_uuid} -> ${got_uuid}"
 			exit 1
 		fi
+	fi
+
+	if [[ -n ${CHECKS["disk-wsl2"]} ]]; then
+		for disk in "${WSL2_DISKS[@]}"; do
+			if ! limactl shell "$NAME" test -f "/mnt/lima-${disk}/sweet-${disk}"; then
+				ERROR "Disk \"${disk}\" does not persist across restarts"
+				exit 1
+			fi
+		done
+		INFO "Testing that the disks stay attached after a forced restart"
+		limactl restart --force "$NAME"
+		for disk in "${WSL2_DISKS[@]}"; do
+			if ! limactl shell "$NAME" sudo touch "/mnt/lima-${disk}/sweet-${disk}"; then
+				ERROR "Disk \"${disk}\" is not usable after a forced restart"
+				exit 1
+			fi
+		done
 	fi
 fi
 

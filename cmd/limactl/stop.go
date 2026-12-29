@@ -49,7 +49,7 @@ func stopAction(cmd *cobra.Command, args []string) error {
 		}
 
 		if force {
-			instance.StopForcibly(inst)
+			instance.StopForcibly(ctx, inst)
 		} else if err := instance.StopGracefully(ctx, inst, false); err != nil {
 			errs = append(errs, err)
 		}

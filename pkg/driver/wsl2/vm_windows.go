@@ -5,7 +5,6 @@ package wsl2
 
 import (
 	"context"
-	_ "embed"
 	"fmt"
 	"os"
 	"os/exec"
@@ -22,7 +21,6 @@ import (
 	"github.com/lima-vm/lima/v2/pkg/executil"
 	"github.com/lima-vm/lima/v2/pkg/limatype"
 	"github.com/lima-vm/lima/v2/pkg/limatype/filenames"
-	"github.com/lima-vm/lima/v2/pkg/textutil"
 	limawindows "github.com/lima-vm/lima/v2/pkg/windows"
 )
 
@@ -77,16 +75,48 @@ func stopVM(ctx context.Context, distroName string) error {
 	return nil
 }
 
-//go:embed lima-init.TEMPLATE
-var limaBoot string
+// attachVHD attaches the VHDX file at path to the kernel shared by all WSL2 distros.
+func attachVHD(ctx context.Context, path string) error {
+	out, err := executil.RunUTF16leCommand([]string{
+		"wsl.exe",
+		"--mount",
+		"--vhd",
+		path,
+		"--bare",
+	}, executil.WithContext(ctx))
+	// A disk stays attached after the distro stops, so a disk that Lima did not detach is still attached at the next start.
+	// The exit code is the same for every error, so check the output for the error name.
+	if err != nil && !strings.Contains(out, "WSL_E_USER_VHD_ALREADY_ATTACHED") {
+		return fmt.Errorf("failed to run `wsl.exe --mount --vhd %s --bare`: %w (out=%#q)",
+			path, err, out)
+	}
+	return nil
+}
+
+// detachVHD detaches the VHDX file at path. It returns nil if the file is not attached.
+func detachVHD(ctx context.Context, path string) error {
+	// WSL saves the path with the prefix `\\?\`. While the WSL VM is not running, WSL 2.6 finds the disk only by the saved path.
+	for _, p := range []string{path, `\\?\` + path} {
+		out, err := executil.RunUTF16leCommand([]string{
+			"wsl.exe",
+			"--unmount",
+			p,
+		}, executil.WithContext(ctx))
+		if err == nil {
+			return nil
+		}
+		if !strings.Contains(out, "ERROR_FILE_NOT_FOUND") {
+			return fmt.Errorf("failed to run `wsl.exe --unmount %s`: %w (out=%#q)",
+				p, err, out)
+		}
+	}
+	return nil
+}
 
 // provisionVM starts Lima's boot process inside an already imported VM.
-func provisionVM(ctx context.Context, instanceDir, instanceName, distroName string, errCh chan<- error) error {
+func provisionVM(ctx context.Context, instanceDir, instanceName, distroName string, diskIDs []string, errCh chan<- error) error {
 	ciDataPath := filepath.Join(instanceDir, filenames.CIDataISODir)
-	m := map[string]string{
-		"CIDataPath": ciDataPath,
-	}
-	limaBootB, err := textutil.ExecuteTemplate(limaBoot, m)
+	limaBootB, err := limaInitScript(ciDataPath, diskIDs)
 	if err != nil {
 		return fmt.Errorf("failed to construct wsl boot.sh script: %w", err)
 	}

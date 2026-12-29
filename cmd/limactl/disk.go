@@ -16,6 +16,7 @@ import (
 	"github.com/docker/go-units"
 	"github.com/lima-vm/go-qcow2reader"
 	"github.com/lima-vm/go-qcow2reader/image"
+	"github.com/lima-vm/go-qcow2reader/image/vhdx"
 	"github.com/sirupsen/logrus"
 	"github.com/spf13/cobra"
 
@@ -31,7 +32,7 @@ func newDiskCommand() *cobra.Command {
 		Use:   "disk",
 		Short: "Lima disk management",
 		Example: `  Create a disk:
-  $ limactl disk create DISK --size SIZE [--format qcow2]
+  $ limactl disk create DISK --size SIZE [--format qcow2|raw|vhdx]
 
   List existing disks:
   $ limactl disk ls
@@ -61,7 +62,7 @@ func newDiskCreateCommand() *cobra.Command {
 		Use: "create DISK",
 		Example: `
 To create a new disk:
-$ limactl disk create DISK --size SIZE [--format qcow2]
+$ limactl disk create DISK --size SIZE [--format qcow2|raw|vhdx]
 `,
 		Short: "Create a Lima disk",
 		Args:  WrapArgsError(cobra.ExactArgs(1)),
@@ -69,7 +70,7 @@ $ limactl disk create DISK --size SIZE [--format qcow2]
 	}
 	diskCreateCommand.Flags().String("size", "", "Configure the disk size")
 	_ = diskCreateCommand.MarkFlagRequired("size")
-	diskCreateCommand.Flags().String("format", "qcow2", "Specify the disk format")
+	diskCreateCommand.Flags().String("format", "qcow2", "Specify the disk format (qcow2, raw, vhdx)")
 	return diskCreateCommand
 }
 
@@ -94,9 +95,9 @@ func diskCreateAction(cmd *cobra.Command, args []string) error {
 	}
 
 	switch format {
-	case "qcow2", "raw":
+	case "qcow2", "raw", "vhdx":
 	default:
-		return fmt.Errorf("disk format %#q not supported, use `qcow2` or `raw` instead", format)
+		return fmt.Errorf("disk format %#q not supported, use `qcow2`, `raw`, or `vhdx` instead", format)
 	}
 	diskFormat := image.Type(format)
 
@@ -431,6 +432,10 @@ func diskResizeAction(cmd *cobra.Command, args []string) error {
 			return fmt.Errorf("disk %#q does not exists", diskName)
 		}
 		return err
+	}
+
+	if disk.Format == string(vhdx.Type) {
+		return fmt.Errorf("cannot resize disk %#q: resizing a VHDX disk is not supported", diskName)
 	}
 
 	// Shrinking can cause a disk failure

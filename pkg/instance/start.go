@@ -639,6 +639,7 @@ func ShowMessage(inst *limatype.Instance) error {
 }
 
 // prepareDisk resizes the VM disk if its size differs from the configured size.
+// It only logs a warning for a VHDX disk, because Lima cannot resize one.
 // Returns nil if the disk does not yet exist (instance not yet initialized).
 func prepareDisk(ctx context.Context, inst *limatype.Instance) error {
 	disk := filepath.Join(inst.Dir, filenames.Disk)
@@ -664,12 +665,13 @@ func prepareDisk(ctx context.Context, inst *limatype.Instance) error {
 
 	diskSize := img.Size()
 
-	if img.Type() == vhdx.Type {
-		logrus.Warn("Skip resizing the instance because go-qcow2reader cannot read vhdx type image")
+	if inst.Disk == diskSize {
 		return nil
 	}
 
-	if inst.Disk == diskSize {
+	if img.Type() == vhdx.Type {
+		logrus.Warnf("Not resizing instance %s's disk from %s to %s, because Lima cannot resize a VHDX image",
+			inst.Name, units.BytesSize(float64(diskSize)), units.BytesSize(float64(inst.Disk)))
 		return nil
 	}
 

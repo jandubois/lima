@@ -12,6 +12,7 @@ import (
 
 	"github.com/lima-vm/go-qcow2reader/image"
 	"github.com/lima-vm/go-qcow2reader/image/raw"
+	"github.com/lima-vm/go-qcow2reader/image/vhdx"
 
 	"github.com/lima-vm/lima/v2/pkg/imgutil"
 	"github.com/lima-vm/lima/v2/pkg/imgutil/nativeimgutil"
@@ -34,6 +35,9 @@ func NewDiskUtil(_ context.Context) imgutil.ImageDiskManager {
 
 // CreateDisk creates a new disk image with the specified size.
 func (p *ImageDiskManager) CreateDisk(ctx context.Context, disk string, size int64, format image.Type) error {
+	if format == vhdx.Type {
+		return p.native.CreateDisk(ctx, disk, size, format)
+	}
 	err := p.qemu.CreateDisk(ctx, disk, size, format)
 	if err == nil {
 		return nil

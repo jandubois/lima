@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"time"
 
@@ -16,6 +17,7 @@ import (
 
 	"github.com/lima-vm/lima/v2/pkg/autostart"
 	"github.com/lima-vm/lima/v2/pkg/driver/external/server"
+	"github.com/lima-vm/lima/v2/pkg/driverutil"
 	hostagentevents "github.com/lima-vm/lima/v2/pkg/hostagent/events"
 	"github.com/lima-vm/lima/v2/pkg/limatype"
 	"github.com/lima-vm/lima/v2/pkg/limatype/filenames"
@@ -107,7 +109,7 @@ func waitForInstanceShutdown(ctx context.Context, inst *limatype.Instance) error
 	}
 }
 
-func StopForcibly(inst *limatype.Instance) {
+func StopForcibly(ctx context.Context, inst *limatype.Instance) {
 	if inst.DriverPID > 0 {
 		logrus.Infof("Sending SIGKILL to the %s driver process %d", inst.VMType, inst.DriverPID)
 		if err := osutil.SysKill(inst.DriverPID, osutil.SigKill); err != nil {
@@ -120,25 +122,25 @@ func StopForcibly(inst *limatype.Instance) {
 	// Force kill external driver server processes and clean up sockets.
 	server.Stop(inst.Dir, true)
 
-	for _, d := range inst.AdditionalDisks {
-		diskName := d.Name
-		disk, err := store.InspectDisk(diskName, d.FSType)
-		if err != nil {
-			logrus.Warnf("Disk %#q does not exist", diskName)
-			continue
-		}
-		if err := disk.UnlockForInstance(inst.Dir); err != nil {
-			logrus.Warnf("Failed to unlock disk %#q. To use, run `limactl disk unlock %v`", diskName, diskName)
-		}
-	}
-
 	if inst.HostAgentPID > 0 {
 		logrus.Infof("Sending SIGKILL to the host agent process %d", inst.HostAgentPID)
 		if err := osutil.SysKill(inst.HostAgentPID, osutil.SigKill); err != nil {
 			logrus.Error(err)
+		} else if runtime.GOOS == "windows" {
+			// On Windows, SysKill only asks the host agent to shut down.
+			waitForProcessExit(ctx, inst.HostAgentPID, 30*time.Second)
 		}
 	} else {
 		logrus.Info("The host agent process seems already stopped")
+	}
+
+	if inst.VMType == limatype.WSL2 && (inst.Status == limatype.StatusRunning || inst.Status == limatype.StatusStopped) {
+		// The distro runs outside the host agent process. The driver unlocks the additional disks after it has stopped the distro.
+		if err := stopDriver(ctx, inst); err != nil {
+			logrus.WithError(err).Warnf("Failed to stop the %s VM", inst.VMType)
+		}
+	} else {
+		unlockAdditionalDisks(inst)
 	}
 
 	globPatterns := strings.ReplaceAll(strings.Join(filenames.TmpFileSuffixes, " "), ".", "*.")
@@ -162,6 +164,46 @@ func StopForcibly(inst *limatype.Instance) {
 					}
 				}
 			}
+		}
+	}
+}
+
+// waitForProcessExit waits until the process has exited, but no longer than timeout.
+func waitForProcessExit(ctx context.Context, pid int, timeout time.Duration) {
+	ctx, cancel := context.WithTimeout(ctx, timeout)
+	defer cancel()
+	ticker := time.NewTicker(100 * time.Millisecond)
+	defer ticker.Stop()
+	for osutil.ProcessAlive(pid) {
+		select {
+		case <-ticker.C:
+		case <-ctx.Done():
+			logrus.Warnf("Process %d is still running", pid)
+			return
+		}
+	}
+}
+
+func stopDriver(ctx context.Context, inst *limatype.Instance) error {
+	limaDriver, err := driverutil.CreateConfiguredDriver(ctx, inst, 0)
+	if err != nil {
+		return fmt.Errorf("failed to create driver instance: %w", err)
+	}
+	// An external driver has just been started for this call.
+	defer server.Stop(inst.Dir, true)
+	return limaDriver.Stop(ctx)
+}
+
+func unlockAdditionalDisks(inst *limatype.Instance) {
+	for _, d := range inst.AdditionalDisks {
+		diskName := d.Name
+		disk, err := store.InspectDisk(diskName, d.FSType)
+		if err != nil {
+			logrus.Warnf("Disk %#q does not exist", diskName)
+			continue
+		}
+		if err := disk.UnlockForInstance(inst.Dir); err != nil {
+			logrus.Warnf("Failed to unlock disk %#q. To use, run `limactl disk unlock %v`", diskName, diskName)
 		}
 	}
 }

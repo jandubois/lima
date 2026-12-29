@@ -42,7 +42,7 @@ func Restart(ctx context.Context, inst *limatype.Instance, showProgress bool) er
 
 func RestartForcibly(ctx context.Context, inst *limatype.Instance, showProgress bool) error {
 	logrus.Info("Restarting the instance forcibly")
-	StopForcibly(inst)
+	StopForcibly(ctx, inst)
 
 	if registered, err := autostart.IsRegistered(ctx, inst); err != nil && !errors.Is(err, autostart.ErrNotSupported) {
 		return fmt.Errorf("failed to check if the autostart entry for instance %#q is registered: %w", inst.Name, err)

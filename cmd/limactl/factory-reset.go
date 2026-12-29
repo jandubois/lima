@@ -51,7 +51,7 @@ func factoryResetAction(cmd *cobra.Command, args []string) error {
 		return errors.New("instance is protected to prohibit accidental factory-reset (Hint: use `limactl unprotect`)")
 	}
 
-	instance.StopForcibly(inst)
+	instance.StopForcibly(ctx, inst)
 
 	fi, err := os.ReadDir(inst.Dir)
 	if err != nil {

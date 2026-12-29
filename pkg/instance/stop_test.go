@@ -43,7 +43,7 @@ func TestStopForciblyKeepsOtherInstancesDiskLocks(t *testing.T) {
 		inst.AdditionalDisks = append(inst.AdditionalDisks, limatype.Disk{Name: d.name})
 	}
 
-	StopForcibly(inst)
+	StopForcibly(t.Context(), inst)
 
 	for _, d := range disks {
 		disk, err := store.InspectDisk(d.name, nil)

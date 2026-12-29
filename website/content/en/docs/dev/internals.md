@@ -130,7 +130,8 @@ External drivers:
 A disk directory contains the following files:
 
 data disk:
-- `datadisk`: the qcow2 or raw disk that is attached to an instance
+- `datadisk`: the qcow2, raw, or VHDX disk that is attached to an instance
+- `datadisk.vhdx`: hardlink to `datadisk` to pass a `.vhdx` path to `wsl.exe` (WSL2 only)
 
 lock:
 - `in_use_by`: symlink to the instance directory that is using the disk. If Lima can't create a symlink on Windows, `in_use_by` is a regular file that contains the path of that directory.
@@ -218,7 +219,8 @@ The volume label is "cidata", as defined by [cloud-init NoCloud](https://docs.cl
 - `LIMA_CIDATA_MOUNTTYPE`: the type of the Lima mounts ("reverse-sshfs", "9p", ...).
 - `LIMA_CIDATA_DISKS`: the number of additional disks attached to the instance.
 - `LIMA_CIDATA_DISK_%d_NAME`: the name of the N-th additional disk (N=0, 1, ...).
-- `LIMA_CIDATA_DISK_%d_DEVICE`: the guest block device path of the N-th additional disk.
+- `LIMA_CIDATA_DISK_%d_DEVICE`: the guest block device path of the N-th additional disk. Not valid on WSL2, where the device names change; see `LIMA_CIDATA_DISK_%d_ID`.
+- `LIMA_CIDATA_DISK_%d_ID`: the VHDX VirtualDiskId of the N-th additional disk, as 32 lowercase hex digits (WSL2 only). The guest finds the disk by looking for this ID in `/sys/block/sd*/device/vpd_pg83`. The driver sets this variable when it starts the instance, so it is not in `lima.env`.
 - `LIMA_CIDATA_DISK_%d_FORMAT`: set to "true" when the N-th additional disk should be formatted on first boot.
 - `LIMA_CIDATA_DISK_%d_FSTYPE`: the filesystem type to format the N-th additional disk with (e.g. `ext4`).
 - `LIMA_CIDATA_DISK_%d_FSARGS`: extra arguments passed to mkfs for the N-th additional disk (space-separated).

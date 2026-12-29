@@ -4,6 +4,7 @@
 package main
 
 import (
+	"bytes"
 	"io/fs"
 	"os"
 	"path/filepath"
@@ -212,4 +213,25 @@ func newTestDiskUnlockCommand(t *testing.T) *cobra.Command {
 	cmd := &cobra.Command{}
 	cmd.SetContext(t.Context())
 	return cmd
+}
+
+func TestDiskResizeActionRejectsVHDX(t *testing.T) {
+	t.Setenv("LIMA_HOME", t.TempDir())
+	assert.NilError(t, diskCreateAction(newTestDiskCreateCommand(t, "1MiB", "vhdx"), []string{"data"}))
+	diskDir, err := store.DiskDir("data")
+	assert.NilError(t, err)
+	dataDisk := filepath.Join(diskDir, filenames.DataDisk)
+	before, err := os.ReadFile(dataDisk)
+	assert.NilError(t, err)
+
+	// Without qemu-img, a resize sets the length of the file, so a size larger than the file would change it.
+	cmd := &cobra.Command{}
+	cmd.Flags().String("size", "64MiB", "")
+	cmd.SetContext(t.Context())
+	resizeErr := diskResizeAction(cmd, []string{"data"})
+
+	after, err := os.ReadFile(dataDisk)
+	assert.NilError(t, err)
+	assert.Assert(t, bytes.Equal(before, after), "the disk was modified: size %d, was %d", len(after), len(before))
+	assert.ErrorContains(t, resizeErr, "resizing a VHDX disk is not supported")
 }

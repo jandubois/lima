@@ -40,6 +40,19 @@ containerd:
 - Windows installs an OpenSSH client in `C:\Windows\System32\OpenSSH\`, and the WSL2 driver needs no other SSH binaries
 - The SSH server of a custom rootfs must use host keys whose public keys are in `/etc/ssh/ssh_host_*_key.pub`; see [Host key]({{< ref "/docs/usage/ssh#host-key" >}})
 
+### Additional disks
+
+| ⚡ Requirement | Lima >= 2.4 |
+| ------------- | ----------- |
+
+The "wsl2" driver supports [`additionalDisks`]({{< ref "/docs/config/disk" >}}):
+
+- WSL2 cannot attach a `qcow2` or `raw` disk, so Lima converts it to VHDX in place when an instance first starts with it. Lima does not convert the disk back.
+- Lima cannot resize a VHDX disk. Resize a `qcow2` or `raw` disk before the first start, or create a disk of the right size with `limactl disk create NAME --size SIZE --format vhdx`.
+- All WSL2 distros share one kernel, so every running distro can see the device of an attached disk.
+- The rootfs must include `sfdisk`, `blkid`, and `mkfs.<fsType>` (`mkfs.ext4` by default) so that Lima can format the disk.
+- `fsType: swap` is not supported.
+
 ### Known Issues
 - "wsl2" currently doesn't support many of Lima's options. See `knownYamlProperties` in [`wsl_driver_windows.go`](https://github.com/lima-vm/lima/blob/master/pkg/driver/wsl2/wsl_driver_windows.go) for the latest supported options.
 - When running lima using "wsl2", `${LIMA_HOME}/<INSTANCE>/serial.log` will not contain kernel boot logs

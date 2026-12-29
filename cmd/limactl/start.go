@@ -613,7 +613,7 @@ func startAction(cmd *cobra.Command, args []string) error {
 		// process has since been given. Force-stop to clean up the orphaned driver so we can
 		// start fresh.
 		logrus.Warnf("Instance %q has an orphaned driver process; attempting force stop to recover", inst.Name)
-		instance.StopForcibly(inst)
+		instance.StopForcibly(cmd.Context(), inst)
 		inst, err = store.Inspect(cmd.Context(), inst.Name)
 		if err != nil {
 			return err
