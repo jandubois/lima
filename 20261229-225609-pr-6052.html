@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deep Review: 20261229-225609-pr-6052</title>
+  <style>
+code[class*=language-],pre[class*=language-]{color:#ccc;background:0 0;font-family:Consolas,Monaco,'Andale Mono','Ubuntu Mono',monospace;font-size:1em;text-align:left;white-space:pre;word-spacing:normal;word-break:normal;word-wrap:normal;line-height:1.5;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-hyphens:none;-moz-hyphens:none;-ms-hyphens:none;hyphens:none}pre[class*=language-]{padding:1em;margin:.5em 0;overflow:auto}:not(pre)>code[class*=language-],pre[class*=language-]{background:#2d2d2d}:not(pre)>code[class*=language-]{padding:.1em;border-radius:.3em;white-space:normal}.token.block-comment,.token.cdata,.token.comment,.token.doctype,.token.prolog{color:#999}.token.punctuation{color:#ccc}.token.attr-name,.token.deleted,.token.namespace,.token.tag{color:#e2777a}.token.function-name{color:#6196cc}.token.boolean,.token.function,.token.number{color:#f08d49}.token.class-name,.token.constant,.token.property,.token.symbol{color:#f8c555}.token.atrule,.token.builtin,.token.important,.token.keyword,.token.selector{color:#cc99cd}.token.attr-value,.token.char,.token.regex,.token.string,.token.variable{color:#7ec699}.token.entity,.token.operator,.token.url{color:#67cdcc}.token.bold,.token.important{font-weight:700}.token.italic{font-style:italic}.token.entity{cursor:help}.token.inserted{color:green}
+  </style>
+  <style>
+/* Deep Review — canonical stylesheet
+ * Inlined into each generated HTML file by the beautify-review skill.
+ * Edit this file to change the look of all future reviews.
+ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  color: #1f2937;
+  background: #f8f9fb;
+  margin: 0;
+  padding: 2rem 1rem;
+}
+main { max-width: 900px; margin: 0 auto; }
+h1 { font-size: 1.6rem; margin-bottom: 0.5rem; color: #111827; }
+h2 { font-size: 1.35rem; margin-top: 2.5rem; margin-bottom: 1rem; color: #111827; border-bottom: 2px solid #e5e7eb; padding-bottom: 0.4rem; }
+h3 { font-size: 1.1rem; margin-top: 1.5rem; margin-bottom: 0.8rem; }
+hr { border: none; border-top: 2px solid #e5e7eb; margin: 2rem 0; }
+a { color: #2563eb; text-decoration: none; }
+a:hover { text-decoration: underline; }
+code { font-family: "SF Mono", "Fira Code", "Fira Mono", Menlo, Consolas, monospace; font-size: 0.85em; background: #f3f4f6; padding: 0.15em 0.35em; border-radius: 4px; }
+
+/* Code blocks — override Prism defaults */
+pre { margin: 0 !important; border-radius: 0 0 8px 8px !important; }
+pre[class*="language-"] { font-size: 0.78rem; line-height: 1.3; }
+pre code { background: none; padding: 0; }
+
+/* Report metadata table */
+.meta-table { width: 100%; border-collapse: collapse; margin-bottom: 1.5rem; }
+.meta-table td { padding: 0.35rem 0.6rem; border: 1px solid #e5e7eb; vertical-align: top; }
+.meta-table td:first-child { font-weight: 600; width: 140px; background: #f9fafb; white-space: nowrap; }
+
+/* Cards — every section and finding lives in a card */
+.card { border-radius: 10px; padding: 1.2rem 1.4rem; margin-bottom: 1.2rem; }
+.card-neutral { background: #f1f3f5; border: 1px solid #d5d9e0; }
+.card-critical { background: #ffeef0; border: 1px solid #f5c6cb; }
+.card-important { background: #fff0e0; border: 1px solid #f5d9a8; }
+.card-suggestion { background: #f0f6ff; border: 1px solid #c7d9f5; }
+.card-design { background: #f0faf4; border: 1px solid #b7e4c7; }
+
+/* Severity section headings — colored to match their cards */
+.section-critical { color: #9b1c1c; }
+.section-important { color: #92400e; }
+.section-suggestion { color: #1e40af; }
+.section-design { color: #065f46; }
+
+/* Agent attribution pills */
+.pill { display: inline-block; font-size: 0.72rem; font-weight: 600; padding: 0.15em 0.55em; border-radius: 999px; margin-right: 0.3em; vertical-align: middle; letter-spacing: 0.01em; }
+.pill-claude { background: #e9d5ff; color: #6b21a8; }
+.pill-codex { background: #d1fae5; color: #065f46; }
+.pill-gemini { background: #ffe4e6; color: #9f1239; }
+.pill-qwen { background: #fed7aa; color: #9a3412; }
+.pill-gemma { background: #fef9c3; color: #854d0e; }
+.pill-glm { background: #cffafe; color: #155e75; }
+.pill-consolidator { background: #e5e7eb; color: #374151; }
+
+/* Finding titles */
+.finding-title { font-weight: 700; font-size: 1rem; margin-bottom: 0.6rem; line-height: 1.4; }
+.finding-num { font-weight: 800; }
+.pass-tag, .title-note { font-weight: 400; color: #6b7280; }
+
+/* Code file header — dark bar above each source code block.
+ * The filename is a GitHub permalink to the displayed line range.
+ * Text color is light gray (#adbac7) for the bar, green (#7ee787)
+ * for the hyperlink — matching GitHub's dark-mode file header. */
+.code-file-header { background: #2d333b; color: #adbac7; font-family: "SF Mono", "Fira Code", Menlo, Consolas, monospace; font-size: 0.75rem; padding: 0.4rem 0.9rem; border-radius: 8px 8px 0 0; margin-top: 0.8rem; }
+.code-file-header a { color: #7ee787; }
+.code-file-header a:hover { text-decoration: underline; }
+
+/* Line numbers (CSS counters) and line highlighting */
+.code-line { display: block; }
+.code-line::before {
+  content: counter(line);
+  counter-increment: line;
+  display: inline-block;
+  width: 3em;
+  margin-right: 0.8em;
+  padding-right: 0.5em;
+  text-align: right;
+  color: #636e7b;
+  border-right: 1px solid #3d4556;
+  user-select: none;
+}
+.line-hl { background: rgba(255, 199, 0, 0.18); }
+
+/* Pilcrow anchor links — hidden until parent is hovered */
+.pilcrow { color: #d1d5db; text-decoration: none; font-weight: 400; margin-left: 0.4em; opacity: 0; transition: opacity 0.15s; }
+h2:hover .pilcrow, h3:hover .pilcrow, .finding-title:hover .pilcrow { opacity: 1; }
+.pilcrow:hover { color: #6b7280; text-decoration: none; }
+
+/* Tables written directly in a section body. parseTable classes only the
+ * Retro and Summary tables, so every other one arrives unclassed. */
+table:not([class]) { width: 100%; border-collapse: collapse; margin: 0.8rem 0; font-size: 0.9rem; }
+table:not([class]) th, table:not([class]) td { padding: 0.45rem 0.7rem; border: 1px solid #e5e7eb; text-align: left; vertical-align: top; }
+table:not([class]) th { background: #f3f4f6; font-weight: 600; }
+table:not([class]) tr:nth-child(even) { background: #f9fafb; }
+/* A long path or job name offers no break of its own, so one cell can push
+ * the whole page into a horizontal scroll. Let those tokens wrap. */
+table:not([class]) code { overflow-wrap: anywhere; }
+
+/* Collapsible folds, for the bulk detail a report keeps out of the way */
+details { margin: 0.8rem 0; }
+summary { cursor: pointer; font-weight: 600; }
+
+/* Agent retro summary table */
+.retro-table { width: 100%; border-collapse: collapse; margin-top: 0.8rem; font-size: 0.9rem; table-layout: fixed; }
+.retro-table th, .retro-table td { padding: 0.45rem 0.7rem; border: 1px solid #e5e7eb; text-align: left; }
+.retro-table th { background: #f3f4f6; font-weight: 600; }
+.retro-table tr:nth-child(even) { background: #f9fafb; }
+
+/* Supply-chain Summary table — first column gets breathing room,
+ * numeric middle columns center, header keeps its label on one line. */
+.summary-table { width: 100%; border-collapse: collapse; margin: 0.4rem 0 0.8rem; font-size: 0.92rem; }
+.summary-table th, .summary-table td {
+  padding: 0.4rem 0.7rem;
+  border: 1px solid #d5d9e0;
+  vertical-align: top;
+  text-align: left;
+}
+.summary-table th { background: rgba(255, 255, 255, 0.65); font-weight: 600; white-space: nowrap; }
+.summary-table td:first-child { min-width: 11rem; white-space: nowrap; }
+.summary-table th:not(:first-child):not(:last-child),
+.summary-table td:not(:first-child):not(:last-child) { text-align: center; }
+
+/* Lists and paragraphs inside cards */
+.card ul, .card ol { margin: 0.4rem 0; padding-left: 1.5rem; }
+.card li { margin-bottom: 0.3rem; }
+.card p { margin: 0.5rem 0; }
+.card p:first-child { margin-top: 0; }
+
+/* Supply-chain issue rows — used by issueList for bullets that
+ * uniformly start with a `file:line` reference. The location renders
+ * in a dark bar above the description so the eye picks up the path
+ * separately from the prose. */
+.issue-list { margin: 0.6rem 0; }
+.issue-row {
+  margin-bottom: 0.7rem;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 6px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.55);
+}
+.issue-loc {
+  background: #2d333b;
+  color: #adbac7;
+  padding: 0.3rem 0.7rem;
+  font-family: "SF Mono", "Fira Code", Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+}
+.issue-loc a { color: #7ee787; text-decoration: none; }
+.issue-loc a:hover { text-decoration: underline; }
+.issue-loc code { background: none; padding: 0; color: inherit; font-size: 1em; }
+.issue-desc { padding: 0.55rem 0.8rem; }
+.issue-desc code { font-size: 0.85em; }
+
+/* Verdict highlight in metadata table */
+.verdict { font-weight: 700; }
+
+/* GitHub reference tooltips — shown on hover for #N links */
+.gh-tooltip {
+  position: absolute;
+  background: #1f2328;
+  color: #e6edf3;
+  padding: 0.55em 0.75em;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  max-width: 380px;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.28);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+.gh-tooltip-state {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.15em 0.5em;
+  border-radius: 999px;
+  margin-right: 0.4em;
+  vertical-align: baseline;
+  white-space: nowrap;
+}
+.gh-state-open { background: #238636; color: #fff; }
+.gh-state-closed { background: #848d97; color: #fff; }
+.gh-state-merged { background: #8957e5; color: #fff; }
+.gh-tooltip-title { vertical-align: baseline; }
+
+/* Mobile */
+@media (max-width: 640px) {
+  body { padding: 1rem 0.5rem; }
+  .card { padding: 0.9rem 1rem; }
+  pre code { font-size: 0.72rem; }
+}
+
+/* Reproducers and patches, collapsed so a long block keeps the next finding on screen */
+details.fold { margin: 0.8rem 0; border: 1px solid #d0d7de; border-radius: 8px; overflow: hidden; }
+details.fold > summary { cursor: pointer; padding: 0.45rem 0.9rem; font-size: 0.8rem; font-weight: 600; color: #57606a; background: #f6f8fa; user-select: none; }
+details.fold > summary:hover { background: #eef1f4; }
+details.fold[open] > summary { border-bottom: 1px solid #d0d7de; }
+details.fold pre { border-radius: 0 !important; }
+details.fold .code-file-header { margin-top: 0; border-radius: 0; }
+
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Deep Review: 20261229-225609-pr-6052</h1>
+
+    <table class="meta-table">
+      <tr><td>Date</td><td>2026-12-29 22:56</td></tr>
+      <tr><td>Repo</td><td><a href="https://github.com/lima-vm/lima">lima-vm/lima</a></td></tr>
+      <tr><td>Round</td><td>1 (of target)</td></tr>
+      <tr><td>Author</td><td><a href="https://github.com/AkihiroSuda">@AkihiroSuda</a></td></tr>
+      <tr><td>PR</td><td><a href="https://github.com/lima-vm/lima/pull/6052" class="gh-ref" data-title="Add `networkOpts.enabled` to boot a VM without networking" data-state="open" data-type="pr">#6052</a> — Add <code>networkOpts.enabled</code> to boot a VM without networking</td></tr>
+      <tr><td>Branch</td><td><code>no-network</code></td></tr>
+      <tr><td>Commits</td><td><a href="https://github.com/lima-vm/lima/commit/d57e076f"><code>d57e076f</code></a> cidata: krunkit: start sshd-vsock.socket even if already generated<br><a href="https://github.com/lima-vm/lima/commit/84334264"><code>84334264</code></a> Add <code>networkOpts.enabled</code> to boot a VM without networking</td></tr>
+      <tr><td>Review SHA</td><td><a href="https://github.com/lima-vm/lima/commit/84334264328dae0c775d2c924953d45d107f15e5"><code>84334264328dae0c775d2c924953d45d107f15e5</code></a></td></tr>
+      <tr><td>Reviewers</td><td><span class="pill pill-claude">Claude Opus 5.6</span> (effort: high), <span class="pill pill-codex">Codex GPT 6.3 Astra</span> (effort: high), <span class="pill pill-gemini">Gemini 3.1 Pro</span> (effort: default), <span class="pill pill-gemini">Gemini 3.5 Flash</span> (effort: default)</td></tr>
+      <tr><td>Verdict</td><td><span class="verdict">Merge with fixes</span> &mdash; the isolation works on vz and krunkit, but <code>limactl start --network-none</code> on a running instance reports success and leaves the guest online</td></tr>
+      <tr><td>Wall-clock time</td><td><code>27 min 1 s</code></td></tr>
+    </table>
+
+    <hr>
+
+    <hr>
+    <h2 id="executive-summary">Executive Summary <a href="#executive-summary" class="pilcrow">&#182;</a></h2>
+
+    <div class="card card-neutral">
+    <p>The PR lets a Linux guest boot without a network on vz and krunkit, while SSH and port forwarding go over vsock. The isolation held in the guests I booted. One gap undermines it, though. <code>limactl start --network-none</code> on a running instance exits 0 and saves the setting, but the guest stays online. The other findings are a troubleshooting hint that arrives too late, two missing tests, and wrong comments. The branch also needs a rebase.</p>
+    </div>
+    <hr>
+    <h2 id="critical-issues" class="section-critical">Critical Issues <a href="#critical-issues" class="pilcrow">&#182;</a></h2>
+
+    <div class="card card-critical">
+    <p>None.</p>
+    </div>
+    <hr>
+    <h2 id="important-issues" class="section-important">Important Issues <a href="#important-issues" class="pilcrow">&#182;</a></h2>
+
+    <div class="card card-important" data-file="cmd/limactl/start.go">
+      <div class="finding-title" id="I1">
+        <span class="finding-num">I1.</span> <code>start --network-none</code> leaves a running guest online <span class="pill pill-codex">Codex GPT 6.3 Astra</span><a href="#I1" class="pilcrow">&#182;</a>
+      </div>
+      <div class="code-file-header"><a href="https://github.com/lima-vm/lima/blob/84334264328dae0c775d2c924953d45d107f15e5/cmd/limactl/start.go#L398-L410">cmd/limactl/start.go</a></div>
+      <pre data-start="398" data-line="403-405"><code class="language-go">		return nil, saveRejectedYAML(yBytes, err)
+	}
+	if err := limayaml.Validate(inst.Config, true); err != nil {
+		return nil, saveRejectedYAML(yBytes, err)
+	}
+	if err := os.WriteFile(filePath, yBytes, 0o644); err != nil {
+		return nil, err
+	}
+	// Reload
+	return store.Inspect(ctx, inst.Name)
+}
+
+func modifyInPlace(ctx context.Context, st *limatmpl.Template, yq string) error {</code></pre>
+    <p><code>limactl start --network-none</code> is the documented command, and it also accepts an existing instance. When that instance is running, <code>start</code> saves <code>networkOpts.enabled: false</code>, logs that the instance is already running, and exits 0. The guest keeps its network until the next boot, while <code>limactl list</code> reports the setting as disabled. A user who relies on the flag for isolation doesn&#39;t get any sign that it had no effect.</p>
+    <p>The other flags behave this way too, and this code predates the PR. For them, a late change is an inconvenience, but here it leaves an untrusted guest online. <code>limactl edit</code> already refuses a running instance.</p>
+      <details class="fold">
+        <summary>Reproducer</summary>
+      <pre><code class="language-bash"># Save as probe-running.sh; run: bash probe-running.sh
+# Needs a macOS host and a limactl built from this PR (make native) first in PATH. Boots one vz VM named nn.
+set -u
+web() { limactl shell --workdir=/ nn curl -sS -m 10 -o /dev/null -w &#39;guest gets HTTP %{http_code}\n&#39; https://example.com; }
+enabled() { limactl list nn --format &#39;config says enabled={{.Config.NetworkOpts.Enabled}}&#39;; }
+limactl --log-level=error start --tty=false --name=nn --vm-type=vz template:default
+echo &quot;--- start --network-none, VM running&quot;
+limactl start --tty=false --network-none nn; echo &quot;exit=$?&quot;
+enabled; web
+echo &quot;--- restart --network-none&quot;
+limactl --log-level=error restart --network-none nn; echo &quot;exit=$?&quot;
+enabled; web
+limactl --log-level=error delete --force nn</code></pre>
+      <pre><code class="language-text">$ bash probe-running.sh
+--- start --network-none, VM running
+time=&quot;2026-12-29T23:22:22-07:00&quot; level=info msg=&quot;Using the existing instance `nn`&quot;
+time=&quot;2026-12-29T23:22:22-07:00&quot; level=info msg=&quot;The instance `nn` is already running. Run `limactl shell nn` to open the shell.&quot;
+exit=0
+config says enabled=false
+guest gets HTTP 200
+--- restart --network-none
+exit=0
+config says enabled=false
+curl: (6) Could not resolve host: example.com
+guest gets HTTP 000</code></pre>
+      </details>
+    <p>Fix: refuse to change <code>networkOpts.enabled</code> while the instance is running, and point to <code>limactl restart</code>, which applies the flag. The check compares configs, so it covers <code>--set</code> too.</p>
+      <details class="fold">
+        <summary>Patch</summary>
+      <pre><code class="language-diff">diff --git a/cmd/limactl/start.go b/cmd/limactl/start.go
+index a854a273..d9918d1f 100644
+--- a/cmd/limactl/start.go
++++ b/cmd/limactl/start.go
+@@ -389,6 +389,10 @@ func applyYQExpressionToExistingInstance(ctx context.Context, inst *limatype.Ins
+ 	if err := driverutil.ResolveVMType(y); err != nil {
+ 		return nil, err
+ 	}
++	// The config would claim an isolation that the running VM does not have.
++	if inst.Status == limatype.StatusRunning &amp;&amp; limayaml.NetworkEnabled(inst.Config) != limayaml.NetworkEnabled(y) {
++		return nil, fmt.Errorf(&quot;cannot change `networkOpts.enabled` of the running instance %#q (hint: use `limactl restart` with the same flags)&quot;, inst.Name)
++	}
+ 	inst.Config = y
+ 	limaDriver, err := driverutil.CreateConfiguredDriver(ctx, inst, 0)
+ 	if err != nil {
+diff --git a/cmd/limactl/start_test.go b/cmd/limactl/start_test.go
+index f5323200..5a465160 100644
+--- a/cmd/limactl/start_test.go
++++ b/cmd/limactl/start_test.go
+@@ -62,6 +62,23 @@ func TestLoadOrCreateInstance(t *testing.T) {
+ 	}
+ }
+ 
++// The network devices of a running VM cannot be changed, so its config must not claim that they were.
++func TestStartKeepsNetworkOfRunningInstance(t *testing.T) {
++	const yaml = &quot;images: [{location: /}]\n&quot;
++	limaDir := t.TempDir()
++	t.Setenv(&quot;LIMA_HOME&quot;, limaDir)
++	inst := &amp;limatype.Instance{Name: &quot;test&quot;, Dir: filepath.Join(limaDir, &quot;test&quot;), Status: limatype.StatusRunning, Config: &amp;limatype.LimaYAML{}}
++	yamlPath := filepath.Join(inst.Dir, filenames.LimaYAML)
++	assert.NilError(t, os.MkdirAll(inst.Dir, 0o700))
++	assert.NilError(t, os.WriteFile(yamlPath, []byte(yaml), 0o600))
++
++	_, err := applyYQExpressionToExistingInstance(t.Context(), inst, &quot;.networkOpts.enabled = false&quot;)
++	assert.ErrorContains(t, err, &quot;cannot change `networkOpts.enabled` of the running instance&quot;)
++	got, err := os.ReadFile(yamlPath)
++	assert.NilError(t, err)
++	assert.Equal(t, string(got), yaml)
++}
++
+ func newTestStartCommand(t *testing.T) *cobra.Command {
+ 	t.Helper()
+ 	cmd := newStartCommand()</code></pre>
+      </details>
+    </div>
+    <div class="card card-important" data-file="pkg/hostagent/requirements.go">
+      <div class="finding-title" id="I2">
+        <span class="finding-num">I2.</span> The systemd v256 hint arrives after <code>limactl start</code> has given up <span class="pill pill-claude">Claude Opus 5.6</span> <span class="pill pill-codex">Codex GPT 6.3 Astra</span><a href="#I2" class="pilcrow">&#182;</a>
+      </div>
+      <div class="code-file-header"><a href="https://github.com/lima-vm/lima/blob/84334264328dae0c775d2c924953d45d107f15e5/pkg/hostagent/requirements.go#L312-L326">pkg/hostagent/requirements.go</a></div>
+      <pre data-start="312" data-line="317-321"><code class="language-go">}
+
+func (a *HostAgent) essentialRequirements() []requirement {
+	req := make([]requirement, 0)
+	var noNetworkHint string
+	if !limayaml.NetworkEnabled(a.instConfig) {
+		noNetworkHint = `As networking is disabled, SSH needs systemd v256 or later in the guest to listen on vsock.
+To boot a guest without SSH, set the YAML field &quot;ssh.overVsock&quot; to false.
+`
+	}
+	req = append(req,
+		requirement{
+			description: &quot;SSH connection&quot;,
+			script: `#!/bin/sh
+true</code></pre>
+    <p>A guest with an older systemd can&#39;t offer SSH over vsock. The hint for that case is only part of the error returned by <code>waitForRequirements</code>, and the host agent reports that error after all three essential requirements have timed out, about 30 minutes in. <code>limactl start</code> stops watching after 10 minutes.</p>
+    <p>I booted <code>template:ubuntu-24.04</code> on vz with <code>--network-none</code>. After 10 minutes it failed with &quot;did not receive an event with the <code>running</code> status&quot;. The hint was neither in the output nor in <code>ha.stderr.log</code>.</p>
+      <details class="fold">
+        <summary>Reproducer</summary>
+      <pre><code class="language-go">// Save as pkg/hostagent/hint_test.go; run: go test -count=1 -run TestNoNetworkHint ./pkg/hostagent
+package hostagent
+
+import (
+	&quot;bytes&quot;
+	&quot;encoding/json&quot;
+	&quot;strings&quot;
+	&quot;testing&quot;
+	&quot;testing/synctest&quot;
+	&quot;time&quot;
+
+	&quot;github.com/sirupsen/logrus&quot;
+
+	&quot;github.com/lima-vm/lima/v2/pkg/limayaml&quot;
+)
+
+func TestNoNetworkHint(t *testing.T) {
+	y, err := limayaml.Load(t.Context(), []byte(`images: [{location: /}]
+vmType: vz
+mountType: virtiofs
+plain: true
+networkOpts: {enabled: false}
+ssh: {overVsock: true}
+`), &quot;lima.yaml&quot;)
+	if err != nil {
+		t.Fatal(err)
+	}
+	synctest.Test(t, func(t *testing.T) {
+		var log, evs bytes.Buffer
+		defer logrus.SetOutput(logrus.StandardLogger().Out)
+		logrus.SetOutput(&amp;log)
+		a := &amp;HostAgent{
+			instConfig: y,
+			instDir:    t.TempDir(), instSSHAddress: &quot;127.0.0.1&quot;, sshLocalPort: 1, // nothing listens here
+			eventEnc: json.NewEncoder(&amp;evs),
+		}
+		begin := time.Now()
+		done := make(chan error, 1)
+		go func() { done &lt;- a.startHostAgentRoutines(t.Context()) }()
+		time.Sleep(10 * time.Minute) // instance.DefaultWatchHostAgentEventsTimeout
+		shown := strings.Contains(log.String()+evs.String(), &quot;v256&quot;)
+		err := &lt;-done
+		t.Logf(&quot;hint visible to limactl start: %v; in the error returned after %v: %v&quot;,
+			shown, time.Since(begin).Round(time.Second), strings.Contains(err.Error(), &quot;v256&quot;))
+		if !shown {
+			t.Error(&quot;limactl start times out without the hint&quot;)
+		}
+	})
+}</code></pre>
+      <pre><code class="language-text">$ go test -count=1 -v -run TestNoNetworkHint ./pkg/hostagent
+=== RUN   TestNoNetworkHint
+    hint_test.go:43: hint visible to limactl start: false; in the error returned after 29m51s: true
+    hint_test.go:46: limactl start times out without the hint
+--- FAIL: TestNoNetworkHint (0.04s)
+FAIL
+FAIL	github.com/lima-vm/lima/v2/pkg/hostagent	0.360s
+FAIL</code></pre>
+      </details>
+    <p>Fix: log the hint before the wait starts, since <code>limactl start</code> relays the host agent&#39;s log. The patch moves the text there from the requirement.</p>
+      <details class="fold">
+        <summary>Patch</summary>
+      <pre><code class="language-diff">diff --git a/pkg/hostagent/hostagent.go b/pkg/hostagent/hostagent.go
+index 0ac86ba9..ed08adc5 100644
+--- a/pkg/hostagent/hostagent.go
++++ b/pkg/hostagent/hostagent.go
+@@ -694,6 +694,10 @@ func (a *HostAgent) startHostAgentRoutines(ctx context.Context) error {
+ 		// This has to be shorter than instance.DefaultWatchHostAgentEventsTimeout, so that `limactl start`
+ 		// reports the missing guest agent rather than its own timeout.
+ 		guestAgentTimeout = 9 * time.Minute
++	} else if !limayaml.NetworkEnabled(a.instConfig) {
++		// Logged before waiting, as `limactl start` times out before the requirements report their errors.
++		logrus.Info(&quot;Networking is disabled, so SSH needs systemd v256 or later in the guest to listen on vsock. &quot; +
++			&quot;To boot a guest without SSH, set `ssh.overVsock` to false.&quot;)
+ 	}
+ 	totalSteps := len(essentialReqs) + len(optionalReqs) + len(finalReqs)
+ 	if hasGuestAgentDaemon {
+diff --git a/pkg/hostagent/requirements.go b/pkg/hostagent/requirements.go
+index 21475080..30dc2c7f 100644
+--- a/pkg/hostagent/requirements.go
++++ b/pkg/hostagent/requirements.go
+@@ -21,7 +21,6 @@ import (
+ 	&quot;github.com/lima-vm/lima/v2/pkg/driver&quot;
+ 	&quot;github.com/lima-vm/lima/v2/pkg/hostagent/events&quot;
+ 	&quot;github.com/lima-vm/lima/v2/pkg/limatype&quot;
+-	&quot;github.com/lima-vm/lima/v2/pkg/limayaml&quot;
+ 	&quot;github.com/lima-vm/lima/v2/pkg/sshutil&quot;
+ )
+ 
+@@ -313,12 +312,6 @@ type requirement struct {
+ 
+ func (a *HostAgent) essentialRequirements() []requirement {
+ 	req := make([]requirement, 0)
+-	var noNetworkHint string
+-	if !limayaml.NetworkEnabled(a.instConfig) {
+-		noNetworkHint = `As networking is disabled, SSH needs systemd v256 or later in the guest to listen on vsock.
+-To boot a guest without SSH, set the YAML field &quot;ssh.overVsock&quot; to false.
+-`
+-	}
+ 	req = append(req,
+ 		requirement{
+ 			description: &quot;SSH connection&quot;,
+@@ -328,7 +321,7 @@ true
+ 			debugHint: `Failed to SSH into the guest.
+ Make sure that the YAML field &quot;ssh.localPort&quot; is not used by other processes on the host.
+ If any private key under ~/.ssh is protected with a passphrase, you need to have ssh-agent to be running.
+-` + noNetworkHint,
++`,
+ 			noMaster: true,
+ 		})
+ 	startControlMasterReq := requirement{</code></pre>
+      </details>
+    </div>
+    <div class="card card-important" data-file="pkg/hostagent/hostagent.go">
+      <div class="finding-title" id="I3">
+        <span class="finding-num">I3.</span> No test boots a guest without SSH <span class="pill pill-claude">Claude Opus 5.6</span><a href="#I3" class="pilcrow">&#182;</a>
+      </div>
+      <div class="code-file-header"><a href="https://github.com/lima-vm/lima/blob/84334264328dae0c775d2c924953d45d107f15e5/pkg/hostagent/hostagent.go#L687-L697">pkg/hostagent/hostagent.go</a></div>
+      <pre data-start="687" data-line="692"><code class="language-go">	guestAgentTimeout := time.Minute
+	if !sshAvailable {
+		logrus.Warn(&quot;SSH is not available, because networking is disabled and SSH over vsock is not enabled. &quot; +
+			&quot;Everything that depends on SSH is skipped, such as readiness probes, reverse-sshfs mounts, and static port forwards. &quot; +
+			&quot;The boot scripts may be still running when the instance gets ready.&quot;)
+		essentialReqs, optionalReqs, finalReqs = nil, nil, nil
+		// The guest has not booted yet at this point, unlike when the essential requirements were satisfied.
+		// This has to be shorter than instance.DefaultWatchHostAgentEventsTimeout, so that `limactl start`
+		// reports the missing guest agent rather than its own timeout.
+		guestAgentTimeout = 9 * time.Minute
+	}</code></pre>
+    <p>The documentation tells users of older guests to set <code>ssh.overVsock: false</code>. Several branches in <code>startHostAgentRoutines</code> and <code>watchHostAgentEvents</code> implement that mode, but no test boots a guest in it. Without the line above, every such start would wait for an SSH server that nobody can reach, and time out after 10 minutes. The unit tests still pass with the line removed, and <code>vz-no-network.bats</code> never sets <code>overVsock</code>, as the final <code>0</code> in the output shows.</p>
+    <p>The mode itself works. A vz guest with this configuration was ready in 13 seconds.</p>
+      <details class="fold">
+        <summary>Reproducer</summary>
+      <pre><code class="language-bash"># Save as probe-nossh.sh; run from the repository root: bash probe-nossh.sh
+# Makes the hostagent wait for SSH again when SSH is not available, and runs the unit tests.
+set -eu
+f=pkg/hostagent/hostagent.go
+sed -i.bak &#39;s/^\t\tessentialReqs, optionalReqs, finalReqs = nil, nil, nil$//&#39; &quot;$f&quot;
+if cmp -s &quot;$f&quot; &quot;$f.bak&quot;; then echo &quot;mutation did not apply&quot;; exit 1; fi
+go test -count=1 ./pkg/hostagent/... ./pkg/instance/... ./pkg/limayaml/... 2&gt;&amp;1 | grep -v &#39;no test files&#39; || true
+mv &quot;$f.bak&quot; &quot;$f&quot;
+grep -c &#39;overVsock&#39; hack/bats/extras/vz-no-network.bats || true</code></pre>
+      <pre><code class="language-text">$ bash probe-nossh.sh
+ok  	github.com/lima-vm/lima/v2/pkg/hostagent	0.630s
+ok  	github.com/lima-vm/lima/v2/pkg/hostagent/dns	0.213s
+ok  	github.com/lima-vm/lima/v2/pkg/hostagent/events	0.380s
+ok  	github.com/lima-vm/lima/v2/pkg/instance	0.333s
+ok  	github.com/lima-vm/lima/v2/pkg/instance/hostname	0.184s
+ok  	github.com/lima-vm/lima/v2/pkg/limayaml	0.319s
+0</code></pre>
+      </details>
+    <p>Fix: add a case to <code>vz-no-network.bats</code>. It costs one more boot. All 8 cases pass with the patches from this report, and the new one fails with the line removed.</p>
+      <details class="fold">
+        <summary>Patch</summary>
+      <pre><code class="language-diff">diff --git a/hack/bats/extras/vz-no-network.bats b/hack/bats/extras/vz-no-network.bats
+index a9bda134..5eb667f3 100644
+--- a/hack/bats/extras/vz-no-network.bats
++++ b/hack/bats/extras/vz-no-network.bats
+@@ -83,6 +83,14 @@ while True:
+     assert_output &quot;lo&quot;
+ }
+ 
++@test &quot;the VM boots without SSH&quot; {
++    limactl stop &quot;$NAME&quot;
++    limactl edit --tty=false --set &#39;.ssh.overVsock = false&#39; &quot;$NAME&quot;
++    # Waiting for SSH would exceed the timeout.
++    run -0 limactl start --timeout=5m &quot;$NAME&quot; 3&gt;&amp;- 4&gt;&amp;-
++    assert_output --partial &quot;The shell is not available&quot;
++}
++
+ @test &quot;enabled false is rejected with networks&quot; {
+     run -1 limactl start --tty=false --name &quot;$NAME-nw&quot; --vm-type=vz --network=vzNAT \
+         --set &#39;.networkOpts.enabled = false&#39; template:default 3&gt;&amp;- 4&gt;&amp;-</code></pre>
+      </details>
+    </div>
+    <div class="card card-important" data-file="pkg/cidata/template_test.go">
+      <div class="finding-title" id="I4">
+        <span class="finding-num">I4.</span> The <code>sshd-vsock.socket</code> fix has no test <span class="pill pill-codex">Codex GPT 6.3 Astra</span><a href="#I4" class="pilcrow">&#182;</a>
+      </div>
+      <div class="code-file-header"><a href="https://github.com/lima-vm/lima/blob/84334264328dae0c775d2c924953d45d107f15e5/pkg/cidata/template_test.go#L383-L395">pkg/cidata/template_test.go</a></div>
+      <pre data-start="383" data-line="388-390"><code class="language-go">			}
+			config, err := ExecuteTemplateCloudConfig(args)
+			assert.NilError(t, err)
+			var userData cloudinittypes.UserData
+			assert.NilError(t, yaml.Unmarshal(config, &amp;userData))
+			hasCmd := slices.ContainsFunc(userData.BootCmd, func(cmd string) bool {
+				return strings.Contains(cmd, &quot;systemctl start --no-block sshd-vsock.socket&quot;)
+			})
+			assert.Equal(t, hasCmd, tc.want)
+		})
+	}
+}
+</code></pre>
+    <p><a href="https://github.com/lima-vm/lima/commit/d57e076f"><code>d57e076f</code></a> starts the socket when systemd has already generated the unit. The existing test only checks that the <code>systemctl start</code> line is somewhere in the boot command, and the old version had that line too. So the test passes with the fix reverted.</p>
+    <p>A regression would be hard to notice. A networked krunkit guest would fall back to usernet for SSH, and a guest without a network would never become reachable, so <code>limactl start</code> would time out. CI doesn&#39;t run a krunkit guest, so a unit test is the only automatic check available.</p>
+      <details class="fold">
+        <summary>Reproducer</summary>
+      <pre><code class="language-bash"># Save as probe-bootcmd.sh; run from the repository root: bash probe-bootcmd.sh
+# Runs the package&#39;s tests with the boot command from before this PR.
+set -eu
+f=pkg/cidata/cidata.TEMPLATE.d/user-data
+git show ce60afa1:&quot;$f&quot; &gt;&quot;$f&quot;
+git diff --stat -- &quot;$f&quot;
+go test -count=1 ./pkg/cidata
+git checkout --quiet -- &quot;$f&quot;</code></pre>
+      <pre><code class="language-text">$ bash probe-bootcmd.sh
+ pkg/cidata/cidata.TEMPLATE.d/user-data | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
+ok  	github.com/lima-vm/lima/v2/pkg/cidata	0.398s</code></pre>
+      </details>
+    <p>Fix: run the rendered boot command with stubs for <code>systemctl</code> and <code>modprobe</code>, once with the unit present and once without. With the fix reverted, the &quot;already generated&quot; case fails.</p>
+      <details class="fold">
+        <summary>Patch</summary>
+      <pre><code class="language-diff">diff --git a/pkg/cidata/template_test.go b/pkg/cidata/template_test.go
+index eb3a7fef..2f36238e 100644
+--- a/pkg/cidata/template_test.go
++++ b/pkg/cidata/template_test.go
+@@ -6,6 +6,10 @@ package cidata
+ import (
+ 	&quot;fmt&quot;
+ 	&quot;io&quot;
++	&quot;os&quot;
++	&quot;os/exec&quot;
++	&quot;path/filepath&quot;
++	&quot;runtime&quot;
+ 	&quot;slices&quot;
+ 	&quot;strings&quot;
+ 	&quot;testing&quot;
+@@ -393,6 +397,50 @@ func TestTemplateSSHOverVsock(t *testing.T) {
+ 	}
+ }
+ 
++// When systemd is reloaded before the bootcmd, sshd-vsock.socket exists already, but it is not started.
++func TestSSHOverVsockBootCmd(t *testing.T) {
++	if runtime.GOOS == &quot;windows&quot; {
++		t.Skip(&quot;needs a POSIX shell&quot;)
++	}
++	args := &amp;TemplateArgs{
++		Name: &quot;default&quot;, User: &quot;foo&quot;, UID: 501, Home: &quot;/home/foo.guest&quot;, Shell: &quot;/bin/bash&quot;,
++		SSHPubKeys: []string{&quot;ssh-rsa dummy foo@example.com&quot;}, OS: &quot;Linux&quot;, VMType: &quot;krunkit&quot;, SSHOverVsock: true,
++	}
++	config, err := ExecuteTemplateCloudConfig(args)
++	assert.NilError(t, err)
++	var userData cloudinittypes.UserData
++	assert.NilError(t, yaml.Unmarshal(config, &amp;userData))
++	i := slices.IndexFunc(userData.BootCmd, func(cmd string) bool { return strings.Contains(cmd, &quot;sshd-vsock.socket&quot;) })
++	assert.Assert(t, i &gt;= 0)
++
++	const start = &quot;systemctl start --no-block sshd-vsock.socket\n&quot;
++	for name, tc := range map[string]struct {
++		exists bool
++		want   string
++	}{
++		&quot;already generated&quot;: {exists: true, want: start},
++		&quot;not generated&quot;:     {exists: false, want: &quot;systemctl daemon-reload\n&quot; + start},
++	} {
++		t.Run(name, func(t *testing.T) {
++			dir := t.TempDir()
++			generator, socket := filepath.Join(dir, &quot;generator&quot;), filepath.Join(dir, &quot;sshd-vsock.socket&quot;)
++			assert.NilError(t, os.WriteFile(generator, nil, 0o755))
++			if tc.exists {
++				assert.NilError(t, os.WriteFile(socket, nil, 0o644))
++			}
++			script := strings.NewReplacer(
++				&quot;/usr/lib/systemd/system-generators/systemd-ssh-generator&quot;, generator,
++				&quot;/run/systemd/generator/sshd-vsock.socket&quot;, socket,
++			).Replace(userData.BootCmd[i])
++			// The fake daemon-reload generates the socket.
++			stubs := fmt.Sprintf(&quot;modprobe() { :; }\nsystemctl() { echo \&quot;systemctl $*\&quot;; if [ \&quot;$1\&quot; = daemon-reload ]; then : &gt;&#39;%s&#39;; fi; }\n&quot;, socket)
++			out, err := exec.CommandContext(t.Context(), &quot;sh&quot;, &quot;-c&quot;, stubs+script).CombinedOutput()
++			assert.NilError(t, err, string(out))
++			assert.Equal(t, string(out), tc.want)
++		})
++	}
++}
++
+ func TestExecuteTemplateWindowsISO(t *testing.T) {
+ 	testCases := []struct {
+ 		name                        string</code></pre>
+      </details>
+    </div>
+    <div class="card card-important" data-file="pkg/limayaml/defaults.go">
+      <div class="finding-title" id="I5">
+        <span class="finding-num">I5.</span> Comments are wrong about what a disabled network means <span class="pill pill-claude">Claude Opus 5.6</span> <span class="pill pill-codex">Codex GPT 6.3 Astra</span><a href="#I5" class="pilcrow">&#182;</a>
+      </div>
+      <div class="code-file-header"><a href="https://github.com/lima-vm/lima/blob/84334264328dae0c775d2c924953d45d107f15e5/pkg/limayaml/defaults.go#L84-L96">pkg/limayaml/defaults.go</a></div>
+      <pre data-start="84" data-line="89-91"><code class="language-go">
+func HostResolverEnabled(l *limatype.LimaYAML) bool {
+	return l.HostResolver.Enabled == nil || *l.HostResolver.Enabled
+}
+
+// NetworkEnabled returns whether the VM has a network device.
+// A nil value is treated as true, which is the builtin default.
+func NetworkEnabled(l *limatype.LimaYAML) bool {
+	return l.NetworkOpts.Enabled == nil || *l.NetworkOpts.Enabled
+}
+
+// SSHAvailable returns whether the host has a way to reach the guest&#39;s SSH server.
+// Without a network device, that is only vsock. l must have been configured by the driver,</code></pre>
+    <p>On krunkit, <code>NetworkEnabled</code> returns false while the VM does have a network device. That device must stay, because libkrun enables TSI without one and the guest then gets the host&#39;s network. Someone who trusts this comment could remove the device as a leftover. <a href="https://github.com/lima-vm/lima/blob/84334264328dae0c775d2c924953d45d107f15e5/pkg/limayaml/defaults.go#L96"><code>pkg/limayaml/defaults.go:96</code></a> and <a href="https://github.com/lima-vm/lima/blob/84334264328dae0c775d2c924953d45d107f15e5/pkg/limatype/lima_yaml.go#L353"><code>pkg/limatype/lima_yaml.go:353</code></a> say the same. <a href="https://github.com/lima-vm/lima/blob/84334264328dae0c775d2c924953d45d107f15e5/templates/default.yaml#L703"><code>templates/default.yaml:703</code></a> and <a href="https://github.com/lima-vm/lima/blob/84334264328dae0c775d2c924953d45d107f15e5/website/content/en/docs/config/network/user.md#L42"><code>user.md:42</code></a> do too, but correct it further down.</p>
+      <div class="code-file-header"><a href="https://github.com/lima-vm/lima/blob/84334264328dae0c775d2c924953d45d107f15e5/pkg/limayaml/defaults.go#L91-L101">pkg/limayaml/defaults.go</a></div>
+      <pre data-start="91" data-line="96"><code class="language-go">func NetworkEnabled(l *limatype.LimaYAML) bool {
+	return l.NetworkOpts.Enabled == nil || *l.NetworkOpts.Enabled
+}
+
+// SSHAvailable returns whether the host has a way to reach the guest&#39;s SSH server.
+// Without a network device, that is only vsock. l must have been configured by the driver,
+// as the default value of ssh.overVsock depends on it.
+func SSHAvailable(l *limatype.LimaYAML) bool {
+	return NetworkEnabled(l) || (l.SSH.OverVsock != nil &amp;&amp; *l.SSH.OverVsock)
+}
+</code></pre>
+      <div class="code-file-header"><a href="https://github.com/lima-vm/lima/blob/84334264328dae0c775d2c924953d45d107f15e5/pkg/limatype/lima_yaml.go#L348-L358">pkg/limatype/lima_yaml.go</a></div>
+      <pre data-start="348" data-line="353"><code class="language-go">	IPv6    *bool             `yaml:&quot;ipv6,omitempty&quot; json:&quot;ipv6,omitempty&quot; jsonschema:&quot;nullable&quot;`
+	Hosts   map[string]string `yaml:&quot;hosts,omitempty&quot; json:&quot;hosts,omitempty&quot; jsonschema:&quot;nullable&quot;`
+}
+
+type NetworkOpts struct {
+	// Enabled is false for a VM without any network device.
+	Enabled      *bool `yaml:&quot;enabled,omitempty&quot; json:&quot;enabled,omitempty&quot; jsonschema:&quot;nullable&quot;`
+	HostLoopback *bool `yaml:&quot;hostLoopback,omitempty&quot; json:&quot;hostLoopback,omitempty&quot; jsonschema:&quot;nullable&quot;`
+}
+
+type CACertificates struct {</code></pre>
+      <div class="code-file-header"><a href="https://github.com/lima-vm/lima/blob/84334264328dae0c775d2c924953d45d107f15e5/templates/default.yaml#L698-L708">templates/default.yaml</a></div>
+      <pre data-start="698" data-line="703"><code class="language-yaml">#   (the `nested` parameter of the kvm_intel / kvm_amd module) and is exposed to the guest via `-cpu host`.
+# 🟢 Builtin default: false
+nestedVirtualization: null
+
+networkOpts:
+  # When false, the VM is booted without any network device, so the guest cannot reach the host,
+  # the Internet, or other guests.
+  # - Only supported for Linux guests, with `vmType: vz` or `vmType: krunkit`. `networks` must be empty.
+  # - With `vmType: krunkit`, the guest still has a network device, but it is connected to nothing.
+  # - `limactl shell` and everything else that depends on SSH need `ssh.overVsock`, and systemd v256 or later
+  #   in the guest. Otherwise set `ssh.overVsock` to false, to boot without SSH.</code></pre>
+      <div class="code-file-header"><a href="https://github.com/lima-vm/lima/blob/84334264328dae0c775d2c924953d45d107f15e5/website/content/en/docs/config/network/user.md#L37-L47">website/content/en/docs/config/network/user.md</a></div>
+      <pre data-start="37" data-line="42"><code class="language-markdown">## Disabling networking
+
+| ⚡ Requirement | Lima &gt;= 2.4, Linux guest, `vmType: vz` or `vmType: krunkit` |
+|---------------|-------------------------------------------------------------|
+
+To boot a VM without any network device, use the `--network-none` flag:
+
+{{&lt; tabpane text=true &gt;}}
+{{% tab header=&quot;CLI&quot; %}}
+```bash
+limactl start --network-none</code></pre>
+    <p><a href="https://github.com/lima-vm/lima/blob/84334264328dae0c775d2c924953d45d107f15e5/templates/default.yaml#L215"><code>templates/default.yaml:215</code></a> is also out of date. It says that <code>containerd.user</code> defaults to true for Linux x86_64 and aarch64 guests, but the default is now false without a network.</p>
+      <div class="code-file-header"><a href="https://github.com/lima-vm/lima/blob/84334264328dae0c775d2c924953d45d107f15e5/templates/default.yaml#L210-L220">templates/default.yaml</a></div>
+      <pre data-start="210" data-line="215"><code class="language-yaml">  # Note that `nerdctl.lima` only works in rootless mode; you have to use `lima sudo nerdctl ...`
+  # to use rootful containerd with nerdctl.
+  # 🟢 Builtin default: false
+  system: null
+  # Enable user-scoped (aka rootless) containerd and its dependencies
+  # 🟢 Builtin default: true for Linux x86_64 and aarch64 guests, false otherwise
+  user: null
+#  # Override containerd archive
+#  # 🟢 Builtin default: hard-coded URL with hard-coded digest (see the output of `limactl info | jq .defaultTemplate.containerd.archives`)
+#  archives:
+#  - location: &quot;~/Downloads/nerdctl-full-X.Y.Z-linux-amd64.tar.gz&quot;</code></pre>
+      <details class="fold">
+        <summary>Reproducer</summary>
+      <pre><code class="language-go">// Save as pkg/driver/krunkit/doc_test.go on an Apple silicon Mac; run: go test -count=1 -v -run TestNetworkEnabledDoc ./pkg/driver/krunkit
+package krunkit
+
+import (
+	&quot;strings&quot;
+	&quot;testing&quot;
+
+	&quot;github.com/lima-vm/lima/v2/pkg/limatype&quot;
+	&quot;github.com/lima-vm/lima/v2/pkg/limayaml&quot;
+)
+
+func TestNetworkEnabledDoc(t *testing.T) {
+	y, err := limayaml.Load(t.Context(), []byte(&quot;images: [{location: /}]\nvmType: krunkit\nmountType: virtiofs\nnetworkOpts: {enabled: false}\n&quot;), &quot;lima.yaml&quot;)
+	if err != nil {
+		t.Fatal(err)
+	}
+	cmd, err := Cmdline(&amp;limatype.Instance{Dir: t.TempDir(), Config: y})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, arg := range cmd.Args {
+		if strings.HasPrefix(arg, &quot;virtio-net&quot;) {
+			t.Errorf(&quot;NetworkEnabled=%v, but krunkit gets the network device %q&quot;, limayaml.NetworkEnabled(y), arg)
+		}
+	}
+}</code></pre>
+      <pre><code class="language-text">$ go test -count=1 -v -run TestNetworkEnabledDoc ./pkg/driver/krunkit
+=== RUN   TestNetworkEnabledDoc
+    doc_test.go:23: NetworkEnabled=false, but krunkit gets the network device &quot;virtio-net,type=unixgram,fd=3,mac=52:55:55:82:18:bc&quot;
+--- FAIL: TestNetworkEnabledDoc (0.01s)
+FAIL
+FAIL	github.com/lima-vm/lima/v2/pkg/driver/krunkit	0.365s
+FAIL</code></pre>
+      </details>
+    <p>Fix: describe the connection instead of the device, and add the exception to the <code>containerd.user</code> default.</p>
+      <details class="fold">
+        <summary>Patch</summary>
+      <pre><code class="language-diff">diff --git a/pkg/limatype/lima_yaml.go b/pkg/limatype/lima_yaml.go
+index b2a2fba9..ad662aa8 100644
+--- a/pkg/limatype/lima_yaml.go
++++ b/pkg/limatype/lima_yaml.go
+@@ -350,7 +350,7 @@ type HostResolver struct {
+ }
+ 
+ type NetworkOpts struct {
+-	// Enabled is false for a VM without any network device.
++	// Enabled is false for a VM that is not connected to any network.
+ 	Enabled      *bool `yaml:&quot;enabled,omitempty&quot; json:&quot;enabled,omitempty&quot; jsonschema:&quot;nullable&quot;`
+ 	HostLoopback *bool `yaml:&quot;hostLoopback,omitempty&quot; json:&quot;hostLoopback,omitempty&quot; jsonschema:&quot;nullable&quot;`
+ }
+diff --git a/pkg/limayaml/defaults.go b/pkg/limayaml/defaults.go
+index b33966e4..b779d629 100644
+--- a/pkg/limayaml/defaults.go
++++ b/pkg/limayaml/defaults.go
+@@ -86,14 +86,15 @@ func HostResolverEnabled(l *limatype.LimaYAML) bool {
+ 	return l.HostResolver.Enabled == nil || *l.HostResolver.Enabled
+ }
+ 
+-// NetworkEnabled returns whether the VM has a network device.
++// NetworkEnabled returns whether the VM is connected to a network.
++// A VM without a network may still have a disconnected network device (krunkit).
+ // A nil value is treated as true, which is the builtin default.
+ func NetworkEnabled(l *limatype.LimaYAML) bool {
+ 	return l.NetworkOpts.Enabled == nil || *l.NetworkOpts.Enabled
+ }
+ 
+ // SSHAvailable returns whether the host has a way to reach the guest&#39;s SSH server.
+-// Without a network device, that is only vsock. l must have been configured by the driver,
++// Without a network, that is only vsock. l must have been configured by the driver,
+ // as the default value of ssh.overVsock depends on it.
+ func SSHAvailable(l *limatype.LimaYAML) bool {
+ 	return NetworkEnabled(l) || (l.SSH.OverVsock != nil &amp;&amp; *l.SSH.OverVsock)
+diff --git a/templates/default.yaml b/templates/default.yaml
+index 0c741c75..d9884fd2 100644
+--- a/templates/default.yaml
++++ b/templates/default.yaml
+@@ -212,7 +212,7 @@ containerd:
+   # 🟢 Builtin default: false
+   system: null
+   # Enable user-scoped (aka rootless) containerd and its dependencies
+-  # 🟢 Builtin default: true for Linux x86_64 and aarch64 guests, false otherwise
++  # 🟢 Builtin default: true for Linux x86_64 and aarch64 guests unless `networkOpts.enabled` is false, false otherwise
+   user: null
+ #  # Override containerd archive
+ #  # 🟢 Builtin default: hard-coded URL with hard-coded digest (see the output of `limactl info | jq .defaultTemplate.containerd.archives`)
+@@ -700,7 +700,7 @@ plain: null
+ nestedVirtualization: null
+ 
+ networkOpts:
+-  # When false, the VM is booted without any network device, so the guest cannot reach the host,
++  # When false, the VM is not connected to any network, so the guest cannot reach the host,
+   # the Internet, or other guests.
+   # - Only supported for Linux guests, with `vmType: vz` or `vmType: krunkit`. `networks` must be empty.
+   # - With `vmType: krunkit`, the guest still has a network device, but it is connected to nothing.
+diff --git a/website/content/en/docs/config/network/user.md b/website/content/en/docs/config/network/user.md
+index 2aa7dc3b..c7df7101 100644
+--- a/website/content/en/docs/config/network/user.md
++++ b/website/content/en/docs/config/network/user.md
+@@ -39,7 +39,7 @@ A proxy on the host&#39;s loopback (for example `http_proxy=http://127.0.0.1:3128`),
+ | ⚡ Requirement | Lima &gt;= 2.4, Linux guest, `vmType: vz` or `vmType: krunkit` |
+ |---------------|-------------------------------------------------------------|
+ 
+-To boot a VM without any network device, use the `--network-none` flag:
++To boot a VM without a network, use the `--network-none` flag:
+ 
+ {{&lt; tabpane text=true &gt;}}
+ {{% tab header=&quot;CLI&quot; %}}</code></pre>
+      </details>
+    </div>
+    <hr>
+    <h2 id="suggestions" class="section-suggestion">Suggestions <a href="#suggestions" class="pilcrow">&#182;</a></h2>
+
+    <div class="card card-suggestion" data-file="pkg/limayaml/defaults.go">
+      <div class="finding-title" id="S1">
+        <span class="finding-num">S1.</span> Default networks make <code>--network-none</code> unusable <span class="pill pill-gemini">Gemini 3.5 Flash</span><a href="#S1" class="pilcrow">&#182;</a>
+      </div>
+      <div class="code-file-header"><a href="https://github.com/lima-vm/lima/blob/84334264328dae0c775d2c924953d45d107f15e5/pkg/limayaml/defaults.go#L490-L500">pkg/limayaml/defaults.go</a></div>
+      <pre data-start="490" data-line="495"><code class="language-go">		FillCopyToHostDefaults(&amp;y.CopyToHost[i], instDir, y.User, y.Param)
+	}
+
+	networks := make([]limatype.Network, 0, len(d.Networks)+len(y.Networks)+len(o.Networks))
+	iface := make(map[string]int)
+	for _, nw := range slices.Concat(d.Networks, y.Networks, o.Networks) {
+		if i, ok := iface[nw.Interface]; ok {
+			if nw.Socket != &quot;&quot; {
+				networks[i].Socket = nw.Socket
+				networks[i].Lima = &quot;&quot;
+			}</code></pre>
+    <p>With a <code>networks</code> entry in <code>_config/default.yaml</code>, every <code>limactl create --network-none</code> fails with &quot;field <code>networks</code> must be empty when field <code>networkOpts.enabled</code> is false&quot;. Adding <code>--set &#39;.networks=[]&#39;</code> doesn&#39;t help, because the defaults are merged in later. The error doesn&#39;t say where the entry came from, and the only way out is to edit the global file.</p>
+    <p><code>--network-none</code> also fails for a template that has its own <code>networks</code>. There the error points at the right file, and <code>--set</code> works.</p>
+    <p>Fix: leave out <code>d.Networks</code> when <code>NetworkEnabled(y)</code> is false. The tests in <code>pkg/limayaml</code> pass with that change.</p>
+    </div>
+    <div class="card card-suggestion" data-file="website/content/en/docs/config/network/user.md">
+      <div class="finding-title" id="S2">
+        <span class="finding-num">S2.</span> Lima 2.3 ignores the setting and connects the guest <span class="pill pill-codex">Codex GPT 6.3 Astra</span><a href="#S2" class="pilcrow">&#182;</a>
+      </div>
+      <div class="code-file-header"><a href="https://github.com/lima-vm/lima/blob/84334264328dae0c775d2c924953d45d107f15e5/website/content/en/docs/config/network/user.md#L47-L58">website/content/en/docs/config/network/user.md</a></div>
+      <pre data-start="47" data-line="52-53"><code class="language-yaml">limactl start --network-none
+```
+{{% /tab %}}
+{{% tab header=&quot;YAML&quot; %}}
+```yaml
+networkOpts:
+  enabled: false
+```
+{{% /tab %}}
+{{&lt; /tabpane &gt;}}
+
+The guest can then reach neither the host, the Internet, nor other guests.</code></pre>
+    <p>I ran <code>limactl validate</code> from v2.3.2 on a file with this setting. It warned about an unknown field and accepted the file, so a guest started from it would have a network. With <code>minimumLimaVersion: 2.4.0</code>, v2.3.2 rejects the file. This matters for a template that is shared with someone on an older release.</p>
+    <p>Fix: add <code>minimumLimaVersion: 2.4.0</code> to the YAML example, with a sentence that says why.</p>
+    </div>
+    <div class="card card-suggestion" data-file="pkg/hostagent/hostagent.go">
+      <div class="finding-title" id="S3">
+        <span class="finding-num">S3.</span> An SSH port is reported when SSH is not available <span class="pill pill-codex">Codex GPT 6.3 Astra</span><a href="#S3" class="pilcrow">&#182;</a>
+      </div>
+      <div class="code-file-header"><a href="https://github.com/lima-vm/lima/blob/84334264328dae0c775d2c924953d45d107f15e5/pkg/hostagent/hostagent.go#L545-L557">pkg/hostagent/hostagent.go</a></div>
+      <pre data-start="545" data-line="550-552"><code class="language-go">	}
+	return a.startRoutinesAndWait(ctx, errCh)
+}
+
+func (a *HostAgent) startRoutinesAndWait(ctx context.Context, errCh &lt;-chan error) error {
+	stBase := events.Status{
+		SSHLocalPort: a.sshLocalPort,
+	}
+	stBooting := stBase
+	a.emitEvent(ctx, events.Event{Status: stBooting})
+	ctxHA, cancelHA := context.WithCancel(ctx)
+	go func() {
+		stRunning := stBase</code></pre>
+    <p>With <code>ssh.overVsock: false</code>, nothing listens on the port, but <code>limactl start</code> still prints &quot;SSH Local Port&quot;, <code>limactl list</code> shows the address, and <code>limactl watch</code> prints &quot;ssh available on port&quot;. In my test, <code>limactl shell</code> then failed with &quot;Connection refused&quot;.</p>
+    <p>Fix: leave the port out of the events and of <code>Info</code> when <code>SSHAvailable</code> is false. <code>store.Inspect</code> falls back to the port in <code>ssh.config</code>, so <code>limactl list</code> needs the same check.</p>
+    </div>
+    <div class="card card-suggestion" data-file="pkg/driver/krunkit/krunkit_darwin_arm64.go">
+      <div class="finding-title" id="S4">
+        <span class="finding-num">S4.</span> An empty datagram stops the discard loop <span class="pill pill-claude">Claude Opus 5.6</span><a href="#S4" class="pilcrow">&#182;</a>
+      </div>
+      <div class="code-file-header"><a href="https://github.com/lima-vm/lima/blob/84334264328dae0c775d2c924953d45d107f15e5/pkg/driver/krunkit/krunkit_darwin_arm64.go#L155-L165">pkg/driver/krunkit/krunkit_darwin_arm64.go</a></div>
+      <pre data-start="155" data-line="160"><code class="language-go">	peer := os.NewFile(uintptr(fds[1]), &quot;discard-peer&quot;)
+	done := make(chan struct{})
+	go func() {
+		defer close(done)
+		// Keep reading, as libkrun retries forever when the socket buffer is full.
+		_, err := io.Copy(io.Discard, peer)
+		logrus.WithError(err).Debug(&quot;Stopped discarding the packets from the guest&quot;)
+	}()
+	return f, func() {
+		_ = f.Close()
+		_ = peer.Close()</code></pre>
+    <p><code>os.File.Read</code> returns <code>io.EOF</code> for an empty datagram, so <code>io.Copy</code> ends and the socket fills up. In a probe, 334 of 500 write attempts succeeded, but only 2 of 500 did after one empty datagram. libkrun 1.19.0 passes on whatever follows the virtio header, even if that is nothing. As far as I can tell, only a modified guest kernel would send such a frame, and it would mostly harm its own unconnected device.</p>
+    <p>Fix: read in a loop that ignores <code>io.EOF</code> and ends on any other error.</p>
+    </div>
+    <div class="card card-suggestion" data-file="pkg/driver/krunkit/krunkit_driver_darwin_arm64_test.go">
+      <div class="finding-title" id="S5">
+        <span class="finding-num">S5.</span> <code>TestDiscardSocket</code> passes without the discard loop <span class="pill pill-codex">Codex GPT 6.3 Astra</span><a href="#S5" class="pilcrow">&#182;</a>
+      </div>
+      <div class="code-file-header"><a href="https://github.com/lima-vm/lima/blob/84334264328dae0c775d2c924953d45d107f15e5/pkg/driver/krunkit/krunkit_driver_darwin_arm64_test.go#L41-L57">pkg/driver/krunkit/krunkit_driver_darwin_arm64_test.go</a></div>
+      <pre data-start="41" data-line="46-52"><code class="language-go">func TestDiscardSocket(t *testing.T) {
+	f, closeAll, err := newDiscardSocket()
+	assert.NilError(t, err)
+	// Far more than what fits in the socket buffer.
+	frame := make([]byte, 1514)
+	for range 10000 {
+		_, err := f.Write(frame)
+		if errors.Is(err, syscall.ENOBUFS) {
+			time.Sleep(time.Millisecond)
+			continue
+		}
+		assert.NilError(t, err)
+	}
+
+	closed := make(chan struct{})
+	go func() {
+		// Waits for the goroutine that reads the socket.</code></pre>
+    <p>Each <code>ENOBUFS</code> uses up one of the 10000 iterations, so the test never requires a frame to be drained. It still passes after I replace the <code>io.Copy</code> call with a no-op.</p>
+    <p>Fix: count only successful writes, and give the loop a 10-second deadline. That version passes on the current code and stops after 2 frames without the loop.</p>
+    </div>
+    <div class="card card-suggestion" data-file="pkg/driver/vz/vsock_forwarder.go">
+      <div class="finding-title" id="S6">
+        <span class="finding-num">S6.</span> Failed vsock dials are now hidden for networked guests too <span class="pill pill-claude">Claude Opus 5.6</span><a href="#S6" class="pilcrow">&#182;</a>
+      </div>
+      <div class="code-file-header"><a href="https://github.com/lima-vm/lima/blob/84334264328dae0c775d2c924953d45d107f15e5/pkg/driver/vz/vsock_forwarder.go#L60-L74">pkg/driver/vz/vsock_forwarder.go</a></div>
+      <pre data-start="60" data-line="65-69"><code class="language-go">			if err != nil {
+				return nil, err
+			}
+			return closeWriteConn{conn}, nil
+		},
+		OnDialError: func(src net.Conn, err error) {
+			// Expected while the guest is booting without a network device.
+			logrus.WithError(err).Debug(&quot;Failed to dial the vsock port&quot;)
+			_ = src.Close()
+		},
+	}
+}
+
+// closeWriteConn closes the whole connection on CloseWrite.
+//</code></pre>
+    <p>Guests with a network use the same proxy. Until now, tcpproxy logged each failed dial to the host agent&#39;s stderr. Now the failure shows only with <code>--debug</code>. If the guest&#39;s vsock listener stops working later, <code>limactl shell</code> disconnects and the log doesn&#39;t say why. <a href="https://github.com/lima-vm/lima/blob/84334264328dae0c775d2c924953d45d107f15e5/pkg/driver/krunkit/krunkit_darwin_arm64.go#L329-L333"><code>pkg/driver/krunkit/krunkit_darwin_arm64.go:329-333</code></a> has the same handler.</p>
+      <div class="code-file-header"><a href="https://github.com/lima-vm/lima/blob/84334264328dae0c775d2c924953d45d107f15e5/pkg/driver/krunkit/krunkit_darwin_arm64.go#L324-L338">pkg/driver/krunkit/krunkit_darwin_arm64.go</a></div>
+      <pre data-start="324" data-line="329-333"><code class="language-go">			p := tcpproxy.DialProxy{
+				DialContext: func(ctx context.Context, _, _ string) (net.Conn, error) {
+					var d net.Dialer
+					return d.DialContext(ctx, &quot;unix&quot;, unixSockPath)
+				},
+				OnDialError: func(src net.Conn, err error) {
+					// Expected while krunkit is starting without a network.
+					logrus.WithError(err).Debug(&quot;Failed to dial the vsock port&quot;)
+					_ = src.Close()
+				},
+			}
+			p.HandleConn(conn)
+		})
+		if err != nil {
+			logrus.WithError(err).Errorf(&quot;Stopped krunkit vsock forwarder: %s -&gt; %s&quot;, hostAddress, unixSockPath)</code></pre>
+    <p>Fix: log at debug level only while networking is disabled, and at warning level otherwise.</p>
+    </div>
+    <div class="card card-suggestion" data-file="website/content/en/docs/config/network/user.md">
+      <div class="finding-title" id="S7">
+        <span class="finding-num">S7.</span> The documentation doesn&#39;t mention the remaining ways to reach the host <span class="pill pill-claude">Claude Opus 5.6</span> <span class="pill pill-consolidator">Consolidator</span><a href="#S7" class="pilcrow">&#182;</a>
+      </div>
+      <div class="code-file-header"><a href="https://github.com/lima-vm/lima/blob/84334264328dae0c775d2c924953d45d107f15e5/website/content/en/docs/config/network/user.md#L53-L63">website/content/en/docs/config/network/user.md</a></div>
+      <pre data-start="53" data-line="58"><code class="language-markdown">  enabled: false
+```
+{{% /tab %}}
+{{&lt; /tabpane &gt;}}
+
+The guest can then reach neither the host, the Internet, nor other guests.
+
+`limactl shell` keeps working when [SSH over AF_VSOCK]({{&lt; ref &quot;/docs/config/port#ssh-over-af_vsock&quot; &gt;}}) is available, i.e., with systemd v256 or later in the guest (e.g. Ubuntu 24.10+).
+Port forwarding from the host to the guest keeps working too, as it does not need a network device either.
+
+SSH is not available when `ssh.overVsock` is `false`.</code></pre>
+    <p>The default template still mounts the home directory. The mount is read-only, but on krunkit the guest can remount it writable, as Lima warns at startup. A <code>portForwards</code> rule with <code>reverse: true</code> still exposes a host socket, and so does <code>ssh.forwardAgent</code>. The author confirmed that reverse forwards are intentional. The author of discussion 6048 asked which other host-guest channels to disable, and wants no writable host filesystem shares. Readers with the same goal need to know about these.</p>
+    <p>Fix: add a caveat that names mounts, reverse socket forwards and <code>ssh.forwardAgent</code>.</p>
+    </div>
+    <div class="card card-suggestion" data-file="templates/default.yaml">
+      <div class="finding-title" id="S8">
+        <span class="finding-num">S8.</span> The template comment lacks the version and external drivers <span class="pill pill-gemini">Gemini 3.5 Flash</span><a href="#S8" class="pilcrow">&#182;</a>
+      </div>
+      <div class="code-file-header"><a href="https://github.com/lima-vm/lima/blob/84334264328dae0c775d2c924953d45d107f15e5/templates/default.yaml#L700-L710">templates/default.yaml</a></div>
+      <pre data-start="700" data-line="705"><code class="language-yaml">nestedVirtualization: null
+
+networkOpts:
+  # When false, the VM is booted without any network device, so the guest cannot reach the host,
+  # the Internet, or other guests.
+  # - Only supported for Linux guests, with `vmType: vz` or `vmType: krunkit`. `networks` must be empty.
+  # - With `vmType: krunkit`, the guest still has a network device, but it is connected to nothing.
+  # - `limactl shell` and everything else that depends on SSH need `ssh.overVsock`, and systemd v256 or later
+  #   in the guest. Otherwise set `ssh.overVsock` to false, to boot without SSH.
+  # - Port forwarding from the host to the guest keeps working.
+  # - Packages cannot be installed on boot. `containerd.user` defaults to false for this reason.</code></pre>
+    <p>External drivers that report <code>noNetwork</code> are supported as well. The neighbouring <code>hostLoopback</code> entry also says since which version it exists, and this one doesn&#39;t.</p>
+    <p>Fix: mention both, for example with &quot;available since Lima v2.4&quot; after the builtin default.</p>
+    </div>
+    <hr>
+    <h2 id="design-observations" class="section-design">Design Observations <a href="#design-observations" class="pilcrow">&#182;</a></h2>
+
+    <div class="card card-design">
+    <h3 id="concerns">Concerns <a href="#concerns" class="pilcrow">&#182;</a></h3>
+    <ul>
+      <li><strong>Four places enforce one rule</strong> (in-scope) <span class="pill pill-claude">Claude Opus 5.6</span>. The comment on <code>DriverFeatures.NoNetwork</code> says that Lima refuses a driver that doesn&#39;t report it, but only the external driver client checks. qemu, wsl2 and hcs each have their own rejection. A new built-in driver without one would connect the guest and not say so. A shared check before <code>Validate</code> could cover all drivers and replace <code>DriverClient.networkDisabled</code>.</li>
+    </ul>
+    <h3 id="strengths">Strengths <a href="#strengths" class="pilcrow">&#182;</a></h3>
+    <ul>
+      <li><strong>The external driver check fails closed</strong> <span class="pill pill-claude">Claude Opus 5.6</span> <span class="pill pill-codex">Codex GPT 6.3 Astra</span> <span class="pill pill-gemini">Gemini 3.5 Flash</span>. An older driver, or a failed <code>Info</code> call, leads to a rejection before boot, and an unsupported instance can still be deleted.</li>
+      <li><strong>krunkit gets an unconnected NIC</strong> <span class="pill pill-claude">Claude Opus 5.6</span> <span class="pill pill-gemini">Gemini 3.1 Pro</span> <span class="pill pill-gemini">Gemini 3.5 Flash</span>. This keeps TSI off, and the comment at the site explains why.</li>
+      <li><em></em><code>InspectStatus</code> keeps the host&#39;s config<em></em> <span class="pill pill-claude">Claude Opus 5.6</span> <span class="pill pill-codex">Codex GPT 6.3 Astra</span> <span class="pill pill-gemini">Gemini 3.1 Pro</span>. An older driver&#39;s response can&#39;t drop the setting.</li>
+    </ul>
+    </div>
+    <hr>
+    <h2 id="testing-assessment">Testing Assessment <a href="#testing-assessment" class="pilcrow">&#182;</a></h2>
+
+    <div class="card card-neutral">
+    <p>I3 and I4 are required, and so is the test in I1&#39;s patch. S5 is optional.</p>
+    <p><strong>CI</strong> is green at the reviewed head. All 7 cases of <code>vz-no-network.bats</code> passed there with an Ubuntu 26.10 guest. CI doesn&#39;t run any krunkit guest, and it type-checks krunkit&#39;s unit tests without running them.</p>
+    <p><strong>Guests that I booted</strong> on macOS arm64 from the reviewed head:</p>
+    <ul>
+      <li><strong>krunkit, no network</strong>: ready in 13 seconds, with SSH over vsock. The guest had only <code>lo</code> and a link-local <code>eth0</code>. After root added a default route, a connection to 1.1.1.1 got &quot;No route to host&quot;. I couldn&#39;t test TSI from the guest, because my probe already failed with &quot;No route to host&quot; on its first datagram. In the source of libkrun 1.19.0, which krunkit 1.3.2 uses here, TSI is off whenever the VM has a network device.</li>
+      <li><strong>krunkit with a network</strong>: the first boot used the vsock forwarder, as <a href="https://github.com/lima-vm/lima/commit/d57e076f"><code>d57e076f</code></a> intends.</li>
+      <li><strong>vz</strong>: the runs described in I1, I2 and I3.</li>
+    </ul>
+    <p><em></em>Merge with <code>master</code><em></em> (23ed7f66): <code>pkg/limayaml/validate_test.go</code> conflicts, because both sides append a test. With both tests kept, the tree builds, and the tests of the changed packages pass.</p>
+    <p>The patches in this report apply one after another. With all of them, <code>golangci-lint</code> is clean on the changed packages, and <code>go test ./cmd/... ./pkg/...</code> passes.</p>
+    </div>
+    <hr>
+    <h2 id="documentation-assessment">Documentation Assessment <a href="#documentation-assessment" class="pilcrow">&#182;</a></h2>
+
+    <div class="card card-neutral">
+    <p><code>user.md</code>, <code>drivers.md</code> and <code>internals.md</code> cover the feature, its requirements, and the empty <code>LIMA_CIDATA_SLIRP_*</code> values. I5, S2, S7 and S8 list the corrections.</p>
+    </div>
+    <hr>
+    <h2 id="commit-structure">Commit Structure <a href="#commit-structure" class="pilcrow">&#182;</a></h2>
+
+    <div class="card card-neutral">
+    <p><a href="https://github.com/lima-vm/lima/commit/d57e076f"><code>d57e076f</code></a> also fixes SSH over vsock for networked krunkit guests, and the PR description doesn&#39;t mention it. One sentence would do. The description also lacks the paragraph about external drivers that the commit message has. <code>Closes <a href="https://github.com/lima-vm/lima/issues/6048" class="gh-ref">#6048</a></code> names a discussion, so the merge won&#39;t close it.</p>
+    </div>
+    <hr>
+    <h2 id="acknowledged-limitations">Acknowledged Limitations <a href="#acknowledged-limitations" class="pilcrow">&#182;</a></h2>
+
+    <div class="card card-neutral">
+    <ul>
+      <li><strong>Boot delay without netplan</strong>: <code>systemd-networkd-wait-online</code> holds up the boot for about 2 minutes on images such as Amazon Linux 2027. The author declared this out of scope. Do not suggest masking the unit in <code>bootcmd</code> again. cloud-init runs <code>bootcmd</code> after that wait, and a persistent mask would stay in place once networking is enabled again.</li>
+      <li><strong>Ansible provisioning without SSH</strong> still runs and fails. The author declared it out of scope, because it needs an explicit <code>ssh.overVsock: false</code>.</li>
+      <li><strong>Reverse socket forwards</strong> stay available by design. S7 asks only for documentation.</li>
+      <li><strong>The krunkit NIC name</strong>: the author checked on ten images that it stays <code>eth0</code>.</li>
+      <li><strong>krunkit</strong> doesn&#39;t have a CI job yet.</li>
+    </ul>
+    </div>
+    <hr>
+    <h2 id="agent-performance-retro">Agent Performance Retro <a href="#agent-performance-retro" class="pilcrow">&#182;</a></h2>
+
+    <div class="card card-neutral">
+    <h3 id="claude-opus-5-6"><span class="pill pill-claude">Claude Opus 5.6</span> <a href="#claude-opus-5-6" class="pilcrow">&#182;</a></h3>
+    <p>Claude was the only one to notice that the SSH-less mode has no boot test, and it named the exact line whose removal would go unnoticed. It also found the empty datagram problem and the hidden dial failures. It looked at the flag&#39;s code without asking what happens on a running instance. It marked <code>template_test.go</code> as clean, although the test there can&#39;t detect a revert of the PR&#39;s first commit. It rated the wrong doc comments as Important, which matches the final severity.</p>
+    <h3 id="codex-gpt-6-3-astra"><span class="pill pill-codex">Codex GPT 6.3 Astra</span> <a href="#codex-gpt-6-3-astra" class="pilcrow">&#182;</a></h3>
+    <p>Codex found the most serious problem, the running instance, by following the flag from its yq expression into <code>start</code>. It correctly marked the live effect as unproven. It was also alone in noticing that the socket fix has no real test and that <code>TestDiscardSocket</code> can&#39;t fail. It rated the older-Lima and SSH port findings as Important, which overstates them, and the comment errors as Suggestions, which understates them.</p>
+    <h3 id="gemini-3-1-pro"><span class="pill pill-gemini">Gemini 3.1 Pro</span> <a href="#gemini-3-1-pro" class="pilcrow">&#182;</a></h3>
+    <p>Gemini Pro repeated one point that the author had already declined, with a fix that wouldn&#39;t work. It also described reverse forwards as going over gRPC, but they use SSH. It broke the prompt&#39;s ban on starting VMs. It wrapped <code>limactl start</code> in a Go program and ran it several times. Every attempt failed before creating an instance, and the tool policy blocked a later direct call. The user&#39;s Lima home is unchanged.</p>
+    <h3 id="gemini-3-5-flash"><span class="pill pill-gemini">Gemini 3.5 Flash</span> <a href="#gemini-3-5-flash" class="pilcrow">&#182;</a></h3>
+    <p>Flash alone checked how the flag interacts with networks from <code>default.yaml</code> and from templates. Both observations are correct, but both cases fail with an error that states the documented constraint, so Important was too high. It marked <code>requirements.go</code>, <code>hostagent.go</code> and <code>template_test.go</code> as clean.</p>
+    <h3 id="summary">Summary <a href="#summary" class="pilcrow">&#182;</a></h3>
+    <table class="retro-table">
+      <thead><tr><th></th><th><span class="pill pill-claude">Claude Opus 5.6</span></th><th><span class="pill pill-codex">Codex GPT 6.3 Astra</span></th><th><span class="pill pill-gemini">Gemini 3.1 Pro</span></th><th><span class="pill pill-gemini">Gemini 3.5 Flash</span></th></tr></thead>
+      <tbody>
+        <tr><td>Duration</td><td>5m 01s</td><td>11m 09s</td><td>9m 49s</td><td>19m 08s</td></tr>
+        <tr><td>Findings</td><td>3I 3S</td><td>4I 3S</td><td>none</td><td>2S</td></tr>
+        <tr><td>Tool calls</td><td>36 (Bash 32, Read 4)</td><td>53 (shell 47, stdin 5, exec 1)</td><td>75 (run<em>shell</em>command 72, update<em>topic 2, read</em>file 1)</td><td>117 (run<em>shell</em>command 62, read<em>file 49, write</em>file 4)</td></tr>
+        <tr><td>Design observations</td><td>5</td><td>7</td><td>3</td><td>3</td></tr>
+        <tr><td>False positives</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+        <tr><td>Unique insights</td><td>4</td><td>5</td><td>0</td><td>2</td></tr>
+        <tr><td>Files reviewed</td><td>43</td><td>43</td><td>43</td><td>43</td></tr>
+        <tr><td>Coverage misses</td><td>2</td><td>0</td><td>6</td><td>4</td></tr>
+        <tr><td><strong>Totals</strong></td><td><strong>3I 3S</strong></td><td><strong>4I 3S</strong></td><td><strong>none</strong></td><td><strong>2S</strong></td></tr>
+        <tr><td>Downgraded</td><td>0</td><td>2</td><td>0</td><td>2</td></tr>
+        <tr><td>Dropped</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Reconciliation</strong>:</p>
+    <ul>
+      <li>Codex I2 (older Lima): important → suggestion S2</li>
+      <li>Codex I3 (SSH port): important → suggestion S3</li>
+      <li>Codex S2 and S3 (comments, <code>containerd.user</code> default): suggestion → important I5</li>
+      <li>Flash I1 and I2 (default and template networks): important → suggestion S1</li>
+      <li>Gemini Pro S1 (mask wait-online): dropped, because the author declined it and the fix doesn&#39;t work</li>
+    </ul>
+    <p>Codex and Claude provided nearly all the value, and only two of the final Important findings, I2 and I5, came from both. The two Gemini models share a family, so their agreement on the strengths counts once.</p>
+    </div>
+    <hr>
+    <h2 id="review-process-notes">Review Process Notes <a href="#review-process-notes" class="pilcrow">&#182;</a></h2>
+
+    <div class="card card-neutral">
+    <h3 id="skill-improvements">Skill improvements <a href="#skill-improvements" class="pilcrow">&#182;</a></h3>
+    <ul>
+      <li>When a change adds a flag or option that is meant to protect or restrict something, run it against an object in every state that the command accepts (new, stopped, running). Flag a command that reports success while the restriction is not in effect, because the user then relies on protection that isn&#39;t there.</li>
+    </ul>
+    <h3 id="repo-context-updates">Repo context updates <a href="#repo-context-updates" class="pilcrow">&#182;</a></h3>
+    <ul>
+      <li><code>limactl start</code> accepts edit flags for an existing instance and saves them even when the instance is running. It then logs that the instance is already running and exits 0, so the change takes effect only at the next boot. <code>limactl edit</code> refuses a running instance, and <code>limactl restart</code> applies the flags. When a PR adds an edit flag whose late effect would mislead the user, check what <code>limactl start</code> does with it on a running instance.</li>
+      <li>The host agent waits up to about 10 minutes for each essential requirement and reports their errors only after the last one. <code>limactl start</code> stops watching after 10 minutes by default. A <code>debugHint</code> on an essential requirement therefore reaches the user only through the host agent&#39;s log, about 30 minutes after the start. Flag a new hint that is meant for the user of <code>limactl start</code> unless it is logged before or during the wait.</li>
+    </ul>
+    </div>
+  </main>
+  <script>window.Prism = window.Prism || {}; Prism.manual = true;</script>
+  <script>
+/**
+ * Minified by jsDelivr using Terser v5.39.0.
+ * Original file: /npm/prismjs@1.29.0/prism.js
+ *
+ * Do NOT use SRI with dynamically generated files! More information: https://www.jsdelivr.com/using-sri-with-dynamic-files
+ */
+var _self="undefined"!=typeof window?window:"undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?self:{},Prism=function(e){var t=/(?:^|\s)lang(?:uage)?-([\w-]+)(?=\s|$)/i,n=0,a={},r={manual:e.Prism&&e.Prism.manual,disableWorkerMessageHandler:e.Prism&&e.Prism.disableWorkerMessageHandler,util:{encode:function e(t){return t instanceof s?new s(t.type,e(t.content),t.alias):Array.isArray(t)?t.map(e):t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/\u00a0/g," ")},type:function(e){return Object.prototype.toString.call(e).slice(8,-1)},objId:function(e){return e.__id||Object.defineProperty(e,"__id",{value:++n}),e.__id},clone:function e(t,n){var a,s;switch(n=n||{},r.util.type(t)){case"Object":if(s=r.util.objId(t),n[s])return n[s];for(var i in a={},n[s]=a,t)t.hasOwnProperty(i)&&(a[i]=e(t[i],n));return a;case"Array":return s=r.util.objId(t),n[s]?n[s]:(a=[],n[s]=a,t.forEach((function(t,r){a[r]=e(t,n)})),a);default:return t}},getLanguage:function(e){for(;e;){var n=t.exec(e.className);if(n)return n[1].toLowerCase();e=e.parentElement}return"none"},setLanguage:function(e,n){e.className=e.className.replace(RegExp(t,"gi"),""),e.classList.add("language-"+n)},currentScript:function(){if("undefined"==typeof document)return null;if("currentScript"in document)return document.currentScript;try{throw new Error}catch(a){var e=(/at [^(\r\n]*\((.*):[^:]+:[^:]+\)$/i.exec(a.stack)||[])[1];if(e){var t=document.getElementsByTagName("script");for(var n in t)if(t[n].src==e)return t[n]}return null}},isActive:function(e,t,n){for(var a="no-"+t;e;){var r=e.classList;if(r.contains(t))return!0;if(r.contains(a))return!1;e=e.parentElement}return!!n}},languages:{plain:a,plaintext:a,text:a,txt:a,extend:function(e,t){var n=r.util.clone(r.languages[e]);for(var a in t)n[a]=t[a];return n},insertBefore:function(e,t,n,a){var s=(a=a||r.languages)[e],i={};for(var o in s)if(s.hasOwnProperty(o)){if(o==t)for(var l in n)n.hasOwnProperty(l)&&(i[l]=n[l]);n.hasOwnProperty(o)||(i[o]=s[o])}var u=a[e];return a[e]=i,r.languages.DFS(r.languages,(function(t,n){n===u&&t!=e&&(this[t]=i)})),i},DFS:function e(t,n,a,s){s=s||{};var i=r.util.objId;for(var o in t)if(t.hasOwnProperty(o)){n.call(t,o,t[o],a||o);var l=t[o],u=r.util.type(l);"Object"!==u||s[i(l)]?"Array"!==u||s[i(l)]||(s[i(l)]=!0,e(l,n,o,s)):(s[i(l)]=!0,e(l,n,null,s))}}},plugins:{},highlightAll:function(e,t){r.highlightAllUnder(document,e,t)},highlightAllUnder:function(e,t,n){var a={callback:n,container:e,selector:'code[class*="language-"], [class*="language-"] code, code[class*="lang-"], [class*="lang-"] code'};r.hooks.run("before-highlightall",a),a.elements=Array.prototype.slice.apply(a.container.querySelectorAll(a.selector)),r.hooks.run("before-all-elements-highlight",a);for(var s,i=0;s=a.elements[i++];)r.highlightElement(s,!0===t,a.callback)},highlightElement:function(t,n,a){var s=r.util.getLanguage(t),i=r.languages[s];r.util.setLanguage(t,s);var o=t.parentElement;o&&"pre"===o.nodeName.toLowerCase()&&r.util.setLanguage(o,s);var l={element:t,language:s,grammar:i,code:t.textContent};function u(e){l.highlightedCode=e,r.hooks.run("before-insert",l),l.element.innerHTML=l.highlightedCode,r.hooks.run("after-highlight",l),r.hooks.run("complete",l),a&&a.call(l.element)}if(r.hooks.run("before-sanity-check",l),(o=l.element.parentElement)&&"pre"===o.nodeName.toLowerCase()&&!o.hasAttribute("tabindex")&&o.setAttribute("tabindex","0"),!l.code)return r.hooks.run("complete",l),void(a&&a.call(l.element));if(r.hooks.run("before-highlight",l),l.grammar)if(n&&e.Worker){var g=new Worker(r.filename);g.onmessage=function(e){u(e.data)},g.postMessage(JSON.stringify({language:l.language,code:l.code,immediateClose:!0}))}else u(r.highlight(l.code,l.grammar,l.language));else u(r.util.encode(l.code))},highlight:function(e,t,n){var a={code:e,grammar:t,language:n};if(r.hooks.run("before-tokenize",a),!a.grammar)throw new Error('The language "'+a.language+'" has no grammar.');return a.tokens=r.tokenize(a.code,a.grammar),r.hooks.run("after-tokenize",a),s.stringify(r.util.encode(a.tokens),a.language)},tokenize:function(e,t){var n=t.rest;if(n){for(var a in n)t[a]=n[a];delete t.rest}var r=new l;return u(r,r.head,e),o(e,r,t,r.head,0),function(e){var t=[],n=e.head.next;for(;n!==e.tail;)t.push(n.value),n=n.next;return t}(r)},hooks:{all:{},add:function(e,t){var n=r.hooks.all;n[e]=n[e]||[],n[e].push(t)},run:function(e,t){var n=r.hooks.all[e];if(n&&n.length)for(var a,s=0;a=n[s++];)a(t)}},Token:s};function s(e,t,n,a){this.type=e,this.content=t,this.alias=n,this.length=0|(a||"").length}function i(e,t,n,a){e.lastIndex=t;var r=e.exec(n);if(r&&a&&r[1]){var s=r[1].length;r.index+=s,r[0]=r[0].slice(s)}return r}function o(e,t,n,a,l,c){for(var d in n)if(n.hasOwnProperty(d)&&n[d]){var p=n[d];p=Array.isArray(p)?p:[p];for(var m=0;m<p.length;++m){if(c&&c.cause==d+","+m)return;var h=p[m],f=h.inside,v=!!h.lookbehind,b=!!h.greedy,y=h.alias;if(b&&!h.pattern.global){var F=h.pattern.toString().match(/[imsuy]*$/)[0];h.pattern=RegExp(h.pattern.source,F+"g")}for(var x=h.pattern||h,k=a.next,w=l;k!==t.tail&&!(c&&w>=c.reach);w+=k.value.length,k=k.next){var A=k.value;if(t.length>e.length)return;if(!(A instanceof s)){var P,$=1;if(b){if(!(P=i(x,w,e,v))||P.index>=e.length)break;var S=P.index,E=P.index+P[0].length,_=w;for(_+=k.value.length;S>=_;)_+=(k=k.next).value.length;if(w=_-=k.value.length,k.value instanceof s)continue;for(var j=k;j!==t.tail&&(_<E||"string"==typeof j.value);j=j.next)$++,_+=j.value.length;$--,A=e.slice(w,_),P.index-=w}else if(!(P=i(x,0,A,v)))continue;S=P.index;var C=P[0],L=A.slice(0,S),z=A.slice(S+C.length),O=w+A.length;c&&O>c.reach&&(c.reach=O);var T=k.prev;if(L&&(T=u(t,T,L),w+=L.length),g(t,T,$),k=u(t,T,new s(d,f?r.tokenize(C,f):C,y,C)),z&&u(t,k,z),$>1){var M={cause:d+","+m,reach:O};o(e,t,n,k.prev,w,M),c&&M.reach>c.reach&&(c.reach=M.reach)}}}}}}function l(){var e={value:null,prev:null,next:null},t={value:null,prev:e,next:null};e.next=t,this.head=e,this.tail=t,this.length=0}function u(e,t,n){var a=t.next,r={value:n,prev:t,next:a};return t.next=r,a.prev=r,e.length++,r}function g(e,t,n){for(var a=t.next,r=0;r<n&&a!==e.tail;r++)a=a.next;t.next=a,a.prev=t,e.length-=r}if(e.Prism=r,s.stringify=function e(t,n){if("string"==typeof t)return t;if(Array.isArray(t)){var a="";return t.forEach((function(t){a+=e(t,n)})),a}var s={type:t.type,content:e(t.content,n),tag:"span",classes:["token",t.type],attributes:{},language:n},i=t.alias;i&&(Array.isArray(i)?Array.prototype.push.apply(s.classes,i):s.classes.push(i)),r.hooks.run("wrap",s);var o="";for(var l in s.attributes)o+=" "+l+'="'+(s.attributes[l]||"").replace(/"/g,"&quot;")+'"';return"<"+s.tag+' class="'+s.classes.join(" ")+'"'+o+">"+s.content+"</"+s.tag+">"},!e.document)return e.addEventListener?(r.disableWorkerMessageHandler||e.addEventListener("message",(function(t){var n=JSON.parse(t.data),a=n.language,s=n.code,i=n.immediateClose;e.postMessage(r.highlight(s,r.languages[a],a)),i&&e.close()}),!1),r):r;var c=r.util.currentScript();function d(){r.manual||r.highlightAll()}if(c&&(r.filename=c.src,c.hasAttribute("data-manual")&&(r.manual=!0)),!r.manual){var p=document.readyState;"loading"===p||"interactive"===p&&c&&c.defer?document.addEventListener("DOMContentLoaded",d):window.requestAnimationFrame?window.requestAnimationFrame(d):window.setTimeout(d,16)}return r}(_self);
+/**
+ * Prism: Lightweight, robust, elegant syntax highlighting
+ *
+ * @license MIT <https://opensource.org/licenses/MIT>
+ * @author Lea Verou <https://lea.verou.me>
+ * @namespace
+ * @public
+ */"undefined"!=typeof module&&module.exports&&(module.exports=Prism),"undefined"!=typeof global&&(global.Prism=Prism),Prism.languages.markup={comment:{pattern:/<!--(?:(?!<!--)[\s\S])*?-->/,greedy:!0},prolog:{pattern:/<\?[\s\S]+?\?>/,greedy:!0},doctype:{pattern:/<!DOCTYPE(?:[^>"'[\]]|"[^"]*"|'[^']*')+(?:\[(?:[^<"'\]]|"[^"]*"|'[^']*'|<(?!!--)|<!--(?:[^-]|-(?!->))*-->)*\]\s*)?>/i,greedy:!0,inside:{"internal-subset":{pattern:/(^[^\[]*\[)[\s\S]+(?=\]>$)/,lookbehind:!0,greedy:!0,inside:null},string:{pattern:/"[^"]*"|'[^']*'/,greedy:!0},punctuation:/^<!|>$|[[\]]/,"doctype-tag":/^DOCTYPE/i,name:/[^\s<>'"]+/}},cdata:{pattern:/<!\[CDATA\[[\s\S]*?\]\]>/i,greedy:!0},tag:{pattern:/<\/?(?!\d)[^\s>\/=$<%]+(?:\s(?:\s*[^\s>\/=]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s'">=]+(?=[\s>]))|(?=[\s/>])))+)?\s*\/?>/,greedy:!0,inside:{tag:{pattern:/^<\/?[^\s>\/]+/,inside:{punctuation:/^<\/?/,namespace:/^[^\s>\/:]+:/}},"special-attr":[],"attr-value":{pattern:/=\s*(?:"[^"]*"|'[^']*'|[^\s'">=]+)/,inside:{punctuation:[{pattern:/^=/,alias:"attr-equals"},{pattern:/^(\s*)["']|["']$/,lookbehind:!0}]}},punctuation:/\/?>/,"attr-name":{pattern:/[^\s>\/]+/,inside:{namespace:/^[^\s>\/:]+:/}}}},entity:[{pattern:/&[\da-z]{1,8};/i,alias:"named-entity"},/&#x?[\da-f]{1,8};/i]},Prism.languages.markup.tag.inside["attr-value"].inside.entity=Prism.languages.markup.entity,Prism.languages.markup.doctype.inside["internal-subset"].inside=Prism.languages.markup,Prism.hooks.add("wrap",(function(e){"entity"===e.type&&(e.attributes.title=e.content.replace(/&amp;/,"&"))})),Object.defineProperty(Prism.languages.markup.tag,"addInlined",{value:function(e,t){var n={};n["language-"+t]={pattern:/(^<!\[CDATA\[)[\s\S]+?(?=\]\]>$)/i,lookbehind:!0,inside:Prism.languages[t]},n.cdata=/^<!\[CDATA\[|\]\]>$/i;var a={"included-cdata":{pattern:/<!\[CDATA\[[\s\S]*?\]\]>/i,inside:n}};a["language-"+t]={pattern:/[\s\S]+/,inside:Prism.languages[t]};var r={};r[e]={pattern:RegExp(/(<__[^>]*>)(?:<!\[CDATA\[(?:[^\]]|\](?!\]>))*\]\]>|(?!<!\[CDATA\[)[\s\S])*?(?=<\/__>)/.source.replace(/__/g,(function(){return e})),"i"),lookbehind:!0,greedy:!0,inside:a},Prism.languages.insertBefore("markup","cdata",r)}}),Object.defineProperty(Prism.languages.markup.tag,"addAttribute",{value:function(e,t){Prism.languages.markup.tag.inside["special-attr"].push({pattern:RegExp(/(^|["'\s])/.source+"(?:"+e+")"+/\s*=\s*(?:"[^"]*"|'[^']*'|[^\s'">=]+(?=[\s>]))/.source,"i"),lookbehind:!0,inside:{"attr-name":/^[^\s=]+/,"attr-value":{pattern:/=[\s\S]+/,inside:{value:{pattern:/(^=\s*(["']|(?!["'])))\S[\s\S]*(?=\2$)/,lookbehind:!0,alias:[t,"language-"+t],inside:Prism.languages[t]},punctuation:[{pattern:/^=/,alias:"attr-equals"},/"|'/]}}}})}}),Prism.languages.html=Prism.languages.markup,Prism.languages.mathml=Prism.languages.markup,Prism.languages.svg=Prism.languages.markup,Prism.languages.xml=Prism.languages.extend("markup",{}),Prism.languages.ssml=Prism.languages.xml,Prism.languages.atom=Prism.languages.xml,Prism.languages.rss=Prism.languages.xml,function(e){var t=/(?:"(?:\\(?:\r\n|[\s\S])|[^"\\\r\n])*"|'(?:\\(?:\r\n|[\s\S])|[^'\\\r\n])*')/;e.languages.css={comment:/\/\*[\s\S]*?\*\//,atrule:{pattern:RegExp("@[\\w-](?:"+/[^;{\s"']|\s+(?!\s)/.source+"|"+t.source+")*?"+/(?:;|(?=\s*\{))/.source),inside:{rule:/^@[\w-]+/,"selector-function-argument":{pattern:/(\bselector\s*\(\s*(?![\s)]))(?:[^()\s]|\s+(?![\s)])|\((?:[^()]|\([^()]*\))*\))+(?=\s*\))/,lookbehind:!0,alias:"selector"},keyword:{pattern:/(^|[^\w-])(?:and|not|only|or)(?![\w-])/,lookbehind:!0}}},url:{pattern:RegExp("\\burl\\((?:"+t.source+"|"+/(?:[^\\\r\n()"']|\\[\s\S])*/.source+")\\)","i"),greedy:!0,inside:{function:/^url/i,punctuation:/^\(|\)$/,string:{pattern:RegExp("^"+t.source+"$"),alias:"url"}}},selector:{pattern:RegExp("(^|[{}\\s])[^{}\\s](?:[^{};\"'\\s]|\\s+(?![\\s{])|"+t.source+")*(?=\\s*\\{)"),lookbehind:!0},string:{pattern:t,greedy:!0},property:{pattern:/(^|[^-\w\xA0-\uFFFF])(?!\s)[-_a-z\xA0-\uFFFF](?:(?!\s)[-\w\xA0-\uFFFF])*(?=\s*:)/i,lookbehind:!0},important:/!important\b/i,function:{pattern:/(^|[^-a-z0-9])[-a-z0-9]+(?=\()/i,lookbehind:!0},punctuation:/[(){};:,]/},e.languages.css.atrule.inside.rest=e.languages.css;var n=e.languages.markup;n&&(n.tag.addInlined("style","css"),n.tag.addAttribute("style","css"))}(Prism),Prism.languages.clike={comment:[{pattern:/(^|[^\\])\/\*[\s\S]*?(?:\*\/|$)/,lookbehind:!0,greedy:!0},{pattern:/(^|[^\\:])\/\/.*/,lookbehind:!0,greedy:!0}],string:{pattern:/(["'])(?:\\(?:\r\n|[\s\S])|(?!\1)[^\\\r\n])*\1/,greedy:!0},"class-name":{pattern:/(\b(?:class|extends|implements|instanceof|interface|new|trait)\s+|\bcatch\s+\()[\w.\\]+/i,lookbehind:!0,inside:{punctuation:/[.\\]/}},keyword:/\b(?:break|catch|continue|do|else|finally|for|function|if|in|instanceof|new|null|return|throw|try|while)\b/,boolean:/\b(?:false|true)\b/,function:/\b\w+(?=\()/,number:/\b0x[\da-f]+\b|(?:\b\d+(?:\.\d*)?|\B\.\d+)(?:e[+-]?\d+)?/i,operator:/[<>]=?|[!=]=?=?|--?|\+\+?|&&?|\|\|?|[?*/~^%]/,punctuation:/[{}[\];(),.:]/},Prism.languages.javascript=Prism.languages.extend("clike",{"class-name":[Prism.languages.clike["class-name"],{pattern:/(^|[^$\w\xA0-\uFFFF])(?!\s)[_$A-Z\xA0-\uFFFF](?:(?!\s)[$\w\xA0-\uFFFF])*(?=\.(?:constructor|prototype))/,lookbehind:!0}],keyword:[{pattern:/((?:^|\})\s*)catch\b/,lookbehind:!0},{pattern:/(^|[^.]|\.\.\.\s*)\b(?:as|assert(?=\s*\{)|async(?=\s*(?:function\b|\(|[$\w\xA0-\uFFFF]|$))|await|break|case|class|const|continue|debugger|default|delete|do|else|enum|export|extends|finally(?=\s*(?:\{|$))|for|from(?=\s*(?:['"]|$))|function|(?:get|set)(?=\s*(?:[#\[$\w\xA0-\uFFFF]|$))|if|implements|import|in|instanceof|interface|let|new|null|of|package|private|protected|public|return|static|super|switch|this|throw|try|typeof|undefined|var|void|while|with|yield)\b/,lookbehind:!0}],function:/#?(?!\s)[_$a-zA-Z\xA0-\uFFFF](?:(?!\s)[$\w\xA0-\uFFFF])*(?=\s*(?:\.\s*(?:apply|bind|call)\s*)?\()/,number:{pattern:RegExp(/(^|[^\w$])/.source+"(?:"+/NaN|Infinity/.source+"|"+/0[bB][01]+(?:_[01]+)*n?/.source+"|"+/0[oO][0-7]+(?:_[0-7]+)*n?/.source+"|"+/0[xX][\dA-Fa-f]+(?:_[\dA-Fa-f]+)*n?/.source+"|"+/\d+(?:_\d+)*n/.source+"|"+/(?:\d+(?:_\d+)*(?:\.(?:\d+(?:_\d+)*)?)?|\.\d+(?:_\d+)*)(?:[Ee][+-]?\d+(?:_\d+)*)?/.source+")"+/(?![\w$])/.source),lookbehind:!0},operator:/--|\+\+|\*\*=?|=>|&&=?|\|\|=?|[!=]==|<<=?|>>>?=?|[-+*/%&|^!=<>]=?|\.{3}|\?\?=?|\?\.?|[~:]/}),Prism.languages.javascript["class-name"][0].pattern=/(\b(?:class|extends|implements|instanceof|interface|new)\s+)[\w.\\]+/,Prism.languages.insertBefore("javascript","keyword",{regex:{pattern:RegExp(/((?:^|[^$\w\xA0-\uFFFF."'\])\s]|\b(?:return|yield))\s*)/.source+/\//.source+"(?:"+/(?:\[(?:[^\]\\\r\n]|\\.)*\]|\\.|[^/\\\[\r\n])+\/[dgimyus]{0,7}/.source+"|"+/(?:\[(?:[^[\]\\\r\n]|\\.|\[(?:[^[\]\\\r\n]|\\.|\[(?:[^[\]\\\r\n]|\\.)*\])*\])*\]|\\.|[^/\\\[\r\n])+\/[dgimyus]{0,7}v[dgimyus]{0,7}/.source+")"+/(?=(?:\s|\/\*(?:[^*]|\*(?!\/))*\*\/)*(?:$|[\r\n,.;:})\]]|\/\/))/.source),lookbehind:!0,greedy:!0,inside:{"regex-source":{pattern:/^(\/)[\s\S]+(?=\/[a-z]*$)/,lookbehind:!0,alias:"language-regex",inside:Prism.languages.regex},"regex-delimiter":/^\/|\/$/,"regex-flags":/^[a-z]+$/}},"function-variable":{pattern:/#?(?!\s)[_$a-zA-Z\xA0-\uFFFF](?:(?!\s)[$\w\xA0-\uFFFF])*(?=\s*[=:]\s*(?:async\s*)?(?:\bfunction\b|(?:\((?:[^()]|\([^()]*\))*\)|(?!\s)[_$a-zA-Z\xA0-\uFFFF](?:(?!\s)[$\w\xA0-\uFFFF])*)\s*=>))/,alias:"function"},parameter:[{pattern:/(function(?:\s+(?!\s)[_$a-zA-Z\xA0-\uFFFF](?:(?!\s)[$\w\xA0-\uFFFF])*)?\s*\(\s*)(?!\s)(?:[^()\s]|\s+(?![\s)])|\([^()]*\))+(?=\s*\))/,lookbehind:!0,inside:Prism.languages.javascript},{pattern:/(^|[^$\w\xA0-\uFFFF])(?!\s)[_$a-z\xA0-\uFFFF](?:(?!\s)[$\w\xA0-\uFFFF])*(?=\s*=>)/i,lookbehind:!0,inside:Prism.languages.javascript},{pattern:/(\(\s*)(?!\s)(?:[^()\s]|\s+(?![\s)])|\([^()]*\))+(?=\s*\)\s*=>)/,lookbehind:!0,inside:Prism.languages.javascript},{pattern:/((?:\b|\s|^)(?!(?:as|async|await|break|case|catch|class|const|continue|debugger|default|delete|do|else|enum|export|extends|finally|for|from|function|get|if|implements|import|in|instanceof|interface|let|new|null|of|package|private|protected|public|return|set|static|super|switch|this|throw|try|typeof|undefined|var|void|while|with|yield)(?![$\w\xA0-\uFFFF]))(?:(?!\s)[_$a-zA-Z\xA0-\uFFFF](?:(?!\s)[$\w\xA0-\uFFFF])*\s*)\(\s*|\]\s*\(\s*)(?!\s)(?:[^()\s]|\s+(?![\s)])|\([^()]*\))+(?=\s*\)\s*\{)/,lookbehind:!0,inside:Prism.languages.javascript}],constant:/\b[A-Z](?:[A-Z_]|\dx?)*\b/}),Prism.languages.insertBefore("javascript","string",{hashbang:{pattern:/^#!.*/,greedy:!0,alias:"comment"},"template-string":{pattern:/`(?:\\[\s\S]|\$\{(?:[^{}]|\{(?:[^{}]|\{[^}]*\})*\})+\}|(?!\$\{)[^\\`])*`/,greedy:!0,inside:{"template-punctuation":{pattern:/^`|`$/,alias:"string"},interpolation:{pattern:/((?:^|[^\\])(?:\\{2})*)\$\{(?:[^{}]|\{(?:[^{}]|\{[^}]*\})*\})+\}/,lookbehind:!0,inside:{"interpolation-punctuation":{pattern:/^\$\{|\}$/,alias:"punctuation"},rest:Prism.languages.javascript}},string:/[\s\S]+/}},"string-property":{pattern:/((?:^|[,{])[ \t]*)(["'])(?:\\(?:\r\n|[\s\S])|(?!\2)[^\\\r\n])*\2(?=\s*:)/m,lookbehind:!0,greedy:!0,alias:"property"}}),Prism.languages.insertBefore("javascript","operator",{"literal-property":{pattern:/((?:^|[,{])[ \t]*)(?!\s)[_$a-zA-Z\xA0-\uFFFF](?:(?!\s)[$\w\xA0-\uFFFF])*(?=\s*:)/m,lookbehind:!0,alias:"property"}}),Prism.languages.markup&&(Prism.languages.markup.tag.addInlined("script","javascript"),Prism.languages.markup.tag.addAttribute(/on(?:abort|blur|change|click|composition(?:end|start|update)|dblclick|error|focus(?:in|out)?|key(?:down|up)|load|mouse(?:down|enter|leave|move|out|over|up)|reset|resize|scroll|select|slotchange|submit|unload|wheel)/.source,"javascript")),Prism.languages.js=Prism.languages.javascript,function(){if(void 0!==Prism&&"undefined"!=typeof document){Element.prototype.matches||(Element.prototype.matches=Element.prototype.msMatchesSelector||Element.prototype.webkitMatchesSelector);var e={js:"javascript",py:"python",rb:"ruby",ps1:"powershell",psm1:"powershell",sh:"bash",bat:"batch",h:"c",tex:"latex"},t="data-src-status",n="loading",a="loaded",r="pre[data-src]:not(["+t+'="'+a+'"]):not(['+t+'="'+n+'"])';Prism.hooks.add("before-highlightall",(function(e){e.selector+=", "+r})),Prism.hooks.add("before-sanity-check",(function(s){var i=s.element;if(i.matches(r)){s.code="",i.setAttribute(t,n);var o=i.appendChild(document.createElement("CODE"));o.textContent="Loading…";var l=i.getAttribute("data-src"),u=s.language;if("none"===u){var g=(/\.(\w+)$/.exec(l)||[,"none"])[1];u=e[g]||g}Prism.util.setLanguage(o,u),Prism.util.setLanguage(i,u);var c=Prism.plugins.autoloader;c&&c.loadLanguages(u),function(e,t,n){var a=new XMLHttpRequest;a.open("GET",e,!0),a.onreadystatechange=function(){4==a.readyState&&(a.status<400&&a.responseText?t(a.responseText):a.status>=400?n("✖ Error "+a.status+" while fetching file: "+a.statusText):n("✖ Error: File does not exist or is empty"))},a.send(null)}(l,(function(e){i.setAttribute(t,a);var n=function(e){var t=/^\s*(\d+)\s*(?:(,)\s*(?:(\d+)\s*)?)?$/.exec(e||"");if(t){var n=Number(t[1]),a=t[2],r=t[3];return a?r?[n,Number(r)]:[n,void 0]:[n,n]}}(i.getAttribute("data-range"));if(n){var r=e.split(/\r\n?|\n/g),s=n[0],l=null==n[1]?r.length:n[1];s<0&&(s+=r.length),s=Math.max(0,Math.min(s-1,r.length)),l<0&&(l+=r.length),l=Math.max(0,Math.min(l,r.length)),e=r.slice(s,l).join("\n"),i.hasAttribute("data-start")||i.setAttribute("data-start",String(s+1))}o.textContent=e,Prism.highlightElement(o)}),(function(e){i.setAttribute(t,"failed"),o.textContent=e}))}})),Prism.plugins.fileHighlight={highlight:function(e){for(var t,n=(e||document).querySelectorAll(r),a=0;t=n[a++];)Prism.highlightElement(t)}};var s=!1;Prism.fileHighlight=function(){s||(console.warn("Prism.fileHighlight is deprecated. Use `Prism.plugins.fileHighlight.highlight` instead."),s=!0),Prism.plugins.fileHighlight.highlight.apply(this,arguments)}}}();
+//# sourceMappingURL=/sm/1f55244a569fc0911044b5e4725a97872b6d85b0662a3429a809bb62f713c381.map
+Prism.languages.go=Prism.languages.extend("clike",{string:{pattern:/(^|[^\\])"(?:\\.|[^"\\\r\n])*"|`[^`]*`/,lookbehind:!0,greedy:!0},keyword:/\b(?:break|case|chan|const|continue|default|defer|else|fallthrough|for|func|go(?:to)?|if|import|interface|map|package|range|return|select|struct|switch|type|var)\b/,boolean:/\b(?:_|false|iota|nil|true)\b/,number:[/\b0(?:b[01_]+|o[0-7_]+)i?\b/i,/\b0x(?:[a-f\d_]+(?:\.[a-f\d_]*)?|\.[a-f\d_]+)(?:p[+-]?\d+(?:_\d+)*)?i?(?!\w)/i,/(?:\b\d[\d_]*(?:\.[\d_]*)?|\B\.\d[\d_]*)(?:e[+-]?[\d_]+)?i?(?!\w)/i],operator:/[*\/%^!=]=?|\+[=+]?|-[=-]?|\|[=|]?|&(?:=|&|\^=?)?|>(?:>=?|=)?|<(?:<=?|=|-)?|:=|\.\.\./,builtin:/\b(?:append|bool|byte|cap|close|complex|complex(?:64|128)|copy|delete|error|float(?:32|64)|u?int(?:8|16|32|64)?|imag|len|make|new|panic|print(?:ln)?|real|recover|rune|string|uintptr)\b/}),Prism.languages.insertBefore("go","string",{char:{pattern:/'(?:\\.|[^'\\\r\n]){0,10}'/,greedy:!0}}),delete Prism.languages.go["class-name"];
+!function(e){var t="\\b(?:BASH|BASHOPTS|BASH_ALIASES|BASH_ARGC|BASH_ARGV|BASH_CMDS|BASH_COMPLETION_COMPAT_DIR|BASH_LINENO|BASH_REMATCH|BASH_SOURCE|BASH_VERSINFO|BASH_VERSION|COLORTERM|COLUMNS|COMP_WORDBREAKS|DBUS_SESSION_BUS_ADDRESS|DEFAULTS_PATH|DESKTOP_SESSION|DIRSTACK|DISPLAY|EUID|GDMSESSION|GDM_LANG|GNOME_KEYRING_CONTROL|GNOME_KEYRING_PID|GPG_AGENT_INFO|GROUPS|HISTCONTROL|HISTFILE|HISTFILESIZE|HISTSIZE|HOME|HOSTNAME|HOSTTYPE|IFS|INSTANCE|JOB|LANG|LANGUAGE|LC_ADDRESS|LC_ALL|LC_IDENTIFICATION|LC_MEASUREMENT|LC_MONETARY|LC_NAME|LC_NUMERIC|LC_PAPER|LC_TELEPHONE|LC_TIME|LESSCLOSE|LESSOPEN|LINES|LOGNAME|LS_COLORS|MACHTYPE|MAILCHECK|MANDATORY_PATH|NO_AT_BRIDGE|OLDPWD|OPTERR|OPTIND|ORBIT_SOCKETDIR|OSTYPE|PAPERSIZE|PATH|PIPESTATUS|PPID|PS1|PS2|PS3|PS4|PWD|RANDOM|REPLY|SECONDS|SELINUX_INIT|SESSION|SESSIONTYPE|SESSION_MANAGER|SHELL|SHELLOPTS|SHLVL|SSH_AUTH_SOCK|TERM|UID|UPSTART_EVENTS|UPSTART_INSTANCE|UPSTART_JOB|UPSTART_SESSION|USER|WINDOWID|XAUTHORITY|XDG_CONFIG_DIRS|XDG_CURRENT_DESKTOP|XDG_DATA_DIRS|XDG_GREETER_DATA_DIR|XDG_MENU_PREFIX|XDG_RUNTIME_DIR|XDG_SEAT|XDG_SEAT_PATH|XDG_SESSION_DESKTOP|XDG_SESSION_ID|XDG_SESSION_PATH|XDG_SESSION_TYPE|XDG_VTNR|XMODIFIERS)\\b",a={pattern:/(^(["']?)\w+\2)[ \t]+\S.*/,lookbehind:!0,alias:"punctuation",inside:null},n={bash:a,environment:{pattern:RegExp("\\$"+t),alias:"constant"},variable:[{pattern:/\$?\(\([\s\S]+?\)\)/,greedy:!0,inside:{variable:[{pattern:/(^\$\(\([\s\S]+)\)\)/,lookbehind:!0},/^\$\(\(/],number:/\b0x[\dA-Fa-f]+\b|(?:\b\d+(?:\.\d*)?|\B\.\d+)(?:[Ee]-?\d+)?/,operator:/--|\+\+|\*\*=?|<<=?|>>=?|&&|\|\||[=!+\-*/%<>^&|]=?|[?~:]/,punctuation:/\(\(?|\)\)?|,|;/}},{pattern:/\$\((?:\([^)]+\)|[^()])+\)|`[^`]+`/,greedy:!0,inside:{variable:/^\$\(|^`|\)$|`$/}},{pattern:/\$\{[^}]+\}/,greedy:!0,inside:{operator:/:[-=?+]?|[!\/]|##?|%%?|\^\^?|,,?/,punctuation:/[\[\]]/,environment:{pattern:RegExp("(\\{)"+t),lookbehind:!0,alias:"constant"}}},/\$(?:\w+|[#?*!@$])/],entity:/\\(?:[abceEfnrtv\\"]|O?[0-7]{1,3}|U[0-9a-fA-F]{8}|u[0-9a-fA-F]{4}|x[0-9a-fA-F]{1,2})/};e.languages.bash={shebang:{pattern:/^#!\s*\/.*/,alias:"important"},comment:{pattern:/(^|[^"{\\$])#.*/,lookbehind:!0},"function-name":[{pattern:/(\bfunction\s+)[\w-]+(?=(?:\s*\(?:\s*\))?\s*\{)/,lookbehind:!0,alias:"function"},{pattern:/\b[\w-]+(?=\s*\(\s*\)\s*\{)/,alias:"function"}],"for-or-select":{pattern:/(\b(?:for|select)\s+)\w+(?=\s+in\s)/,alias:"variable",lookbehind:!0},"assign-left":{pattern:/(^|[\s;|&]|[<>]\()\w+(?:\.\w+)*(?=\+?=)/,inside:{environment:{pattern:RegExp("(^|[\\s;|&]|[<>]\\()"+t),lookbehind:!0,alias:"constant"}},alias:"variable",lookbehind:!0},parameter:{pattern:/(^|\s)-{1,2}(?:\w+:[+-]?)?\w+(?:\.\w+)*(?=[=\s]|$)/,alias:"variable",lookbehind:!0},string:[{pattern:/((?:^|[^<])<<-?\s*)(\w+)\s[\s\S]*?(?:\r?\n|\r)\2/,lookbehind:!0,greedy:!0,inside:n},{pattern:/((?:^|[^<])<<-?\s*)(["'])(\w+)\2\s[\s\S]*?(?:\r?\n|\r)\3/,lookbehind:!0,greedy:!0,inside:{bash:a}},{pattern:/(^|[^\\](?:\\\\)*)"(?:\\[\s\S]|\$\([^)]+\)|\$(?!\()|`[^`]+`|[^"\\`$])*"/,lookbehind:!0,greedy:!0,inside:n},{pattern:/(^|[^$\\])'[^']*'/,lookbehind:!0,greedy:!0},{pattern:/\$'(?:[^'\\]|\\[\s\S])*'/,greedy:!0,inside:{entity:n.entity}}],environment:{pattern:RegExp("\\$?"+t),alias:"constant"},variable:n.variable,function:{pattern:/(^|[\s;|&]|[<>]\()(?:add|apropos|apt|apt-cache|apt-get|aptitude|aspell|automysqlbackup|awk|basename|bash|bc|bconsole|bg|bzip2|cal|cargo|cat|cfdisk|chgrp|chkconfig|chmod|chown|chroot|cksum|clear|cmp|column|comm|composer|cp|cron|crontab|csplit|curl|cut|date|dc|dd|ddrescue|debootstrap|df|diff|diff3|dig|dir|dircolors|dirname|dirs|dmesg|docker|docker-compose|du|egrep|eject|env|ethtool|expand|expect|expr|fdformat|fdisk|fg|fgrep|file|find|fmt|fold|format|free|fsck|ftp|fuser|gawk|git|gparted|grep|groupadd|groupdel|groupmod|groups|grub-mkconfig|gzip|halt|head|hg|history|host|hostname|htop|iconv|id|ifconfig|ifdown|ifup|import|install|ip|java|jobs|join|kill|killall|less|link|ln|locate|logname|logrotate|look|lpc|lpr|lprint|lprintd|lprintq|lprm|ls|lsof|lynx|make|man|mc|mdadm|mkconfig|mkdir|mke2fs|mkfifo|mkfs|mkisofs|mknod|mkswap|mmv|more|most|mount|mtools|mtr|mutt|mv|nano|nc|netstat|nice|nl|node|nohup|notify-send|npm|nslookup|op|open|parted|passwd|paste|pathchk|ping|pkill|pnpm|podman|podman-compose|popd|pr|printcap|printenv|ps|pushd|pv|quota|quotacheck|quotactl|ram|rar|rcp|reboot|remsync|rename|renice|rev|rm|rmdir|rpm|rsync|scp|screen|sdiff|sed|sendmail|seq|service|sftp|sh|shellcheck|shuf|shutdown|sleep|slocate|sort|split|ssh|stat|strace|su|sudo|sum|suspend|swapon|sync|sysctl|tac|tail|tar|tee|time|timeout|top|touch|tr|traceroute|tsort|tty|umount|uname|unexpand|uniq|units|unrar|unshar|unzip|update-grub|uptime|useradd|userdel|usermod|users|uudecode|uuencode|v|vcpkg|vdir|vi|vim|virsh|vmstat|wait|watch|wc|wget|whereis|which|who|whoami|write|xargs|xdg-open|yarn|yes|zenity|zip|zsh|zypper)(?=$|[)\s;|&])/,lookbehind:!0},keyword:{pattern:/(^|[\s;|&]|[<>]\()(?:case|do|done|elif|else|esac|fi|for|function|if|in|select|then|until|while)(?=$|[)\s;|&])/,lookbehind:!0},builtin:{pattern:/(^|[\s;|&]|[<>]\()(?:\.|:|alias|bind|break|builtin|caller|cd|command|continue|declare|echo|enable|eval|exec|exit|export|getopts|hash|help|let|local|logout|mapfile|printf|pwd|read|readarray|readonly|return|set|shift|shopt|source|test|times|trap|type|typeset|ulimit|umask|unalias|unset)(?=$|[)\s;|&])/,lookbehind:!0,alias:"class-name"},boolean:{pattern:/(^|[\s;|&]|[<>]\()(?:false|true)(?=$|[)\s;|&])/,lookbehind:!0},"file-descriptor":{pattern:/\B&\d\b/,alias:"important"},operator:{pattern:/\d?<>|>\||\+=|=[=~]?|!=?|<<[<-]?|[&\d]?>>|\d[<>]&?|[<>][&=]?|&[>&]?|\|[&|]?/,inside:{"file-descriptor":{pattern:/^\d/,alias:"important"}}},punctuation:/\$?\(\(?|\)\)?|\.\.|[{}[\];\\]/,number:{pattern:/(^|\s)(?:[1-9]\d*|0)(?:[.,]\d+)?\b/,lookbehind:!0}},a.inside=e.languages.bash;for(var s=["comment","function-name","for-or-select","assign-left","parameter","string","environment","function","keyword","builtin","boolean","file-descriptor","operator","punctuation","number"],o=n.variable[1].inside,i=0;i<s.length;i++)o[s[i]]=e.languages.bash[s[i]];e.languages.sh=e.languages.bash,e.languages.shell=e.languages.bash}(Prism);
+!function(e){e.languages.diff={coord:[/^(?:\*{3}|-{3}|\+{3}).*$/m,/^@@.*@@$/m,/^\d.*$/m]};var n={"deleted-sign":"-","deleted-arrow":"<","inserted-sign":"+","inserted-arrow":">",unchanged:" ",diff:"!"};Object.keys(n).forEach((function(a){var i=n[a],r=[];/^\w+$/.test(a)||r.push(/\w+/.exec(a)[0]),"diff"===a&&r.push("bold"),e.languages.diff[a]={pattern:RegExp("^(?:["+i+"].*(?:\r\n?|\n|(?![\\s\\S])))+","m"),alias:r,inside:{line:{pattern:/(.)(?=[\s\S]).*(?:\r\n?|\n)?/,lookbehind:!0},prefix:{pattern:/[\s\S]/,alias:/\w+/.exec(a)[0]}}}})),Object.defineProperty(e.languages.diff,"PREFIXES",{value:n})}(Prism);
+!function(e){var n=/[*&][^\s[\]{},]+/,r=/!(?:<[\w\-%#;/?:@&=+$,.!~*'()[\]]+>|(?:[a-zA-Z\d-]*!)?[\w\-%#;/?:@&=+$.~*'()]+)?/,t="(?:"+r.source+"(?:[ \t]+"+n.source+")?|"+n.source+"(?:[ \t]+"+r.source+")?)",a="(?:[^\\s\\x00-\\x08\\x0e-\\x1f!\"#%&'*,\\-:>?@[\\]`{|}\\x7f-\\x84\\x86-\\x9f\\ud800-\\udfff\\ufffe\\uffff]|[?:-]<PLAIN>)(?:[ \t]*(?:(?![#:])<PLAIN>|:<PLAIN>))*".replace(/<PLAIN>/g,(function(){return"[^\\s\\x00-\\x08\\x0e-\\x1f,[\\]{}\\x7f-\\x84\\x86-\\x9f\\ud800-\\udfff\\ufffe\\uffff]"})),d="\"(?:[^\"\\\\\r\n]|\\\\.)*\"|'(?:[^'\\\\\r\n]|\\\\.)*'";function o(e,n){n=(n||"").replace(/m/g,"")+"m";var r="([:\\-,[{]\\s*(?:\\s<<prop>>[ \t]+)?)(?:<<value>>)(?=[ \t]*(?:$|,|\\]|\\}|(?:[\r\n]\\s*)?#))".replace(/<<prop>>/g,(function(){return t})).replace(/<<value>>/g,(function(){return e}));return RegExp(r,n)}e.languages.yaml={scalar:{pattern:RegExp("([\\-:]\\s*(?:\\s<<prop>>[ \t]+)?[|>])[ \t]*(?:((?:\r?\n|\r)[ \t]+)\\S[^\r\n]*(?:\\2[^\r\n]+)*)".replace(/<<prop>>/g,(function(){return t}))),lookbehind:!0,alias:"string"},comment:/#.*/,key:{pattern:RegExp("((?:^|[:\\-,[{\r\n?])[ \t]*(?:<<prop>>[ \t]+)?)<<key>>(?=\\s*:\\s)".replace(/<<prop>>/g,(function(){return t})).replace(/<<key>>/g,(function(){return"(?:"+a+"|"+d+")"}))),lookbehind:!0,greedy:!0,alias:"atrule"},directive:{pattern:/(^[ \t]*)%.+/m,lookbehind:!0,alias:"important"},datetime:{pattern:o("\\d{4}-\\d\\d?-\\d\\d?(?:[tT]|[ \t]+)\\d\\d?:\\d{2}:\\d{2}(?:\\.\\d*)?(?:[ \t]*(?:Z|[-+]\\d\\d?(?::\\d{2})?))?|\\d{4}-\\d{2}-\\d{2}|\\d\\d?:\\d{2}(?::\\d{2}(?:\\.\\d*)?)?"),lookbehind:!0,alias:"number"},boolean:{pattern:o("false|true","i"),lookbehind:!0,alias:"important"},null:{pattern:o("null|~","i"),lookbehind:!0,alias:"important"},string:{pattern:o(d),lookbehind:!0,greedy:!0},number:{pattern:o("[+-]?(?:0x[\\da-f]+|0o[0-7]+|(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:e[+-]?\\d+)?|\\.inf|\\.nan)","i"),lookbehind:!0},tag:r,important:n,punctuation:/---|[:[\]{}\-,|>?]|\.\.\./},e.languages.yml=e.languages.yaml}(Prism);
+!function(n){function e(n){return n=n.replace(/<inner>/g,(function(){return"(?:\\\\.|[^\\\\\n\r]|(?:\n|\r\n?)(?![\r\n]))"})),RegExp("((?:^|[^\\\\])(?:\\\\{2})*)(?:"+n+")")}var t="(?:\\\\.|``(?:[^`\r\n]|`(?!`))+``|`[^`\r\n]+`|[^\\\\|\r\n`])+",a="\\|?__(?:\\|__)+\\|?(?:(?:\n|\r\n?)|(?![^]))".replace(/__/g,(function(){return t})),i="\\|?[ \t]*:?-{3,}:?[ \t]*(?:\\|[ \t]*:?-{3,}:?[ \t]*)+\\|?(?:\n|\r\n?)";n.languages.markdown=n.languages.extend("markup",{}),n.languages.insertBefore("markdown","prolog",{"front-matter-block":{pattern:/(^(?:\s*[\r\n])?)---(?!.)[\s\S]*?[\r\n]---(?!.)/,lookbehind:!0,greedy:!0,inside:{punctuation:/^---|---$/,"front-matter":{pattern:/\S+(?:\s+\S+)*/,alias:["yaml","language-yaml"],inside:n.languages.yaml}}},blockquote:{pattern:/^>(?:[\t ]*>)*/m,alias:"punctuation"},table:{pattern:RegExp("^"+a+i+"(?:"+a+")*","m"),inside:{"table-data-rows":{pattern:RegExp("^("+a+i+")(?:"+a+")*$"),lookbehind:!0,inside:{"table-data":{pattern:RegExp(t),inside:n.languages.markdown},punctuation:/\|/}},"table-line":{pattern:RegExp("^("+a+")"+i+"$"),lookbehind:!0,inside:{punctuation:/\||:?-{3,}:?/}},"table-header-row":{pattern:RegExp("^"+a+"$"),inside:{"table-header":{pattern:RegExp(t),alias:"important",inside:n.languages.markdown},punctuation:/\|/}}}},code:[{pattern:/((?:^|\n)[ \t]*\n|(?:^|\r\n?)[ \t]*\r\n?)(?: {4}|\t).+(?:(?:\n|\r\n?)(?: {4}|\t).+)*/,lookbehind:!0,alias:"keyword"},{pattern:/^```[\s\S]*?^```$/m,greedy:!0,inside:{"code-block":{pattern:/^(```.*(?:\n|\r\n?))[\s\S]+?(?=(?:\n|\r\n?)^```$)/m,lookbehind:!0},"code-language":{pattern:/^(```).+/,lookbehind:!0},punctuation:/```/}}],title:[{pattern:/\S.*(?:\n|\r\n?)(?:==+|--+)(?=[ \t]*$)/m,alias:"important",inside:{punctuation:/==+$|--+$/}},{pattern:/(^\s*)#.+/m,lookbehind:!0,alias:"important",inside:{punctuation:/^#+|#+$/}}],hr:{pattern:/(^\s*)([*-])(?:[\t ]*\2){2,}(?=\s*$)/m,lookbehind:!0,alias:"punctuation"},list:{pattern:/(^\s*)(?:[*+-]|\d+\.)(?=[\t ].)/m,lookbehind:!0,alias:"punctuation"},"url-reference":{pattern:/!?\[[^\]]+\]:[\t ]+(?:\S+|<(?:\\.|[^>\\])+>)(?:[\t ]+(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\((?:\\.|[^)\\])*\)))?/,inside:{variable:{pattern:/^(!?\[)[^\]]+/,lookbehind:!0},string:/(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\((?:\\.|[^)\\])*\))$/,punctuation:/^[\[\]!:]|[<>]/},alias:"url"},bold:{pattern:e("\\b__(?:(?!_)<inner>|_(?:(?!_)<inner>)+_)+__\\b|\\*\\*(?:(?!\\*)<inner>|\\*(?:(?!\\*)<inner>)+\\*)+\\*\\*"),lookbehind:!0,greedy:!0,inside:{content:{pattern:/(^..)[\s\S]+(?=..$)/,lookbehind:!0,inside:{}},punctuation:/\*\*|__/}},italic:{pattern:e("\\b_(?:(?!_)<inner>|__(?:(?!_)<inner>)+__)+_\\b|\\*(?:(?!\\*)<inner>|\\*\\*(?:(?!\\*)<inner>)+\\*\\*)+\\*"),lookbehind:!0,greedy:!0,inside:{content:{pattern:/(^.)[\s\S]+(?=.$)/,lookbehind:!0,inside:{}},punctuation:/[*_]/}},strike:{pattern:e("(~~?)(?:(?!~)<inner>)+\\2"),lookbehind:!0,greedy:!0,inside:{content:{pattern:/(^~~?)[\s\S]+(?=\1$)/,lookbehind:!0,inside:{}},punctuation:/~~?/}},"code-snippet":{pattern:/(^|[^\\`])(?:``[^`\r\n]+(?:`[^`\r\n]+)*``(?!`)|`[^`\r\n]+`(?!`))/,lookbehind:!0,greedy:!0,alias:["code","keyword"]},url:{pattern:e('!?\\[(?:(?!\\])<inner>)+\\](?:\\([^\\s)]+(?:[\t ]+"(?:\\\\.|[^"\\\\])*")?\\)|[ \t]?\\[(?:(?!\\])<inner>)+\\])'),lookbehind:!0,greedy:!0,inside:{operator:/^!/,content:{pattern:/(^\[)[^\]]+(?=\])/,lookbehind:!0,inside:{}},variable:{pattern:/(^\][ \t]?\[)[^\]]+(?=\]$)/,lookbehind:!0},url:{pattern:/(^\]\()[^\s)]+/,lookbehind:!0},string:{pattern:/(^[ \t]+)"(?:\\.|[^"\\])*"(?=\)$)/,lookbehind:!0}}}}),["url","bold","italic","strike"].forEach((function(e){["url","bold","italic","strike","code-snippet"].forEach((function(t){e!==t&&(n.languages.markdown[e].inside.content.inside[t]=n.languages.markdown[t])}))})),n.hooks.add("after-tokenize",(function(n){"markdown"!==n.language&&"md"!==n.language||function n(e){if(e&&"string"!=typeof e)for(var t=0,a=e.length;t<a;t++){var i=e[t];if("code"===i.type){var r=i.content[1],o=i.content[3];if(r&&o&&"code-language"===r.type&&"code-block"===o.type&&"string"==typeof r.content){var l=r.content.replace(/\b#/g,"sharp").replace(/\b\+\+/g,"pp"),s="language-"+(l=(/[a-z][\w-]*/i.exec(l)||[""])[0].toLowerCase());o.alias?"string"==typeof o.alias?o.alias=[o.alias,s]:o.alias.push(s):o.alias=[s]}}else n(i.content)}}(n.tokens)})),n.hooks.add("wrap",(function(e){if("code-block"===e.type){for(var t="",a=0,i=e.classes.length;a<i;a++){var s=e.classes[a],d=/language-(.+)/.exec(s);if(d){t=d[1];break}}var p=n.languages[t];if(p)e.content=n.highlight(e.content.replace(r,"").replace(/&(\w{1,8}|#x?[\da-f]{1,8});/gi,(function(n,e){var t;return"#"===(e=e.toLowerCase())[0]?(t="x"===e[1]?parseInt(e.slice(2),16):Number(e.slice(1)),l(t)):o[e]||n})),p,t);else if(t&&"none"!==t&&n.plugins.autoloader){var u="md-"+(new Date).valueOf()+"-"+Math.floor(1e16*Math.random());e.attributes.id=u,n.plugins.autoloader.loadLanguages(t,(function(){var e=document.getElementById(u);e&&(e.innerHTML=n.highlight(e.textContent,n.languages[t],t))}))}}}));var r=RegExp(n.languages.markup.tag.pattern.source,"gi"),o={amp:"&",lt:"<",gt:">",quot:'"'},l=String.fromCodePoint||String.fromCharCode;n.languages.md=n.languages.markdown}(Prism);
+  </script>
+  <script>
+/* Deep Review — Prism initialization and line-number wrapping.
+ * Inlined into each generated HTML file by the beautify-review skill.
+ * Runs synchronously at the end of <body> — no event listeners.
+ *
+ * Prerequisite: a preceding <script> must set Prism.manual = true
+ * before the Prism core <script> loads.
+ */
+
+Prism.highlightAll();
+
+document.querySelectorAll('pre[data-start]').forEach(function(pre) {
+  var startLine = parseInt(pre.getAttribute('data-start'), 10) || 1;
+  var hlAttr = pre.getAttribute('data-line') || '';
+
+  /* Parse data-line into a Set of line numbers to highlight.
+   * Accepts comma-separated values: "75,76,77" or ranges: "75-84". */
+  var hlLines = new Set();
+  hlAttr.split(',').forEach(function(part) {
+    part = part.trim();
+    if (!part) return;
+    var m = part.match(/^(\d+)-(\d+)$/);
+    if (m) {
+      for (var i = parseInt(m[1], 10); i <= parseInt(m[2], 10); i++) hlLines.add(i);
+    } else {
+      hlLines.add(parseInt(part, 10));
+    }
+  });
+
+  var code = pre.querySelector('code');
+  if (!code) return;
+
+  var html = code.innerHTML;
+  var lines = html.split('\n');
+  /* Strip a trailing empty line that Prism sometimes leaves. */
+  if (lines.length > 0 && lines[lines.length - 1].trim() === '') lines.pop();
+
+  var wrapped = lines.map(function(line, idx) {
+    var lineNum = startLine + idx;
+    var cls = 'code-line' + (hlLines.has(lineNum) ? ' line-hl' : '');
+    return '<span class="' + cls + '">' + line + '</span>';
+  });
+
+  /* Join with '' (empty string) — NOT '\n'.
+   * Inside <pre>, newlines are literal whitespace. Since .code-line uses
+   * display: block, joining with '\n' produces double line spacing. */
+  code.innerHTML = wrapped.join('');
+  pre.style.counterReset = 'line ' + (startLine - 1);
+});
+
+/* GitHub reference tooltips — show title and state on hover for #N links.
+ * Links must have class="gh-ref" and data-title set by the generator. */
+document.querySelectorAll('a.gh-ref[data-title]').forEach(function(link) {
+  var tip = null;
+
+  link.addEventListener('mouseenter', function() {
+    if (tip) return;
+    tip = document.createElement('div');
+    tip.className = 'gh-tooltip';
+
+    var state = link.getAttribute('data-state') || '';
+    var type = link.getAttribute('data-type') || 'issue';
+    var label = state.charAt(0).toUpperCase() + state.slice(1).toLowerCase();
+
+    var pill = document.createElement('span');
+    pill.className = 'gh-tooltip-state gh-state-' + state;
+    pill.textContent = label + (type === 'pr' ? ' PR' : '');
+
+    var title = document.createElement('span');
+    title.className = 'gh-tooltip-title';
+    title.textContent = link.getAttribute('data-title');
+
+    tip.appendChild(pill);
+    tip.appendChild(title);
+    document.body.appendChild(tip);
+
+    var rect = link.getBoundingClientRect();
+    var tw = tip.offsetWidth;
+    var th = tip.offsetHeight;
+    var left = rect.left + window.scrollX;
+    var top = rect.top + window.scrollY - th - 8;
+
+    if (left + tw > window.innerWidth - 12) left = window.innerWidth - tw - 12;
+    if (left < 4) left = 4;
+    if (top < window.scrollY + 4) top = rect.bottom + window.scrollY + 8;
+
+    tip.style.left = left + 'px';
+    tip.style.top = top + 'px';
+    tip.style.opacity = '1';
+  });
+
+  link.addEventListener('mouseleave', function() {
+    if (tip) { tip.remove(); tip = null; }
+  });
+});
+
+  </script>
+</body>
+</html>
