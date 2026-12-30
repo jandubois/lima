@@ -856,7 +856,7 @@ const (
       </div>
     <p>The description says that Lima reported the mDNS forwards as working &quot;though mDNSResponder holds that port&quot;. On this Mac, with mDNSResponder running, the reviewed code binds 127.0.0.1:5353 for the guest&#39;s <code>0.0.0.0:5353</code>. The forward for <code>[::]:5353</code> then fails, because the first one holds the address. That is the chrony case from the next paragraph. Chrome also has UDP 5353 open here, so I can&#39;t rule out a different result on another Mac.</p>
     <p>Fix: describe mDNS and chrony together, as two guest addresses that map to one host address.</p>
-    <p><strong>Outcome:</strong> Pending. The PR body changes after the before/after run in a Lima VM, once Jan has seen the draft.</p>
+    <p><strong>Outcome:</strong> Fixed in the PR description, which now gives mDNS and chrony the same cause. A VM run and a bind test confirmed it.</p>
     </div>
     <div class="card card-suggestion" data-file="pkg/hostagent/hostagent.go">
       <div class="finding-title" id="S7">
