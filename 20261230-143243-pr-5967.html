@@ -244,6 +244,12 @@ details.fold .code-file-header { margin-top: 0; border-radius: 0; }
     <p>Both port forwarders now report a forward only once the host port is bound, and events no longer repeat older ones. The gRPC forwarder does this correctly. The SSH forwarder, Colima&#39;s default, has one gap. It tries to bind ports that a <code>static: true</code> rule already forwards, so it reports &quot;failed&quot; for a port that works. The other two Important findings are missing tests.</p>
     </div>
     <hr>
+    <h2 id="changes-since-this-review">Changes Since This Review <a href="#changes-since-this-review" class="pilcrow">&#182;</a></h2>
+
+    <div class="card card-neutral">
+    <p>The reviewed code has changed since. Commit <a href="https://github.com/lima-vm/lima/commit/7a4fb9e2"><code>7a4fb9e2</code></a> fixes most of the findings and replaces the reviewed <a href="https://github.com/lima-vm/lima/commit/8602b9bb"><code>8602b9bb</code></a>, rebased onto a newer master. The Outcome line under each finding says what happened to it.</p>
+    </div>
+    <hr>
     <h2 id="critical-issues" class="section-critical">Critical Issues <a href="#critical-issues" class="pilcrow">&#182;</a></h2>
 
     <div class="card card-critical">
@@ -442,6 +448,7 @@ index 1cf10ab9..369dc9b6 100644
 +	assert.Equal(t, len(calls()), 1, &quot;forwardSSH calls, including the static forward&quot;)
 +}</code></pre>
       </details>
+    <p><strong>Outcome:</strong> Fixed in <a href="https://github.com/lima-vm/lima/commit/7a4fb9e2"><code>7a4fb9e2</code></a>. The SSH forwarder skips a static forward when the host address and the guest port both match. The patch above compared only the host address, so it would have hidden a real conflict with another guest port.</p>
     </div>
     <div class="card card-important" data-file="pkg/hostagent/port_test.go">
       <div class="finding-title" id="I2">
@@ -534,6 +541,7 @@ index 369dc9b6..08d575ab 100644
 +	assert.Equal(t, calls()[2].verb, verbCancel)
 +}</code></pre>
       </details>
+    <p><strong>Outcome:</strong> Test added in <a href="https://github.com/lima-vm/lima/commit/7a4fb9e2"><code>7a4fb9e2</code></a>.</p>
     </div>
     <div class="card card-important" data-file="pkg/portfwd/forward_test.go">
       <div class="finding-title" id="I3">
@@ -644,6 +652,7 @@ index fc452525..8ab10f18 100644
  	for _, proto := range []string{&quot;tcp&quot;, &quot;udp&quot;} {
  		t.Run(proto, func(t *testing.T) {</code></pre>
       </details>
+    <p><strong>Outcome:</strong> Test added in <a href="https://github.com/lima-vm/lima/commit/7a4fb9e2"><code>7a4fb9e2</code></a>.</p>
     </div>
     <hr>
     <h2 id="suggestions" class="section-suggestion">Suggestions <a href="#suggestions" class="pilcrow">&#182;</a></h2>
@@ -671,6 +680,7 @@ index fc452525..8ab10f18 100644
     </ul>
     <p>It takes an unusual restart, so few users will see it.</p>
     <p>Fix: when the pair is already in <code>activeForwards</code>, call <code>forwardTCP</code> with <code>verbCancel</code> and ignore its error, then forward as now. I ran this against the real SSH master, and both cases then report &quot;forwarding&quot; for a working port or socket. Skipping the port instead would lose the forward after an SSH master restart.</p>
+    <p><strong>Outcome:</strong> Fixed in <a href="https://github.com/lima-vm/lima/commit/7a4fb9e2"><code>7a4fb9e2</code></a>. The SSH forwarder stops the old forward and then sets it up again, so a repeated report sends &quot;stopping&quot; and then &quot;forwarding&quot;.</p>
     </div>
     <div class="card card-suggestion" data-file="pkg/hostagent/port.go">
       <div class="finding-title" id="S2">
@@ -708,6 +718,7 @@ index fc452525..8ab10f18 100644
 
 func (a *HostAgent) watchCloudInitProgress(ctx context.Context) {</code></pre>
     <p>Fix: add the <code>Stderr</code> of the <code>*exec.ExitError</code> to that error. The gain is small, because for a port in use ssh only says &quot;Port forwarding failed&quot;.</p>
+    <p><strong>Outcome:</strong> Fixed in <a href="https://github.com/lima-vm/lima/commit/7a4fb9e2"><code>7a4fb9e2</code></a>.</p>
     </div>
     <div class="card card-suggestion" data-file="pkg/portfwd/listener.go">
       <div class="finding-title" id="S3">
@@ -757,6 +768,7 @@ func (fw *Forwarder) emitEvent(ev *events.PortForwardEvent) {</code></pre>
 	guestIP := net.ParseIP(guest.Ip)
 	for _, rule := range fw.rules {</code></pre>
     <p>Fix: delete both calls.</p>
+    <p><strong>Outcome:</strong> Fixed in <a href="https://github.com/lima-vm/lima/commit/7a4fb9e2"><code>7a4fb9e2</code></a>.</p>
     </div>
     <div class="card card-suggestion" data-file="hack/bats/tests/port-forwarding.bats">
       <div class="finding-title" id="S4">
@@ -800,6 +812,7 @@ func (fw *Forwarder) emitEvent(ev *events.PortForwardEvent) {</code></pre>
             return 0
         fi</code></pre>
     <p>Fix: note the number of lines in the events file before starting the guest listener, and search only the lines after it.</p>
+    <p><strong>Outcome:</strong> Declined. It affects only the retry of a test that has already failed, and searching only newer events would break the retry whenever the first attempt&#39;s guest listener is still running.</p>
     </div>
     <div class="card card-suggestion" data-file="pkg/portfwd/listener.go">
       <div class="finding-title" id="S5">
@@ -835,6 +848,7 @@ const (
 )
 </code></pre>
     <p>Fix: add the lock rule to this comment, and add the meaning of &quot;forwarding&quot; and &quot;stopping&quot;, with the exit case, to the constants.</p>
+    <p><strong>Outcome:</strong> Fixed in <a href="https://github.com/lima-vm/lima/commit/7a4fb9e2"><code>7a4fb9e2</code></a>.</p>
     </div>
     <div class="card card-suggestion" data-file="">
       <div class="finding-title" id="S6">
@@ -842,6 +856,7 @@ const (
       </div>
     <p>The description says that Lima reported the mDNS forwards as working &quot;though mDNSResponder holds that port&quot;. On this Mac, with mDNSResponder running, the reviewed code binds 127.0.0.1:5353 for the guest&#39;s <code>0.0.0.0:5353</code>. The forward for <code>[::]:5353</code> then fails, because the first one holds the address. That is the chrony case from the next paragraph. Chrome also has UDP 5353 open here, so I can&#39;t rule out a different result on another Mac.</p>
     <p>Fix: describe mDNS and chrony together, as two guest addresses that map to one host address.</p>
+    <p><strong>Outcome:</strong> Pending. The PR body changes after the before/after run in a Lima VM, once Jan has seen the draft.</p>
     </div>
     <div class="card card-suggestion" data-file="pkg/hostagent/hostagent.go">
       <div class="finding-title" id="S7">
@@ -878,6 +893,7 @@ const (
 	switch {
 	case p.Failed:</code></pre>
     <p>Fix: give the reason without describing a particular reader, such as &quot;Each of these fields describes one event, not a lasting state. So don&#39;t keep them for later events, whose readers would take the old event for a new one.&quot;</p>
+    <p><strong>Outcome:</strong> Fixed in <a href="https://github.com/lima-vm/lima/commit/7a4fb9e2"><code>7a4fb9e2</code></a>.</p>
     </div>
     <hr>
     <h2 id="design-observations" class="section-design">Design Observations <a href="#design-observations" class="pilcrow">&#182;</a></h2>
@@ -886,9 +902,16 @@ const (
     <h3 id="concerns">Concerns <a href="#concerns" class="pilcrow">&#182;</a></h3>
     <ul>
       <li><strong>The gRPC forwarder binds in a goroutine, so a removal can come first</strong> (future) <span class="pill pill-codex">Codex GPT 6.3 Astra</span> <span class="pill pill-gemini">Gemini 3.5 Flash</span>. <code>Forward</code> starts a goroutine (<a href="https://github.com/lima-vm/lima/blob/8602b9bbe1d4c535f5e141e4de62248cbbcb038d/pkg/portfwd/listener.go#L75-L79"><code>pkg/portfwd/listener.go:75-79</code></a>), and <code>Remove</code> finds only listeners that are already registered. In my probe, a removal right after the addition left the host port open in 900 of 900 tries here, and in 895 of 900 at the merge base. The guest agent sends the two events at least one scan apart, so this is unlikely in practice. Binding in <code>Forward</code> before starting the goroutine would rule it out.</li>
+    </ul>
+    <p>  <strong>Outcome:</strong> Declined. All three races are on master too, and fixing them changes how forwards are ordered and how the status is stored, which belongs in separate PRs; tracked in pending-work.</p>
+    <ul>
       <li><strong>The gRPC forwarder adds ports before it removes them</strong> (future) <span class="pill pill-claude">Claude Opus 5.6</span>. A guest server that moves from <code>127.0.0.1:P</code> to <code>0.0.0.0:P</code> between two scans needs the same host port for both. If the new bind comes first, it fails, and Lima doesn&#39;t try again. Claude&#39;s probe hit this in 2 to 3 of 300 swaps here and in 18 to 63 at the merge base. My probe didn&#39;t hit it in 900 swaps on either commit. The SSH forwarder removes first.</li>
+    </ul>
+    <p>  <strong>Outcome:</strong> Declined. All three races are on master too, and fixing them changes how forwards are ordered and how the status is stored, which belongs in separate PRs; tracked in pending-work.</p>
+    <ul>
       <li><em></em>Two overlapping events can drop <code>running</code> from the status<em></em> (future) <span class="pill pill-claude">Claude Opus 5.6</span>. Each <code>emit…Event</code> helper copies <code>currentStatus</code> and releases the lock. <code>emitEvent</code> then takes the lock again and writes the copy back, so it can overwrite a change made in between. The merge base has the same race.</li>
     </ul>
+    <p>  <strong>Outcome:</strong> Declined. All three races are on master too, and fixing them changes how forwards are ordered and how the status is stored, which belongs in separate PRs; tracked in pending-work.</p>
     <h3 id="strengths">Strengths <a href="#strengths" class="pilcrow">&#182;</a></h3>
     <ul>
       <li><strong>Events come from the code that binds and closes the port</strong> (in-scope) <span class="pill pill-claude">Claude Opus 5.6</span> <span class="pill pill-codex">Codex GPT 6.3 Astra</span> <span class="pill pill-gemini">Gemini 3.5 Flash</span>. The gRPC forwarder sends them with the listener lock held, so &quot;forwarding&quot; and &quot;stopping&quot; for one pair can&#39;t arrive in the wrong order.</li>
@@ -921,6 +944,7 @@ const (
 
     <div class="card card-neutral">
     <p>One signed-off commit, which matches the code. <code>release/2.3</code> also sends &quot;forwarding&quot; before the bind, and the PR doesn&#39;t have a <code>cherry-pick/v2.3</code> label. Without the label, the fix reaches that branch only if somebody opens a PR for it.</p>
+    <p><strong>Outcome:</strong> Declined. The fix ships in the next minor release only, because a patch release shouldn&#39;t change when events are sent.</p>
     </div>
     <hr>
     <h2 id="acknowledged-limitations">Acknowledged Limitations <a href="#acknowledged-limitations" class="pilcrow">&#182;</a></h2>
