@@ -247,7 +247,7 @@ details.fold .code-file-header { margin-top: 0; border-radius: 0; }
     <h2 id="changes-since-this-review">Changes Since This Review <a href="#changes-since-this-review" class="pilcrow">&#182;</a></h2>
 
     <div class="card card-neutral">
-    <p>The reviewed code has changed since. Commit <a href="https://github.com/lima-vm/lima/commit/7a4fb9e2"><code>7a4fb9e2</code></a> fixes most of the findings and replaces the reviewed <a href="https://github.com/lima-vm/lima/commit/8602b9bb"><code>8602b9bb</code></a>, rebased onto a newer master. The Outcome line under each finding says what happened to it.</p>
+    <p>The reviewed code has changed since. Commit <a href="https://github.com/lima-vm/lima/commit/f8204ad4"><code>f8204ad4</code></a> fixes most of the findings and replaces the reviewed <a href="https://github.com/lima-vm/lima/commit/8602b9bb"><code>8602b9bb</code></a>, rebased onto a newer master. The change that stops later events from repeating old ones moved to lima-vm/lima#6104. The Outcome line under each finding says what happened to it.</p>
     </div>
     <hr>
     <h2 id="critical-issues" class="section-critical">Critical Issues <a href="#critical-issues" class="pilcrow">&#182;</a></h2>
@@ -448,7 +448,7 @@ index 1cf10ab9..369dc9b6 100644
 +	assert.Equal(t, len(calls()), 1, &quot;forwardSSH calls, including the static forward&quot;)
 +}</code></pre>
       </details>
-    <p><strong>Outcome:</strong> Fixed in <a href="https://github.com/lima-vm/lima/commit/7a4fb9e2"><code>7a4fb9e2</code></a>. The SSH forwarder skips a static forward when the host address and the guest port both match. The patch above compared only the host address, so it would have hidden a real conflict with another guest port.</p>
+    <p><strong>Outcome:</strong> Fixed in <a href="https://github.com/lima-vm/lima/commit/f8204ad4"><code>f8204ad4</code></a>. The SSH forwarder skips a static forward when the host address and the guest port both match. The patch above compared only the host address, so it would have hidden a real conflict with another guest port.</p>
     </div>
     <div class="card card-important" data-file="pkg/hostagent/port_test.go">
       <div class="finding-title" id="I2">
@@ -541,7 +541,7 @@ index 369dc9b6..08d575ab 100644
 +	assert.Equal(t, calls()[2].verb, verbCancel)
 +}</code></pre>
       </details>
-    <p><strong>Outcome:</strong> Test added in <a href="https://github.com/lima-vm/lima/commit/7a4fb9e2"><code>7a4fb9e2</code></a>.</p>
+    <p><strong>Outcome:</strong> Test added in <a href="https://github.com/lima-vm/lima/commit/f8204ad4"><code>f8204ad4</code></a>.</p>
     </div>
     <div class="card card-important" data-file="pkg/portfwd/forward_test.go">
       <div class="finding-title" id="I3">
@@ -652,7 +652,7 @@ index fc452525..8ab10f18 100644
  	for _, proto := range []string{&quot;tcp&quot;, &quot;udp&quot;} {
  		t.Run(proto, func(t *testing.T) {</code></pre>
       </details>
-    <p><strong>Outcome:</strong> Test added in <a href="https://github.com/lima-vm/lima/commit/7a4fb9e2"><code>7a4fb9e2</code></a>.</p>
+    <p><strong>Outcome:</strong> Test added in <a href="https://github.com/lima-vm/lima/commit/f8204ad4"><code>f8204ad4</code></a>.</p>
     </div>
     <hr>
     <h2 id="suggestions" class="section-suggestion">Suggestions <a href="#suggestions" class="pilcrow">&#182;</a></h2>
@@ -680,7 +680,7 @@ index fc452525..8ab10f18 100644
     </ul>
     <p>It takes an unusual restart, so few users will see it.</p>
     <p>Fix: when the pair is already in <code>activeForwards</code>, call <code>forwardTCP</code> with <code>verbCancel</code> and ignore its error, then forward as now. I ran this against the real SSH master, and both cases then report &quot;forwarding&quot; for a working port or socket. Skipping the port instead would lose the forward after an SSH master restart.</p>
-    <p><strong>Outcome:</strong> Fixed in <a href="https://github.com/lima-vm/lima/commit/7a4fb9e2"><code>7a4fb9e2</code></a>. The SSH forwarder stops the old forward and then sets it up again, so a repeated report sends &quot;stopping&quot; and then &quot;forwarding&quot;.</p>
+    <p><strong>Outcome:</strong> Fixed in <a href="https://github.com/lima-vm/lima/commit/f8204ad4"><code>f8204ad4</code></a>. The SSH forwarder stops the old forward and then sets it up again, so a repeated report sends &quot;stopping&quot; and then &quot;forwarding&quot;.</p>
     </div>
     <div class="card card-suggestion" data-file="pkg/hostagent/port.go">
       <div class="finding-title" id="S2">
@@ -718,7 +718,7 @@ index fc452525..8ab10f18 100644
 
 func (a *HostAgent) watchCloudInitProgress(ctx context.Context) {</code></pre>
     <p>Fix: add the <code>Stderr</code> of the <code>*exec.ExitError</code> to that error. The gain is small, because for a port in use ssh only says &quot;Port forwarding failed&quot;.</p>
-    <p><strong>Outcome:</strong> Fixed in <a href="https://github.com/lima-vm/lima/commit/7a4fb9e2"><code>7a4fb9e2</code></a>.</p>
+    <p><strong>Outcome:</strong> Fixed in <a href="https://github.com/lima-vm/lima/commit/f8204ad4"><code>f8204ad4</code></a>.</p>
     </div>
     <div class="card card-suggestion" data-file="pkg/portfwd/listener.go">
       <div class="finding-title" id="S3">
@@ -768,7 +768,7 @@ func (fw *Forwarder) emitEvent(ev *events.PortForwardEvent) {</code></pre>
 	guestIP := net.ParseIP(guest.Ip)
 	for _, rule := range fw.rules {</code></pre>
     <p>Fix: delete both calls.</p>
-    <p><strong>Outcome:</strong> Fixed in <a href="https://github.com/lima-vm/lima/commit/7a4fb9e2"><code>7a4fb9e2</code></a>.</p>
+    <p><strong>Outcome:</strong> Fixed in <a href="https://github.com/lima-vm/lima/commit/f8204ad4"><code>f8204ad4</code></a>.</p>
     </div>
     <div class="card card-suggestion" data-file="hack/bats/tests/port-forwarding.bats">
       <div class="finding-title" id="S4">
@@ -848,7 +848,7 @@ const (
 )
 </code></pre>
     <p>Fix: add the lock rule to this comment, and add the meaning of &quot;forwarding&quot; and &quot;stopping&quot;, with the exit case, to the constants.</p>
-    <p><strong>Outcome:</strong> Fixed in <a href="https://github.com/lima-vm/lima/commit/7a4fb9e2"><code>7a4fb9e2</code></a>.</p>
+    <p><strong>Outcome:</strong> Fixed in <a href="https://github.com/lima-vm/lima/commit/f8204ad4"><code>f8204ad4</code></a>.</p>
     </div>
     <div class="card card-suggestion" data-file="">
       <div class="finding-title" id="S6">
@@ -893,7 +893,7 @@ const (
 	switch {
 	case p.Failed:</code></pre>
     <p>Fix: give the reason without describing a particular reader, such as &quot;Each of these fields describes one event, not a lasting state. So don&#39;t keep them for later events, whose readers would take the old event for a new one.&quot;</p>
-    <p><strong>Outcome:</strong> Fixed in <a href="https://github.com/lima-vm/lima/commit/7a4fb9e2"><code>7a4fb9e2</code></a>.</p>
+    <p><strong>Outcome:</strong> Fixed in <a href="https://github.com/lima-vm/lima/commit/14b9ecfd"><code>14b9ecfd</code></a> in lima-vm/lima#6104, because this PR no longer changes <code>emitEvent</code>.</p>
     </div>
     <hr>
     <h2 id="design-observations" class="section-design">Design Observations <a href="#design-observations" class="pilcrow">&#182;</a></h2>
